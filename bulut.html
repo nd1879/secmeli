@@ -1,0 +1,1908 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bulut atölyesi · Seçmeli ders</title>
+<script>
+/* =========================================================================
+   ÖĞRETMEN AYARI: BULUT_AYARI
+   Supabase projesini kurduktan sonra (BULUT-KURULUM.md) yalnız bu üç değeri
+   doldurun. Boş kalırsa öğrenciler adresi ve anahtarı sayfadaki bağlantı
+   kartına kendisi yazar.
+
+   url     : Project URL, örnek "https://abcdefghijklmnop.supabase.co"
+   anahtar : publishable key, "sb_publishable_" ile başlar
+             (eski projelerde "eyJ" ile başlayan anon key de çalışır).
+             secret / service_role anahtarını ASLA buraya yazmayın.
+   oda     : sınıf kodu. Aynı kodu kullananlar birbirinin kayıtlarını görür.
+             3–20 karakter: küçük harf, rakam ve tire (örnek "secmeli-1").
+   ========================================================================= */
+var BULUT_AYARI = {
+  url: "",
+  anahtar: "",
+  oda: "secmeli"
+};
+</script>
+<style>
+:root{--oak-d:#2b1d14;--oak:#6b4629;--oak-m:#82583a;--oak-l:#a87b52;--brass:#d6ac4c;--brass-d:#9a7326;--brass-l:#f3dc97;--paper:#f3ecdb;--card:#fffdf4;--card2:#f6eed8;--rule:#a9c8e6;--red:#c4372c;--ink:#211d18;--mute:#5a5144;--hl:#ffe14d;--green:#22744a;--blue:#1d4f9e;--slate:#1b2621;--chalk:#f2ead3;--manila:#e8d39a;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--sans:"Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:66px}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.5 var(--sans);overflow-wrap:break-word}
+body.kilit{overflow:hidden}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+svg{display:block}
+code,.mono{font-family:var(--mono)}
+a{color:var(--blue)}
+.wood{background-color:var(--oak);background-image:linear-gradient(176deg,rgba(255,255,255,.05),rgba(0,0,0,.08) 40%,rgba(255,255,255,.04) 70%,rgba(0,0,0,.1))}
+/* top bar and tabs */
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 14px;color:var(--chalk);background:var(--oak-d)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand .lbl{background:var(--card);color:var(--ink);border:3px solid var(--brass);box-shadow:inset 0 0 0 1px var(--brass-d);padding:1px 10px;font:800 16px var(--sans);white-space:nowrap}
+.brand .sub{font:600 15px var(--sans);color:#d8c9a4}
+.sp{flex:1}
+.timer{font:700 15px var(--mono);color:var(--brass-l);white-space:nowrap}
+.timer.late{color:#ff9d7a}
+.lang{display:flex;gap:4px}
+.tabs{position:sticky;top:0;z-index:30;display:flex;justify-content:center;padding:6px 4px 0;background:var(--oak-d);border-bottom:4px solid var(--brass-d)}
+.tab{flex:0 1 132px;min-width:44px;min-height:46px;margin:0 -1px;padding:3px 6px;border:1px solid #120c08;border-bottom:0;border-radius:9px 9px 0 0;background:var(--manila);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;position:relative;box-shadow:inset 0 2px 0 rgba(255,255,255,.4)}
+.tab b{font:800 17px var(--sans);display:flex;align-items:center;gap:5px}
+.tab span{font:700 13px var(--sans)}
+.tab small{font:600 12px var(--sans);color:#6b5a3a}
+.tab.ek{background:#efe2bd;border-style:dashed}
+.tab.dn{background:#d9e8c8}
+.tab.dn b svg{color:var(--green)}
+.tab:hover{background:var(--card)}
+@media (max-width:900px){.tab span{display:none}}
+@media (max-width:640px){.tab small{display:none}.tab{flex:0 1 46px;margin:0}}
+main{max-width:1120px;margin:0 auto;padding:18px 16px 8px}
+h1{font:800 clamp(30px,4.6vw,50px)/1.05 var(--sans);margin:.1em 0 .3em;letter-spacing:-.015em}
+h2{margin:0}
+h3{font:800 20px/1.2 var(--sans);margin:1.2em 0 .4em}
+p{margin:.3em 0 .75em}
+.lead{font-size:18px;max-width:46em}
+.small{font-size:15px;color:var(--mute)}
+.term{background:linear-gradient(transparent 60%,var(--hl) 60%)}
+.gl{color:var(--mute);font-style:italic}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:12px 28px;align-items:center;padding:6px 0 18px;border-bottom:3px double var(--oak)}
+.hero ol{margin:.3em 0 .6em;padding-left:1.3em}
+.hero li{margin:.2em 0}
+.hero .cab{width:100%;max-width:380px;height:auto;justify-self:center}
+.note{border-left:5px solid var(--brass);background:var(--card);padding:8px 12px;margin:10px 0;max-width:46em}
+section{padding:34px 0 6px;scroll-margin-top:60px}
+.dh{display:flex;align-items:center;gap:14px;padding:12px 14px;border:2px solid var(--oak-d);border-radius:6px;box-shadow:inset 0 2px 0 rgba(255,255,255,.16),0 5px 0 var(--oak-d);margin:0 0 20px}
+.plate{display:flex;align-items:center;gap:14px;background:var(--card);border:4px solid var(--brass);outline:1px solid var(--brass-d);box-shadow:inset 0 2px 5px rgba(0,0,0,.18);padding:6px 16px;position:relative;min-width:0;flex:0 1 760px}
+.plate::before,.plate::after{content:"";position:absolute;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3c4,#9a7326 70%)}
+.plate::before{left:-7px}.plate::after{right:-7px}
+.pno{font:900 46px/1 var(--sans);color:var(--red)}
+.dh h2{font:800 clamp(21px,3vw,30px)/1.12 var(--sans)}
+.kick{font:700 15px var(--sans);color:var(--mute);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.kick .ok{color:var(--green);display:inline-flex;align-items:center;gap:3px}
+.pull{flex:0 0 100px;height:30px;margin-left:auto;border-radius:0 0 50px 50px;background:linear-gradient(#f6e3a6,#c39540 55%,#8a6320);box-shadow:0 3px 0 rgba(0,0,0,.4),inset 0 -3px 0 rgba(0,0,0,.2);position:relative}
+.pull::before{content:"";position:absolute;left:12px;right:12px;top:0;height:12px;border-radius:0 0 30px 30px;background:rgba(43,29,20,.55)}
+.dh.ekdh{border-style:dashed}
+@media (max-width:620px){.pull{display:none}.dh{padding:8px}.plate{padding:6px 10px;gap:10px}.pno{font-size:36px}}
+/* buttons */
+.btn{background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:4px;box-shadow:3px 3px 0 var(--ink);min-height:44px;min-width:44px;padding:7px 14px;font:700 16px var(--sans);display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;text-decoration:none}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn[disabled]{opacity:.45;cursor:default;box-shadow:none;transform:none}
+.btn.run{background:var(--red);color:#fff;border-color:#140c0a;min-height:52px;font-size:18px;padding:8px 22px}
+.btn.brass{background:linear-gradient(#f6e3a6,#d6ac4c);border-color:var(--oak-d)}
+.btn.go{background:var(--green);color:#fff}
+.btn.sm{min-height:44px;font-size:15px;padding:6px 10px}
+.top .btn{box-shadow:none;border-color:#7d6a4f;background:#3b2a1d;color:var(--chalk)}
+.top .btn.go{background:var(--brass);color:var(--ink);border-color:var(--brass-l)}
+.top .btn[aria-pressed=true]{background:var(--brass-l);color:var(--ink);border-color:var(--brass-l)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.lab{font:800 15px var(--sans);color:var(--mute);margin:12px 0 4px}
+.job{display:flex;gap:10px;align-items:flex-start;margin:10px 0 14px;background:var(--hl);border:2px solid var(--ink);padding:9px 12px;max-width:52em;transform:rotate(-.3deg)}
+.job>b{background:var(--ink);color:var(--hl);font:800 14px var(--sans);padding:3px 8px;white-space:nowrap;margin-top:2px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg .btn{box-shadow:none;border-width:2px}
+.seg .btn[aria-pressed=true]{background:var(--ink);color:#fff}
+/* index cards */
+.icard{position:relative;isolation:isolate;background:var(--card);border:1px solid #d3c7a8;border-radius:3px;box-shadow:0 1px 0 #cfc3a6,5px 6px 0 rgba(43,29,20,.14);padding:8px 10px 26px;margin:0 6px 18px 0;min-width:0}
+.icard::after{content:"";position:absolute;bottom:7px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#e9dfc6;box-shadow:inset 0 2px 3px rgba(0,0,0,.3)}
+.ic-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:0 2px 4px}
+.ic-h .tn{font:800 17px var(--mono)}
+.ic-h .cnt{font:700 14px var(--sans);color:var(--mute)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.dt{border-collapse:collapse;width:100%;font:15px/1.35 var(--mono)}
+table.dt th{text-align:left;font-weight:800;color:#8a2a21;border-bottom:2px solid var(--red);padding:5px 8px;white-space:nowrap}
+table.dt td{border-bottom:1px solid var(--rule);padding:6px 8px;white-space:nowrap}
+table.dt td.n{text-align:right}
+table.dt td.vj{white-space:normal;min-width:160px;overflow-wrap:anywhere}
+table.dt tr.biz td{background:rgba(214,172,76,.18)}
+table.dt td.empty{color:var(--mute);font:700 15px var(--sans);text-align:center;padding:18px 8px;white-space:normal}
+table.dt .btn{font-size:14px;padding:4px 10px;box-shadow:none}
+/* task slips */
+.tasks{margin:0 0 14px}
+.tkbar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:0 2px;padding:0 0 0 8px}
+.tkt{min-width:46px;min-height:44px;padding:4px 10px;border:1px solid #8f7a52;border-bottom:0;border-radius:8px 8px 0 0;background:var(--manila);font:800 17px var(--sans);display:inline-flex;align-items:center;justify-content:center;gap:3px;position:relative;top:1px}
+.tkt.dn{background:#d5e7c6}.tkt.dn svg{color:var(--green)}
+.tkt.on{background:var(--card);min-height:50px;border-color:#cfc2a2;z-index:2;box-shadow:0 -3px 0 var(--red) inset}
+.tk{position:relative;background:var(--card);border:1px solid #cfc2a2;border-left:7px solid var(--red);margin:0 0 12px;box-shadow:3px 4px 0 rgba(43,29,20,.16);max-width:900px}
+.tk.dn{border-left-color:var(--green)}
+.tk-h{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;padding:8px 12px;min-height:48px}
+.tk-h .no{font:800 15px var(--sans);color:var(--red);white-space:nowrap}
+.tk.dn .tk-h .no{color:var(--green)}
+.tk-h .tt{font-weight:800;flex:1}
+.tk-h .ic{color:var(--green)}
+.tk-b{padding:0 12px 10px}
+.tk-b p{margin:.1em 0 .5em}
+.stamp{display:inline-block;position:relative;margin:6px 0 2px 4px;font:900 18px/1.1 var(--sans);color:var(--green);border:3px double var(--green);border-radius:4px;padding:3px 10px;transform:rotate(-7deg);opacity:.92;pointer-events:none;background:rgba(255,255,255,.55);white-space:nowrap}
+.stamp.red{color:var(--red);border-color:var(--red)}
+.thump{animation:thump .38s ease-out}
+@keyframes thump{0%{transform:rotate(-7deg) scale(1.9);opacity:0}100%{transform:rotate(-7deg) scale(1);opacity:.92}}
+.fb{font:700 16px/1.4 var(--sans);margin:6px 0 2px;padding:6px 9px;border-left:4px solid transparent;overflow-wrap:anywhere}
+.fb:empty{display:none}
+.fb.ok{border-color:var(--green);background:#e2f3e6;color:#174a30}
+.fb.no{border-color:var(--red);background:#fbe5e0;color:#7a1e16}
+.fb.info{border-color:var(--blue);background:#e6eefb;color:#173a74}
+.fb .orig{display:block;font:500 13px/1.4 var(--mono);color:var(--mute);margin-top:3px}
+.hintbox{font:15px/1.45 var(--sans);background:#fff4cf;border-left:4px solid var(--brass);padding:6px 9px;margin:6px 0;overflow-wrap:anywhere}
+.hintbox pre{font:14px/1.45 var(--mono);margin:4px 0 0;white-space:pre-wrap;word-break:break-word}
+details.ek{border:2px dashed var(--brass-d);background:rgba(255,253,244,.7);margin:14px 0;padding:0 12px;max-width:900px}
+details.ek>summary{min-height:46px;display:flex;align-items:center;gap:8px;font:800 16px var(--sans);cursor:pointer}
+.pred{background:#fff7d6;border:2px dashed var(--brass-d);padding:10px 12px;margin:8px 0}
+.pred h4{margin:0 0 6px;font:800 18px var(--sans)}
+.popts{display:flex;flex-wrap:wrap;gap:8px}
+.popt{min-height:44px;min-width:48px;padding:6px 12px;border:2px solid var(--ink);background:#fff;border-radius:3px;font-weight:700;text-align:left}
+.popt[aria-pressed=true]{background:var(--ink);color:#fff}
+.popt.good{background:var(--green);color:#fff;border-color:var(--green)}
+.popt.bad{background:#f6d2cc;color:var(--ink);border-color:var(--red)}
+.code{font:15px/1.5 var(--mono);background:var(--slate);color:var(--chalk);padding:8px 12px;border-radius:4px;margin:6px 0;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}
+.code mark{background:var(--hl);color:var(--ink);border-radius:2px;padding:0 1px}
+.code.sql{background:#fff;color:var(--ink);border:2px solid var(--oak)}
+.code.ans{background:#f6efe0;color:var(--ink);border:1px solid #d3c7a8;max-height:260px;overflow:auto}
+.shake{animation:shake .4s}
+@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+/* connection card */
+.bag{background:var(--card);border:2px solid var(--oak-d);border-top:8px solid var(--oak);padding:10px 14px 12px;box-shadow:4px 5px 0 rgba(43,29,20,.18);margin:10px 0}
+.fld2{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 12px;align-items:center;margin:8px 0}
+.fld2>label,.fld2>.flab{font:800 15px var(--sans);color:var(--mute)}
+.tin{display:block;width:100%;min-height:46px;border:2px solid var(--ink);background:#fff;padding:8px 10px;font-size:17px;border-radius:3px;margin-top:2px}
+.tin.mono{font:16px var(--mono)}
+.inl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.inl .tin{flex:1 1 200px;width:auto;margin:0}
+details.ayr{border:1px solid #d3c7a8;background:#fff;margin:8px 0;padding:0 10px}
+details.ayr>summary{min-height:46px;display:flex;align-items:center;gap:6px;font:800 16px var(--sans);cursor:pointer;flex-wrap:wrap}
+.warn{font:700 15px/1.4 var(--sans);background:#fbe1dc;border-left:4px solid var(--red);color:#7a1e16;padding:6px 9px;margin:6px 0}
+.chk{list-style:none;padding:0;margin:8px 0}
+.chk li{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--rule);font-size:16px}
+.chk li>i{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;background:#b9ad8f;font:800 15px var(--sans);font-style:normal;margin-top:1px}
+.chk li.ok>i{background:var(--green)}
+.chk li.no>i{background:var(--red)}
+.chk li div{min-width:0;overflow-wrap:anywhere}
+.chk .orig{font:13px/1.4 var(--mono);color:var(--mute)}
+@media (max-width:620px){.fld2{grid-template-columns:minmax(0,1fr)}}
+/* devices strip */
+.devs{max-width:900px;display:grid;grid-template-columns:minmax(0,1fr) 60px minmax(0,.8fr) 60px minmax(0,1fr);align-items:center;margin:12px 0}
+.dev{background:#1d1a16;border-radius:16px;padding:10px;color:#fff;min-width:0}
+.dev .scr{background:#f7f4ea;color:var(--ink);border-radius:6px;padding:8px;min-height:74px;font:14px/1.4 var(--mono)}
+.dev .scr b{display:block;font:800 14px var(--sans);margin-bottom:4px;color:#14406f}
+.dev .scr div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dev .cap{font:700 14px var(--sans);text-align:center;margin-top:6px;color:#e9dfc6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srv{border:2px solid var(--oak-d);border-radius:6px;padding:8px;color:var(--chalk);text-align:center;min-width:0}
+.srv .scr{background:var(--card);color:var(--ink);font:14px/1.4 var(--mono);text-align:left;padding:6px;margin-top:6px;border-radius:3px}
+.wire{position:relative;height:6px;background:repeating-linear-gradient(90deg,var(--oak) 0 10px,transparent 10px 16px);margin:0 4px}
+.wire .pkt{position:absolute;top:-9px;left:0;width:22px;height:22px;border-radius:4px;background:var(--hl);border:2px solid var(--ink);opacity:0}
+.wire .pkt.go{animation:pkt .9s ease-in-out}
+@keyframes pkt{0%{left:0;opacity:1}100%{left:calc(100% - 22px);opacity:1}}
+/* board */
+.panoh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:18px 0 4px}
+.panoh h3{margin:0}
+.panoh .say{font:800 16px var(--sans);color:var(--mute)}
+.pano{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:10px 0}
+.msg{background:var(--card);border:1px solid #d3c7a8;border-top:5px solid var(--rule);padding:8px 10px 10px;box-shadow:3px 4px 0 rgba(43,29,20,.12);min-width:0}
+.msg.biz{border-top-color:var(--brass);background:#fff8e2}
+.msg.yeni{background:#e2f3e6;animation:gel .6s ease-out}
+.msg .mh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.msg .mh b{color:var(--blue);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.msg .zm{font:600 13px var(--sans);color:var(--mute);white-space:nowrap}
+.msg p{margin:4px 0 0;overflow-wrap:anywhere}
+@keyframes gel{0%{transform:translateY(-14px);opacity:0}100%{transform:none;opacity:1}}
+.idle{color:var(--mute);font:600 15px var(--sans)}
+.yans{position:fixed;inset:0;z-index:60;background:var(--paper);overflow:auto;padding:14px 18px}
+.yans .yh{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:0 0 10px;font:800 26px var(--sans)}
+.yans .yh span{font:700 20px var(--sans);color:var(--mute)}
+.yans .pano{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.yans .msg{font-size:24px}
+.yans .msg .zm{font-size:17px}
+/* request panels */
+.req{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:16px;align-items:start;margin:6px 0 10px}
+.anat2{display:flex;flex-wrap:wrap;gap:8px 6px;margin:8px 0 12px}
+.anat2 span{display:inline-flex;flex-direction:column;padding:3px 7px 4px;border-bottom:4px solid;background:#fff;min-width:0;max-width:100%}
+.anat2 code{font:15px/1.4 var(--mono);overflow-wrap:anywhere}
+.anat2 i{font:700 13px/1.3 var(--sans);font-style:normal;color:var(--mute);overflow-wrap:anywhere}
+.anat2 .a1{border-color:var(--blue)}.anat2 .a2{border-color:var(--oak-l)}.anat2 .a3{border-color:var(--hl)}.anat2 .a4{border-color:var(--red)}
+dl.parts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:8px 0;max-width:900px}
+dl.parts dt{font:700 15px var(--mono);color:#8a2a21}
+dl.parts dd{margin:0}
+.frm{background:var(--card);border:1px solid #d3c7a8;padding:8px 12px;margin:8px 0;max-width:900px}
+.frm .fld2{grid-template-columns:120px minmax(0,1fr)}
+.cb{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700}
+.cb input{width:24px;height:24px}
+@media (max-width:620px){.frm .fld2{grid-template-columns:minmax(0,1fr)}}
+/* editor and preview */
+.con{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;margin:10px 0 8px}
+.desk{background:var(--slate);border:2px solid #0d1310;border-radius:6px;padding:10px;color:var(--chalk);box-shadow:0 5px 0 #0d1310}
+.ftabs{display:flex;gap:4px;margin:0 0 6px}
+.ftabs .btn{background:#2c3a33;color:var(--chalk);border-color:#060908;box-shadow:none;font:800 17px var(--sans);min-width:70px}
+.ftabs .btn[aria-pressed=true]{background:var(--brass-l);color:var(--ink)}
+.ed{display:block;width:100%;min-height:300px;resize:vertical;background:#0f1713;color:var(--chalk);border:1px solid #3a4a41;border-radius:4px;padding:10px 12px;font:15px/1.5 var(--mono);caret-color:var(--hl);tab-size:2}
+.ed:focus{outline:3px solid var(--brass);outline-offset:1px}
+.keys{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.key{min-height:44px;min-width:44px;padding:4px 10px;border:1px solid #060908;border-radius:7px;background:var(--chalk);color:var(--ink);font:700 17px var(--mono);box-shadow:0 3px 0 #060908;touch-action:manipulation}
+.key:active{transform:translateY(2px);box-shadow:0 1px 0 #060908}
+.desk .runrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.desk .btn{box-shadow:0 3px 0 #000;border-color:#060908}
+.desk .btn.run{min-height:56px;font-size:20px;padding:8px 30px}
+.desk .saved{font:600 14px var(--sans);color:#b9c4bb;margin:8px 0 0}
+.onz{display:block;width:100%;height:440px;border:3px solid var(--ink);background:#fff;border-radius:4px}
+.olog{font:14px/1.45 var(--mono);background:#fff;border:1px solid #d3c7a8;padding:6px 8px;min-height:60px;max-height:200px;overflow:auto;overflow-wrap:anywhere}
+.olog div{border-bottom:1px dotted #d3c7a8;padding:2px 0}
+.olog .e{color:#8a2018;font-weight:700}
+.olog .i{color:var(--mute)}
+.olog .r{color:#174a30}
+table.yard{border-collapse:collapse;margin:8px 0;max-width:900px;width:100%}
+table.yard td{border-bottom:1px solid var(--rule);padding:6px 8px;vertical-align:top}
+table.yard td:first-child{font:15px var(--mono);white-space:normal;overflow-wrap:anywhere}
+@media (max-width:620px){table.yard tr{display:block;border-bottom:1px solid var(--rule);padding:4px 0}table.yard td{display:block;border:0;padding:2px 4px}}
+.steps{padding-left:1.4em;max-width:52em}
+.steps li{margin:.5em 0}
+/* quiz */
+.quiz{border:3px solid var(--ink);background:var(--card);padding:0 16px 14px;margin:22px 0 8px}
+.quiz-h{background:var(--oak-d);color:var(--chalk);margin:0 -16px 12px;padding:10px 16px;font:800 18px var(--sans);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.quiz-h span{color:var(--brass-l)}
+.who{display:grid;grid-template-columns:1.4fr 1fr;gap:12px}
+.who label{font:700 15px var(--sans);color:var(--mute)}
+.lockl{border:2px solid var(--red);background:#fbe1dc;padding:8px 10px;margin:10px 0;font-weight:700;scroll-margin:70px 0 16px}
+.q{border-top:2px solid var(--rule);padding:10px 0 6px;scroll-margin:70px 0 16px}
+.q h4{margin:0 0 8px;font-size:17px}
+.q h4 span{font-weight:800;color:var(--red);margin-right:6px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{display:flex;align-items:center;gap:8px;text-align:left;background:#fff;border:2px solid var(--ink);min-height:48px;padding:6px 10px;font-size:16px;border-radius:3px}
+.opt code{font-size:15px}
+.opt.lock{opacity:.5}
+.opt[aria-pressed=true]{background:var(--ink);color:#fff}
+.opt.good{background:#d7f0df;color:var(--ink);border-color:var(--green);box-shadow:inset 6px 0 0 var(--green)}
+.opt.bad{background:#fbe1dc;color:var(--ink);border-color:var(--red);box-shadow:inset 6px 0 0 var(--red)}
+.opt[disabled]{cursor:default}
+.why{font-size:15px;margin:6px 0 0;color:var(--mute)}
+.pass{border:3px solid var(--ink);background:var(--card);margin:18px 0;display:grid;grid-template-columns:1fr auto;position:relative}
+.pass .pm{padding:14px 16px;border-right:3px dashed var(--ink)}
+.pass .pt{font:800 15px var(--sans);color:var(--mute)}
+.pass .pn{font-size:26px;font-weight:800;line-height:1.1;word-break:break-word}
+.pass dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:10px 0 0;font:16px var(--sans)}
+.pass dt{color:var(--mute)}.pass dd{margin:0;font-weight:700}
+.pass .ps{padding:14px 18px;display:grid;place-items:center;background:var(--brass-l);min-width:130px;text-align:center}
+.pass .ps b{font:800 42px/1 var(--sans);display:block}
+.pass .ps span{font:800 14px var(--sans)}
+.linebox{font:13px var(--mono);width:100%;min-height:74px;border:2px solid var(--ink);padding:8px;background:#fff;color:var(--ink);resize:vertical}
+/* teacher notes */
+footer{border-top:3px double var(--oak);margin-top:36px;padding:14px 0 40px}
+footer .tag{font:800 16px var(--sans);color:var(--mute)}
+footer details{border:2px solid var(--ink);background:rgba(255,253,244,.9);margin:8px 0;padding:0 12px}
+footer summary{cursor:pointer;font:800 17px var(--sans);min-height:46px;display:flex;align-items:center}
+footer li{margin:.3em 0;font-size:16px}
+footer pre{font:14px/1.45 var(--mono);background:#fff;border:1px solid #d3c7a8;padding:6px 8px;white-space:pre-wrap;word-break:break-word}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:900px){
+.con,.req{grid-template-columns:minmax(0,1fr)}
+.hero{grid-template-columns:1fr}
+.hero .cab{max-width:320px}
+}
+@media (max-width:760px){
+.opts{grid-template-columns:1fr}
+.who{grid-template-columns:1fr}
+.pass{grid-template-columns:1fr}
+.pass .pm{border-right:0;border-bottom:3px dashed var(--ink)}
+.devs{grid-template-columns:minmax(0,1fr)}
+.wire{height:34px;width:6px;margin:4px auto;background:repeating-linear-gradient(180deg,var(--oak) 0 10px,transparent 10px 16px)}
+.wire .pkt{left:-8px;top:0}
+@keyframes pkt{0%{top:0;left:-8px;opacity:1}100%{top:calc(100% - 22px);left:-8px;opacity:1}}
+.brand .sub{display:none}
+dl.parts{grid-template-columns:minmax(0,1fr)}
+dl.parts dd{margin:0 0 6px}
+}
+@media (max-width:420px){
+main{padding:14px 10px 8px}
+.top{padding:8px 10px}
+.ed{font-size:14px}
+.key{font-size:16px;padding:4px 8px}
+.onz{height:400px}
+.yans .msg{font-size:20px}
+}
+@media (prefers-reduced-motion: reduce){
+*,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;transition-duration:.001s!important;transition-delay:0s!important;scroll-behavior:auto!important}
+}
+</style>
+<style>#foot,#notes{display:none}.ogretmen #foot,.ogretmen #notes{display:block}</style><script>if(/[?&]ogretmen\b/.test(location.search))document.documentElement.classList.add("ogretmen")</script></head>
+<body>
+<header class="top">
+  <div class="brand"><span class="lbl" id="brand">Bulut atölyesi</span><span class="sub" id="brandsub"></span></div>
+  <span class="sp"></span>
+  <span class="timer" id="timer">00:00 / 40:00</span>
+  <button class="btn go" id="startb" data-act="start">Derse başla</button>
+  <div class="lang"><button class="btn" id="ltr" data-act="lang" data-l="tr" aria-pressed="true">TR</button><button class="btn" id="len" data-act="lang" data-l="en" aria-pressed="false">EN</button></div>
+</header>
+<nav class="tabs" id="tabs" aria-label="Bölümler"></nav>
+<main>
+  <div id="intro"></div>
+  <section id="b1"></section>
+  <section id="b2"></section>
+  <section id="b3"></section>
+  <section id="b4"></section>
+  <section id="b5"></section>
+  <section id="b6"></section>
+  <section id="b7"></section>
+  <footer id="notes"></footer>
+</main>
+<div id="yansbox"></div>
+<noscript><p style="padding:16px">Bu sayfa için JavaScript gerekir. This page needs JavaScript.</p></noscript>
+
+<!-- starter apps (plain text, read by the page) -->
+<script type="text/plain" data-sab="defter" data-dosya="css">
+body { font-family: sans-serif; background: #fffdf4; color: #211d18; margin: 16px; }
+h1 { color: #6b4629; font-size: 26px; }
+input { font-size: 18px; padding: 8px; width: 60%; }
+button { font-size: 18px; padding: 10px 16px; border: 0; border-radius: 6px; background: #22744a; color: white; }
+#durum { color: #c4372c; }
+ul { padding: 0; }
+li { list-style: none; background: white; border: 1px solid #d3c7a8; margin: 6px 0; padding: 8px 10px; }
+.kim { font-weight: bold; color: #1d4f9e; }
+.saat { color: #5a5144; font-size: 14px; }
+</script>
+<script type="text/plain" data-sab="defter" data-dil="tr" data-dosya="html">
+<h1>Sınıfımızın ziyaretçi defteri</h1>
+<p>Bir not bırakalım. Herkes görecek.</p>
+<input id="metin" maxlength="140" placeholder="Notumuz">
+<button id="gonder">Gönder</button>
+<p id="durum"></p>
+<ul id="liste"></ul>
+</script>
+<script type="text/plain" data-sab="defter" data-dil="tr" data-dosya="js">
+// Gönder'e basınca notumuzu buluta ekliyoruz
+document.getElementById("gonder").onclick = function () {
+  var metin = document.getElementById("metin").value;
+  bulut.ekle("defter", { metin: metin })
+    .then(function () {
+      document.getElementById("metin").value = "";
+      document.getElementById("durum").textContent = "";
+    })
+    .catch(function (hata) {
+      document.getElementById("durum").textContent = hata.message;
+    });
+};
+
+// Defteri her 3 saniyede bir buluttan okuyoruz
+bulut.dinle("defter", { sirala: "id", azalan: false }, function (kayitlar) {
+  var html = "";
+  kayitlar.forEach(function (k) {
+    html += "<li><span class='kim'>" + k.takma_ad + "</span> " +
+      "<span class='saat'>" + k.saat + "</span><br>" + k.metin + "</li>";
+  });
+  document.getElementById("liste").innerHTML = html;
+});
+</script>
+<script type="text/plain" data-sab="defter" data-dil="en" data-dosya="html">
+<h1>Our class guestbook</h1>
+<p>Let's leave a note. Everyone will see it.</p>
+<input id="metin" maxlength="140" placeholder="Our note">
+<button id="gonder">Send</button>
+<p id="durum"></p>
+<ul id="liste"></ul>
+</script>
+<script type="text/plain" data-sab="defter" data-dil="en" data-dosya="js">
+// When we press Send, we add our note to the cloud
+document.getElementById("gonder").onclick = function () {
+  var metin = document.getElementById("metin").value;
+  bulut.ekle("defter", { metin: metin })
+    .then(function () {
+      document.getElementById("metin").value = "";
+      document.getElementById("durum").textContent = "";
+    })
+    .catch(function (hata) {
+      document.getElementById("durum").textContent = hata.message;
+    });
+};
+
+// Every 3 seconds we read the guestbook from the cloud
+bulut.dinle("defter", { sirala: "id", azalan: false }, function (kayitlar) {
+  var html = "";
+  kayitlar.forEach(function (k) {
+    html += "<li><span class='kim'>" + k.takma_ad + "</span> " +
+      "<span class='saat'>" + k.saat + "</span><br>" + k.metin + "</li>";
+  });
+  document.getElementById("liste").innerHTML = html;
+});
+</script>
+<script type="text/plain" data-sab="skor" data-dosya="css">
+body { font-family: sans-serif; background: #f3ecdb; color: #211d18; margin: 16px; }
+h1 { color: #c4372c; font-size: 26px; }
+input { font-size: 18px; padding: 8px; width: 40%; }
+button { font-size: 18px; padding: 10px 16px; border: 0; border-radius: 6px; background: #1d4f9e; color: white; }
+#durum { color: #c4372c; }
+li { background: white; border: 1px solid #d3c7a8; margin: 6px 0; padding: 8px 10px; }
+.puan { font-weight: bold; color: #c4372c; }
+</script>
+<script type="text/plain" data-sab="skor" data-dil="tr" data-dosya="html">
+<h1>Oyun skor tablosu</h1>
+<p>Puanımızı yazıp kaydedelim.</p>
+<input id="puan" type="number" placeholder="Puan">
+<button id="kaydet">Kaydet</button>
+<p id="durum"></p>
+<ol id="tablo"></ol>
+</script>
+<script type="text/plain" data-sab="skor" data-dil="tr" data-dosya="js">
+// Kaydet'e basınca puanımızı buluta ekliyoruz
+document.getElementById("kaydet").onclick = function () {
+  var yazi = document.getElementById("puan").value;
+  if (yazi === "") {
+    document.getElementById("durum").textContent = "Önce bir puan yazalım.";
+    return;
+  }
+  bulut.ekle("skor", { puan: Number(yazi) })
+    .then(function () {
+      document.getElementById("puan").value = "";
+      document.getElementById("durum").textContent = "";
+    })
+    .catch(function (hata) {
+      document.getElementById("durum").textContent = hata.message;
+    });
+};
+
+// Skorları her 3 saniyede bir buluttan okuyoruz
+bulut.dinle("skor", { sirala: "id", azalan: true, sinir: 20 }, function (kayitlar) {
+  var html = "";
+  kayitlar.forEach(function (k) {
+    html += "<li><b>" + k.takma_ad + "</b>: <span class='puan'>" + k.puan + "</span> puan</li>";
+  });
+  document.getElementById("tablo").innerHTML = html;
+});
+</script>
+<script type="text/plain" data-sab="skor" data-dil="en" data-dosya="html">
+<h1>Game leaderboard</h1>
+<p>Let's type our score and save it.</p>
+<input id="puan" type="number" placeholder="Score">
+<button id="kaydet">Save</button>
+<p id="durum"></p>
+<ol id="tablo"></ol>
+</script>
+<script type="text/plain" data-sab="skor" data-dil="en" data-dosya="js">
+// When we press Save, we add our score to the cloud
+document.getElementById("kaydet").onclick = function () {
+  var yazi = document.getElementById("puan").value;
+  if (yazi === "") {
+    document.getElementById("durum").textContent = "First let's type a score.";
+    return;
+  }
+  bulut.ekle("skor", { puan: Number(yazi) })
+    .then(function () {
+      document.getElementById("puan").value = "";
+      document.getElementById("durum").textContent = "";
+    })
+    .catch(function (hata) {
+      document.getElementById("durum").textContent = hata.message;
+    });
+};
+
+// Every 3 seconds we read the scores from the cloud
+bulut.dinle("skor", { sirala: "id", azalan: true, sinir: 20 }, function (kayitlar) {
+  var html = "";
+  kayitlar.forEach(function (k) {
+    html += "<li><b>" + k.takma_ad + "</b>: <span class='puan'>" + k.puan + "</span> points</li>";
+  });
+  document.getElementById("tablo").innerHTML = html;
+});
+</script>
+<script type="text/plain" data-sab="anket" data-dosya="css">
+body { font-family: sans-serif; background: #fffdf4; color: #211d18; margin: 16px; }
+h1 { color: #22744a; font-size: 26px; }
+#secenekler button { font-size: 18px; padding: 10px 16px; margin: 4px; border: 2px solid #211d18; border-radius: 6px; background: white; }
+#durum { color: #22744a; }
+.cubuk { height: 14px; background: #d6ac4c; border-radius: 4px; margin: 0 0 12px; min-width: 2px; }
+</script>
+<script type="text/plain" data-sab="anket" data-dil="tr" data-dosya="html">
+<h1>Mini anket</h1>
+<h2 id="soru"></h2>
+<div id="secenekler"></div>
+<p id="durum"></p>
+<div id="sonuc"></div>
+</script>
+<script type="text/plain" data-sab="anket" data-dil="tr" data-dosya="js">
+var SORU = "Teneffüste en çok ne yapıyoruz?";
+var SECENEKLER = ["Sohbet", "Oyun", "Kitap"];
+
+document.getElementById("soru").textContent = SORU;
+
+// Her seçenek için bir düğme
+SECENEKLER.forEach(function (secim) {
+  var dugme = document.createElement("button");
+  dugme.textContent = secim;
+  dugme.onclick = function () {
+    bulut.ekle("anket", { soru: SORU, secim: secim })
+      .then(function () { document.getElementById("durum").textContent = "Oyumuz kaydedildi."; })
+      .catch(function (hata) { document.getElementById("durum").textContent = hata.message; });
+  };
+  document.getElementById("secenekler").appendChild(dugme);
+});
+
+// Oyları her 3 saniyede bir okuyup sayıyoruz
+bulut.dinle("anket", { sinir: 200 }, function (kayitlar) {
+  var oylar = kayitlar.filter(function (k) { return k.soru === SORU; });
+  var html = "";
+  SECENEKLER.forEach(function (secim) {
+    var sayi = oylar.filter(function (k) { return k.secim === secim; }).length;
+    var yuzde = oylar.length ? Math.round(sayi * 100 / oylar.length) : 0;
+    html += "<p>" + secim + ": " + sayi + " oy</p>" +
+      "<div class='cubuk' style='width:" + yuzde + "%'></div>";
+  });
+  document.getElementById("sonuc").innerHTML = html;
+});
+</script>
+<script type="text/plain" data-sab="anket" data-dil="en" data-dosya="html">
+<h1>Mini poll</h1>
+<h2 id="soru"></h2>
+<div id="secenekler"></div>
+<p id="durum"></p>
+<div id="sonuc"></div>
+</script>
+<script type="text/plain" data-sab="anket" data-dil="en" data-dosya="js">
+var SORU = "What do we do most at break time?";
+var SECENEKLER = ["Chat", "Games", "Books"];
+
+document.getElementById("soru").textContent = SORU;
+
+// One button for every choice
+SECENEKLER.forEach(function (secim) {
+  var dugme = document.createElement("button");
+  dugme.textContent = secim;
+  dugme.onclick = function () {
+    bulut.ekle("anket", { soru: SORU, secim: secim })
+      .then(function () { document.getElementById("durum").textContent = "Our vote is saved."; })
+      .catch(function (hata) { document.getElementById("durum").textContent = hata.message; });
+  };
+  document.getElementById("secenekler").appendChild(dugme);
+});
+
+// Every 3 seconds we read the votes and count them
+bulut.dinle("anket", { sinir: 200 }, function (kayitlar) {
+  var oylar = kayitlar.filter(function (k) { return k.soru === SORU; });
+  var html = "";
+  SECENEKLER.forEach(function (secim) {
+    var sayi = oylar.filter(function (k) { return k.secim === secim; }).length;
+    var yuzde = oylar.length ? Math.round(sayi * 100 / oylar.length) : 0;
+    html += "<p>" + secim + ": " + sayi + " votes</p>" +
+      "<div class='cubuk' style='width:" + yuzde + "%'></div>";
+  });
+  document.getElementById("sonuc").innerHTML = html;
+});
+</script>
+
+<script>
+/* ---------- pure helpers: these functions are also copied into the app preview and the downloaded app ---------- */
+function tarihCoz(s) {
+  var m = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2}):(\d{2})(?:\.(\d+))?(Z|[+-]\d{2}(?::?\d{2})?)?$/.exec(String(s || ""));
+  if (!m) { var d0 = new Date(s); return isNaN(d0.getTime()) ? null : d0; }
+  var ms = m[7] ? Math.round(Number("0." + m[7]) * 1000) : 0;
+  var u = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6], ms), z = m[8];
+  if (z && z !== "Z") { var zz = z.replace(":", ""), sg = zz.charAt(0) === "-" ? -1 : 1, hh = +zz.slice(1, 3), mm = zz.length >= 5 ? +zz.slice(3, 5) : 0; u -= sg * (hh * 60 + mm) * 60000; }
+  return new Date(u);
+}
+function restIstegi(ayar, istek) {
+  var url = String(ayar.url).replace(/\/+$/, "") + "/rest/v1/" + istek.tablo + (istek.sorgu ? "?" + istek.sorgu : "");
+  var h = { apikey: ayar.anahtar };
+  if (/^eyJ/.test(ayar.anahtar)) h.Authorization = "Bearer " + ayar.anahtar;
+  if (istek.govde != null) h["Content-Type"] = "application/json";
+  if (istek.tercih) h.Prefer = istek.tercih;
+  var ac = typeof AbortController === "function" ? new AbortController() : null;
+  var zaman = ac ? setTimeout(function () { ac.abort(); }, 12000) : null;
+  var o = { method: istek.yontem, headers: h };
+  if (istek.govde != null) o.body = JSON.stringify(istek.govde);
+  if (ac) o.signal = ac.signal;
+  return fetch(url, o).then(function (y) {
+    clearTimeout(zaman);
+    return y.text().then(function (m) {
+      var g = m; try { g = m ? JSON.parse(m) : null; } catch (e) {}
+      return { durum: y.status, govde: g };
+    });
+  }, function (e) {
+    clearTimeout(zaman);
+    return { durum: 0, ag: true, sure: !!(e && e.name === "AbortError"), hataMesaji: String(e && e.message || e), govde: null };
+  });
+}
+function hataAcikla(s, dil, cevrimici) {
+  function t(en, tr) { return dil === "tr" ? tr : en; }
+  s = s || {};
+  var g = s.govde && typeof s.govde === "object" && !Array.isArray(s.govde) ? s.govde : {};
+  var kod = String(g.code || ""), msg = String(g.message || (typeof s.govde === "string" ? s.govde : "") || "");
+  var o = { tur: "bilinmeyen", m: "", ipucu: "", orijinal: (s.durum ? s.durum + " · " : "") + (kod ? kod + " · " : "") + msg.slice(0, 240) };
+  var durak = t("The address may be wrong, the school network may block it, or the free project may be paused (a free project pauses after about a week without use). The teacher can restore it in the Supabase dashboard.", "Adres yanlış olabilir, okul ağı engelliyor olabilir ya da ücretsiz proje duraklatılmış olabilir (ücretsiz proje yaklaşık bir hafta kullanılmayınca duraklar). Öğretmen Supabase panelinden projeyi yeniden başlatabilir (Restore).");
+  if (s.ayarYok) { o.tur = "ayar"; o.m = t("The cloud address or the key is missing.", "Bulut adresi ya da anahtar eksik."); o.ipucu = t("Let's fill in the connection card in Part 1.", "Bölüm 1'deki bağlantı kartını dolduralım."); o.orijinal = ""; return o; }
+  if (s.yerel) { o.tur = "yerel"; o.m = String(s.yerel); o.orijinal = ""; return o; }
+  if (s.ag) {
+    o.orijinal = s.hataMesaji || ""; o.kaynak = "tarayici";
+    if (cevrimici === false) { o.tur = "internet"; o.m = t("There is no internet connection.", "İnternet bağlantısı yok."); o.ipucu = t("Let's check the Wi-Fi, then try again.", "Wi-Fi'ye bakalım, sonra yeniden deneyelim."); }
+    else { o.tur = "ulasilamadi"; o.m = s.sure ? t("The server did not answer in time.", "Sunucu zamanında cevap vermedi.") : t("We could not reach the server.", "Sunucuya ulaşamadık."); o.ipucu = durak; }
+    return o;
+  }
+  var d = s.durum;
+  if ((d === 401 || d === 403) && kod === "42501") {
+    if (/row-level security/i.test(msg)) { o.tur = "rls"; o.m = t("The table's rule (RLS) does not allow this.", "Tablonun kuralı (RLS) buna izin vermiyor."); o.ipucu = t("The setup SQL may not have been run completely. The teacher can run it again.", "Kurulum SQL'i tam çalıştırılmamış olabilir. Öğretmen yeniden çalıştırabilir."); }
+    else { o.tur = "izin"; o.m = t("There is no permission for this.", "Bu işlem için izin yok."); o.ipucu = t("In this table, anyone who comes with the key may only read and add rows. Changing and deleting are closed.", "Bu tabloda anahtarla gelen herkes yalnız okuyabilir ve satır ekleyebilir. Değiştirmek ve silmek kapalı."); }
+    return o;
+  }
+  if (d === 401 || d === 403) { o.tur = "anahtar"; o.m = t("The key is wrong.", "Anahtar yanlış."); o.ipucu = t("Let's copy the publishable key again, from the first letter to the last.", "Publishable key'i ilk harfinden son harfine kadar yeniden kopyalayalım."); return o; }
+  if (d === 404) {
+    if (kod === "PGRST205" || kod === "42P01" || /schema cache|does not exist/i.test(msg)) { o.tur = "tablo"; o.m = t("The table sinif_kayit was not found.", "sinif_kayit tablosu bulunamadı."); o.ipucu = t("The setup SQL has not been run in this project yet, or it was run just now: let's wait a few seconds and try again.", "Bu projede kurulum SQL'i henüz çalıştırılmamış ya da az önce çalıştırıldı: birkaç saniye bekleyip yeniden deneyelim."); }
+    else { o.tur = "adres"; o.m = t("This address was not found.", "Bu adres bulunamadı."); o.ipucu = t("Let's check the Project URL: https://….supabase.co", "Project URL'ye bakalım: https://….supabase.co"); }
+    return o;
+  }
+  if (d === 400 || d === 409 || d === 422) {
+    if (kod === "23514") {
+      var c = (/check constraint "([^"]+)"/.exec(msg) || [])[1] || "";
+      o.tur = "check";
+      o.m = ({ oda_bicimi: t("The class code must have 3–20 characters: lowercase letters, digits and -.", "Sınıf kodu 3–20 karakter olmalı: küçük harf, rakam ve tire."), takma_ad_uzunlugu: t("The nickname must have 1–20 characters.", "Takma ad 1–20 karakter olmalı."), tablo_bicimi: t("The table name may use lowercase letters, digits and _.", "Tablo adında küçük harf, rakam ve _ olur."), veri_boyutu: t("The record is too long.", "Kayıt çok uzun.") })[c] || t("A rule of the table (CHECK) is broken.", "Tablonun bir kuralı (CHECK) tutmadı.");
+      o.ipucu = t("The database checked the rule and did not accept the row.", "Veritabanı kuralı denetledi ve satırı kabul etmedi.");
+      return o;
+    }
+    if (kod === "23502") { var col = (/column "([^"]+)"/.exec(msg) || [])[1] || ""; o.tur = "bos"; o.m = t(col + " cannot be empty.", col + " boş bırakılamaz."); return o; }
+    if (kod === "PGRST100") { o.tur = "sorgu"; o.m = t("The part after ? could not be understood.", "Soru işaretinden sonraki kısım anlaşılmadı."); o.ipucu = t("Every filter has the form column=operator.value, for example takma_ad=eq.Deniz", "Her süzgeç sütun=işlem.değer biçiminde yazılır, örneğin takma_ad=eq.Deniz"); return o; }
+    if (kod === "42703" || kod === "PGRST204") { o.tur = "sutun"; o.m = t("There is no such column.", "Böyle bir sütun yok."); o.ipucu = t("The columns: id, oda, takma_ad, tablo, veri, olusturma", "Sütunlar: id, oda, takma_ad, tablo, veri, olusturma"); return o; }
+    if (kod === "22P02" || kod === "22007" || kod === "22008") { o.tur = "deger"; o.m = t("A value has the wrong type.", "Bir değerin türü yanlış."); o.ipucu = t("For example, id takes only whole numbers: id=eq.5", "Örneğin id yalnız tam sayı alır: id=eq.5"); return o; }
+    o.tur = "istek"; o.m = t("The database did not accept the request.", "Veritabanı isteği kabul etmedi."); return o;
+  }
+  if (d >= 500) { o.tur = "sunucu"; o.m = t("The server is not answering right now.", "Sunucu şu an cevap vermiyor."); o.ipucu = durak; return o; }
+  o.m = t("Unexpected answer: " + d, "Beklenmeyen cevap: " + d); return o;
+}
+function uygunMu(metin, dil) {
+  function t(en, tr) { return dil === "tr" ? tr : en; }
+  function kotu() { return { ok: false, m: t("Let's write it more kindly. The whole class reads this.", "Daha kibar yazalım. Bunu bütün sınıf okuyor.") }; }
+  function ters(x) { return x.split("").reverse().join(""); }
+  var s = String(metin == null ? "" : metin);
+  if (/[^\s@]+@[^\s@]+\.[a-z]{2,}/i.test(s)) return { ok: false, m: t("We do not write e-mail addresses here.", "Buraya e-posta adresi yazmıyoruz.") };
+  if (/(\d[\s().-]*){7,}/.test(s)) return { ok: false, m: t("We do not write phone numbers here.", "Buraya telefon numarası yazmıyoruz.") };
+  if (/https?:|www\.|\.(com|net|org|io)\b/i.test(s)) return { ok: false, m: t("We do not write links here.", "Buraya bağlantı yazmıyoruz.") };
+  if (/(^|\s)@[\w.]{3,}/.test(s)) return { ok: false, m: t("We do not write social media names here.", "Buraya sosyal medya adı yazmıyoruz.") };
+  var n = s.replace(/İ/g, "i").replace(/I/g, "ı").toLowerCase()
+    .replace(/ı/g, "i").replace(/ğ/g, "g").replace(/ü/g, "u").replace(/ş/g, "s").replace(/ö/g, "o").replace(/ç/g, "c")
+    .replace(/0/g, "o").replace(/1/g, "i").replace(/3/g, "e").replace(/4/g, "a").replace(/5/g, "s").replace(/7/g, "t").replace(/@/g, "a").replace(/\$/g, "s").replace(/!/g, "i");
+  var kel = [], tek = "";
+  n.split(/[^a-z]+/).forEach(function (p) { if (!p) return; if (p.length === 1) { tek += p; return; } if (tek) { kel.push(tek); tek = ""; } kel.push(p); });
+  if (tek) kel.push(tek);
+  kel = kel.map(function (w) { return w.replace(/(.)\1+/g, "$1"); });
+  /* The words are stored backwards so that they are not readable on the screen. */
+  var ICINDE = "upsoro ritkis mirekis miyekis karay knevezep ephak tavag zisferes ilakezireg latpa kalas kasvay kalagnad nerevtog kcuf tihs hctib dratsab elohsa tnuc erohw".split(" ").map(ters);
+  var TAM = "kma qa co kis enbi anima kicma kcid tuls ftw".split(" ").map(ters);
+  for (var i = 0; i < kel.length; i++) {
+    for (var j = 0; j < TAM.length; j++) if (kel[i] === TAM[j]) return kotu();
+    for (j = 0; j < ICINDE.length; j++) if (kel[i].indexOf(ICINDE[j]) >= 0) return kotu();
+  }
+  return { ok: true, m: "" };
+}
+function bulutKur(ayar, gonder) {
+  var dil = ayar.dil === "en" ? "en" : "tr", sonEkle = 0, ekleSay = 0;
+  function t(en, tr) { return dil === "tr" ? tr : en; }
+  function hata(m) { return new Error(m); }
+  function acik(c) { var x = hataAcikla(c, dil, navigator.onLine); return x.m + (x.ipucu ? " " + x.ipucu : ""); }
+  function kacis(v) { return typeof v === "string" ? v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") : v; }
+  function iki(n) { return (n < 10 ? "0" : "") + n; }
+  function duz(r) {
+    var o = {}, v = r && r.veri && typeof r.veri === "object" ? r.veri : {};
+    for (var k in v) o[k] = kacis(v[k]);
+    var d = tarihCoz(r.olusturma);
+    o.id = r.id; o.takma_ad = kacis(r.takma_ad); o.olusturma = r.olusturma; o.saat = d ? iki(d.getHours()) + ":" + iki(d.getMinutes()) : "";
+    return o;
+  }
+  function tabloAdi(x) { var s = String(x == null ? "" : x); if (!/^[a-z0-9_]{1,30}$/.test(s)) throw hata(t("The table name may use lowercase letters, digits and _ (at most 30).", "Tablo adında küçük harf, rakam ve _ olur (en çok 30).")); return s; }
+  var GERCEK = { id: 1, olusturma: 1, takma_ad: 1 };
+  function sorgu(tablo, s) {
+    s = s || {};
+    var q = ["select=*", "oda=eq." + encodeURIComponent(ayar.oda), "tablo=eq." + encodeURIComponent(tablo)];
+    if (s.benim) q.push("takma_ad=eq." + encodeURIComponent(ayar.ben || ""));
+    else if (s.kim) q.push("takma_ad=eq." + encodeURIComponent(String(s.kim)));
+    if (s.bugun) { var g = new Date(); g.setHours(0, 0, 0, 0); q.push("olusturma=gte." + encodeURIComponent(g.toISOString())); }
+    var alan = String(s.sirala || "id"), n = Math.max(1, Math.min(200, Math.floor(Number(s.sinir) || 50)));
+    if (!/^[a-zA-Z_][a-zA-Z0-9_]{0,29}$/.test(alan)) throw hata(t("sirala takes a field name, for example \"puan\".", "sirala bir alan adı alır, örneğin \"puan\"."));
+    var tarayicida = !GERCEK[alan];
+    if (tarayicida) q.push("order=id.desc", "limit=200"); else q.push("order=" + alan + "." + (s.azalan ? "desc" : "asc"), "limit=" + n);
+    return { sorgu: q.join("&"), tarayicida: tarayicida, alan: alan, azalan: !!s.azalan, n: n };
+  }
+  function sirala(l, alan, azalan) {
+    return l.sort(function (a, b) {
+      var x = a[alan], y = b[alan], bx = x === undefined || x === null || x === "", by = y === undefined || y === null || y === "";
+      if (bx || by) return bx === by ? 0 : bx ? 1 : -1;
+      var r = typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y), "tr");
+      return azalan ? -r : r;
+    });
+  }
+  function kopya(x) { try { return JSON.parse(JSON.stringify(x || {})); } catch (e) { return {}; } }
+  var bulut = {
+    ekle: function (tablo, veri) {
+      return new Promise(function (ok) {
+        tablo = tabloAdi(tablo);
+        if (!ayar.ben) throw hata(t("First we choose a nickname.", "Önce bir takma ad seçelim."));
+        if (!veri || typeof veri !== "object" || Array.isArray(veri)) throw hata(t("bulut.ekle takes the data in { }: { metin: \"Hello\" }", "bulut.ekle veriyi { } içinde alır: { metin: \"Merhaba\" }"));
+        var temiz = {}, say = 0, dolu = false;
+        for (var k in veri) {
+          if (!Object.prototype.hasOwnProperty.call(veri, k)) continue;
+          if (!/^[a-zA-Z_][a-zA-Z0-9_]{0,29}$/.test(k)) throw hata(t("Field names use English letters, digits and _: " + k, "Alan adlarında İngilizce harf, rakam ve _ olur: " + k));
+          if (/^(id|oda|takma_ad|tablo|olusturma|saat)$/.test(k)) throw hata(t("The field name " + k + " is reserved. Let's choose another name.", k + " alan adı ayrılmış. Başka bir ad seçelim."));
+          var v = veri[k];
+          if (typeof v === "string") { v = v.trim(); if (v.length > 140) throw hata(t("At most 140 characters.", "En çok 140 karakter.")); var u = uygunMu(v, dil); if (!u.ok) throw hata(u.m); }
+          else if (typeof v === "number") { if (!isFinite(v)) throw hata(t("This number is not valid.", "Bu sayı geçerli değil.")); }
+          else if (v === undefined) throw hata(t("The value of " + k + " is empty (undefined). Is the id of the box right?", k + " alanının değeri boş (undefined). Kutunun id'si doğru mu?"));
+          else if (v !== null && typeof v !== "boolean") throw hata(t("A value is text, a number or true/false.", "Bir değer yazı, sayı ya da true/false olur."));
+          if (v !== "" && v !== null) dolu = true;
+          temiz[k] = v; if (++say > 8) throw hata(t("At most 8 fields.", "En çok 8 alan."));
+        }
+        if (!dolu) throw hata(t("Let's write something first.", "Önce bir şey yazalım."));
+        if (JSON.stringify(temiz).length > 800) throw hata(t("The record is too long.", "Kayıt çok uzun."));
+        var simdi = Date.now();
+        if (simdi - sonEkle < 2000) throw hata(t("Too fast: one record every 2 seconds.", "Çok hızlı: iki saniyede bir kayıt."));
+        if (++ekleSay > 100) throw hata(t("100 records from this page are enough. Let's reload the page.", "Bu sayfadan 100 kayıt yeter. Sayfayı yenileyelim."));
+        sonEkle = simdi;
+        ok(gonder({ yontem: "POST", tablo: "sinif_kayit", govde: { oda: ayar.oda, takma_ad: ayar.ben, tablo: tablo, veri: temiz }, tercih: "return=representation", is: "ekle", ttablo: tablo }));
+      }).then(function (c) {
+        if (c && c.durum >= 200 && c.durum < 300) return duz(Array.isArray(c.govde) ? c.govde[0] || {} : c.govde || {});
+        throw hata(acik(c));
+      });
+    },
+    oku: function (tablo, s, _dinle) {
+      var q;
+      return new Promise(function (ok) {
+        tablo = tabloAdi(tablo); q = sorgu(tablo, s);
+        ok(gonder({ yontem: "GET", tablo: "sinif_kayit", sorgu: q.sorgu, is: "oku", ttablo: tablo, secenek: kopya(s), dinle: !!_dinle }));
+      }).then(function (c) {
+        if (c && c.atlandi) return null;
+        if (!c || c.durum !== 200 || !Array.isArray(c.govde)) throw hata(acik(c));
+        var l = c.govde.map(duz);
+        if (q.tarayicida) l = sirala(l, q.alan, q.azalan).slice(0, q.n);
+        return l;
+      });
+    },
+    dinle: function (tablo, s, fn) {
+      if (typeof s === "function") { fn = s; s = {}; }
+      if (typeof fn !== "function") throw hata(t("The last part of bulut.dinle must be a function.", "bulut.dinle'nin son parçası bir fonksiyon olmalı."));
+      var son = null, mesgul = false;
+      function tur() {
+        if (mesgul || document.visibilityState === "hidden") return;
+        mesgul = true;
+        bulut.oku(tablo, s, true).then(function (l) {
+          mesgul = false; if (!l) return;
+          var j = JSON.stringify(l); if (j === son) return; son = j; fn(l);
+        }).catch(function (e) { mesgul = false; if (ayar.bildir) ayar.bildir(e); });
+      }
+      tur(); var z = setInterval(tur, 3000);
+      return function () { clearInterval(z); };
+    },
+    sil: function (id) {
+      return new Promise(function (ok) {
+        var n = Math.floor(Number(id)); if (!(n > 0)) throw hata(t("bulut.sil takes the id of a row: bulut.sil(12)", "bulut.sil bir satırın id'sini alır: bulut.sil(12)"));
+        ok(gonder({ yontem: "DELETE", tablo: "sinif_kayit", sorgu: "id=eq." + n + "&oda=eq." + encodeURIComponent(ayar.oda), tercih: "return=representation", is: "sil" }));
+      }).then(function (c) {
+        if (c && c.durum >= 200 && c.durum < 300) { var k = Array.isArray(c.govde) ? c.govde.length : 0; if (!k) throw hata(t("No row was deleted: the rule did not allow it, or there is no such row.", "Hiçbir satır silinmedi: kural izin vermedi ya da böyle bir satır yok.")); return k; }
+        throw hata(acik(c));
+      });
+    }
+  };
+  Object.defineProperty(bulut, "ben", { get: function () { return ayar.ben; } });
+  return bulut;
+}
+function onizlemeKoprusu(AYAR) {
+  var bekleyen = {}, no = 0, son = "", sonZaman = 0;
+  function yolla(m) { m.bulut = 1; m.cs = AYAR.cs; try { parent.postMessage(m, "*"); } catch (e) {} }
+  function bildir(m, satir) { m = String(m); var z = Date.now(); if (m === son && z - sonZaman < 4000) return; son = m; sonZaman = z; yolla({ tur: "hata", mesaj: m.slice(0, 300), satir: satir || 0 }); }
+  window.onerror = function (msg, src, satir) { bildir(msg, satir); return true; };
+  window.addEventListener("unhandledrejection", function (e) { var r = e.reason; bildir(r && r.message ? r.message : r); e.preventDefault(); });
+  ["log", "info", "warn", "error"].forEach(function (k) {
+    console[k] = function () {
+      var a = Array.prototype.slice.call(arguments).map(function (x) { if (typeof x === "string") return x; try { return JSON.stringify(x); } catch (e) { return String(x); } }).join(" ");
+      yolla({ tur: "log", mesaj: a.slice(0, 300) });
+    };
+  });
+  window.addEventListener("message", function (e) {
+    if (e.source !== parent) return; var d = e.data;
+    if (d && d.bulut === 1 && d.tur === "cevap" && d.cs === AYAR.cs && bekleyen[d.no]) { var f = bekleyen[d.no]; delete bekleyen[d.no]; f(d.sonuc); }
+  });
+  document.addEventListener("submit", function (e) { e.preventDefault(); }, true);
+  AYAR.bildir = function (e) { bildir(e && e.message ? e.message : e); };
+  window.bulut = bulutKur(AYAR, function (istek) {
+    return new Promise(function (ok) { var n = ++no; bekleyen[n] = ok; yolla({ tur: "istek", no: n, istek: JSON.parse(JSON.stringify(istek)) }); });
+  });
+}
+function indirKoprusu(AYAR) {
+  var dil = AYAR.dil, AD = "bulut-takma-ad";
+  function t(en, tr) { return dil === "tr" ? tr : en; }
+  function durum(m) {
+    var d = document.getElementById("bulut-durum");
+    if (!d) { if (!m || !document.body) return; d = document.createElement("div"); d.id = "bulut-durum"; d.setAttribute("role", "status"); d.style.cssText = "position:fixed;left:8px;right:8px;bottom:8px;z-index:99;background:#fbe1dc;color:#7a1e16;border:2px solid #c4372c;border-radius:6px;padding:8px 10px;font:15px/1.4 sans-serif"; document.body.appendChild(d); }
+    d.textContent = m || ""; d.style.display = m ? "block" : "none";
+  }
+  AYAR.bildir = function (e) { durum(e && e.message ? e.message : String(e)); };
+  try { AYAR.ben = localStorage.getItem(AD) || ""; } catch (e) { AYAR.ben = ""; }
+  window.addEventListener("error", function (e) { durum(String(e.message || e)); });
+  window.addEventListener("unhandledrejection", function (e) { var r = e.reason; durum(r && r.message ? r.message : String(r)); });
+  window.bulut = bulutKur(AYAR, function (istek) {
+    if (!AYAR.url || !AYAR.anahtar) return Promise.resolve({ ayarYok: true });
+    return restIstegi(AYAR, istek).then(function (c) { if (c.durum >= 200 && c.durum < 300 && istek.yontem !== "GET") durum(""); return c; });
+  });
+  function cubuk() {
+    var c = document.createElement("div"); c.id = "bulut-ad";
+    c.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 10px;margin:0 0 12px;background:#f3ecdb;border:2px solid #6b4629;border-radius:6px;font:16px sans-serif";
+    function dg(yazi) { var b = document.createElement("button"); b.textContent = yazi; b.style.cssText = "min-height:44px;padding:6px 14px;font:inherit"; return b; }
+    function ciz() {
+      c.innerHTML = "";
+      if (AYAR.ben) { var s = document.createElement("span"); s.textContent = t("Our nickname: ", "Takma adımız: ") + AYAR.ben; var b = dg(t("Change", "Değiştir")); b.onclick = function () { AYAR.ben = ""; ciz(); }; c.appendChild(s); c.appendChild(b); return; }
+      var l = document.createElement("label"); l.textContent = t("Our nickname: ", "Takma adımız: ");
+      var i = document.createElement("input"); i.maxLength = 20; i.id = "bulut-ad-kutu"; i.setAttribute("autocomplete", "off"); i.style.cssText = "min-height:44px;font:inherit;padding:6px 8px";
+      var b2 = dg(t("OK", "Tamam"));
+      b2.onclick = function () {
+        var v = i.value.trim(); if (!v || v.length > 20) { durum(t("A nickname has 1–20 characters.", "Takma ad 1–20 karakter olur.")); return; }
+        var u = uygunMu(v, dil); if (!u.ok) { durum(u.m); return; }
+        AYAR.ben = v; try { localStorage.setItem(AD, v); } catch (e) {} durum(""); ciz();
+      };
+      l.appendChild(i); c.appendChild(l); c.appendChild(b2);
+    }
+    ciz(); document.body.insertBefore(c, document.body.firstChild);
+  }
+  if (document.body) cubuk(); else document.addEventListener("DOMContentLoaded", cubuk);
+}
+</script>
+<script>
+(function(){
+"use strict";
+var KEY = "secmeli-bulut-v1", DKEY = "secmeli-bulut-deneme-v1";
+var FAST = location.hash.indexOf("fast") >= 0;
+var RM = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+function moving(){ return !FAST && !RM; }
+function $(id){ return document.getElementById(id); }
+var AY = (typeof BULUT_AYARI === "object" && BULUT_AYARI) ? BULUT_AYARI : {};
+
+var S = {v:1, lang:"tr", start:null, done:{}, pred:{}, ben:"", oda:null, kaynak:"ogretmen", ogr:{url:"", anahtar:""}, kendi:{url:"", anahtar:""}, app:{sablon:"defter", sekme:"js", kod:{}, akt:{}}, g4:{}, f3:{kim:"herkes", sira:"yeni", sinir:10, bugun:false}, sonEkle:null, quiz:{}, quizSent:false, sentAt:null, name:"", cls:""};
+try { var saved = JSON.parse(localStorage.getItem(KEY) || "{}"); if (saved && saved.v === 1) for (var k in saved) if (k in S) S[k] = saved[k]; } catch (e) {}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); return true; } catch (e) { return false; } }
+
+/* transient state, not saved */
+var T = {fb:{}, hint:{}, startMsg:false, qfb:"", copied:false, test:null, keyUyari:"", pano:[], bizim:{}, yeniler:{}, sonId:0, panoAnahtar:"", panoMesgul:false, panoHata:null, panoZaman:0, panoGorunur:false, panoSig:"", hataSay:0, tik:0, sonPano:null, sonPanoTam:null, f3sonuc:null, f3bekle:false, silSonuc:null, elSonuc:null, yans:false, onzGorunur:false, cs:"", onzSatir:null, olog:[], gozlem:[], calisti:false, g4fb:null, pmsg:null, sonGonder:0, sablonEk:0, b2fb:null, okSay:{}};
+
+function t(en, tr){ return S.lang === "tr" ? tr : en; }
+function L(x){ return x[S.lang === "tr" ? 1 : 0]; }
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+function term(en, tr){ return S.lang === "tr" ? '<b class="term">' + tr + '</b> <span class="gl" lang="en">(' + en + ')</span>' : '<b class="term">' + en + '</b> <span class="gl" lang="tr">(' + tr + ')</span>'; }
+function pad(n){ return (n < 10 ? "0" : "") + n; }
+function mmss(s){ s = Math.max(0, Math.floor(s)); return pad(Math.floor(s / 60)) + ":" + pad(s % 60); }
+function elapsed(){ if (!S.start) return 0; return ((S.quizSent && S.sentAt ? S.sentAt : Date.now()) - S.start) / 1000; }
+function when(ms0){ var d = new Date(ms0); return pad(d.getDate()) + "." + pad(d.getMonth() + 1) + "." + d.getFullYear() + " " + pad(d.getHours()) + ":" + pad(d.getMinutes()); }
+function saatYaz(iso, sn){ var d = tarihCoz(iso); if (!d) return ""; return pad(d.getHours()) + ":" + pad(d.getMinutes()) + (sn ? ":" + pad(d.getSeconds()) : ""); }
+function dec(x){ try { return decodeURIComponent(x); } catch (e) { return x; } }
+var KAP = 'autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"';
+
+var IC = {
+  play:'<path d="M7 4l13 8-13 8z" fill="currentColor" stroke="none"/>',
+  ok:'<path d="M4 12l5 5L20 6"/>',
+  x:'<path d="M5 5l14 14M19 5L5 19"/>',
+  hint:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/>',
+  down:'<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',
+  reset:'<path d="M4 4v6h6"/><path d="M4.5 15a8 8 0 1 0 1.5-9L4 10"/>',
+  copy:'<rect x="8" y="8" width="12" height="12"/><path d="M16 8V4H4v12h4"/>',
+  check:'<path d="M5 12l4 4 10-10"/>',
+  send:'<path d="M3 11l18-8-8 18-2-8z"/>',
+  plug:'<path d="M9 3v5M15 3v5M6 8h12v4a6 6 0 0 1-12 0zM12 18v3"/>',
+  trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/>',
+  screen:'<rect x="3" y="4" width="18" height="12"/><path d="M8 20h8M12 16v4"/>',
+  cloud:'<path d="M7 18h11a4 4 0 0 0 .5-8A6 6 0 0 0 7 9a4.5 4.5 0 0 0 0 9z"/>',
+  dice:'<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><circle cx="15" cy="9" r="1.2" fill="currentColor"/><circle cx="9" cy="15" r="1.2" fill="currentColor"/>'
+};
+function ico(n, sz){ sz = sz || 20; return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[n] + '</svg>'; }
+
+/* ---------- settings ---------- */
+function normOda(s){ return String(s == null ? "" : s).replace(/İ/g, "i").replace(/I/g, "i").toLowerCase().replace(/ı/g, "i").replace(/ğ/g, "g").replace(/ü/g, "u").replace(/ş/g, "s").replace(/ö/g, "o").replace(/ç/g, "c").replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "").slice(0, 20); }
+function odaKodu(){ return normOda(S.oda == null ? (AY.oda || "") : S.oda); }
+function normUrl(u){ return String(u || "").trim().replace(/\/+$/, "").replace(/\/rest\/v1.*$/i, "").replace(/\/+$/, ""); }
+function aktif(){
+  if (S.kaynak === "deneme") return {kaynak:"deneme", url:"", anahtar:""};
+  if (S.kaynak === "kendi") return {kaynak:"kendi", url:normUrl(S.kendi.url), anahtar:String(S.kendi.anahtar || "").trim()};
+  return {kaynak:"ogretmen", url:normUrl(S.ogr.url || AY.url || ""), anahtar:String(S.ogr.anahtar || AY.anahtar || "").trim()};
+}
+function urlKontrol(u){
+  if (!u) return t("The Project URL is missing.", "Project URL eksik.");
+  if (!/^https:\/\//i.test(u)) return t("The Project URL starts with https://", "Project URL https:// ile başlar.");
+  if (/supabase\.com/i.test(u)) return t("This is the address of the dashboard. We need the Project URL: https://….supabase.co", "Bu, panelin adresi. Bize Project URL gerekiyor: https://….supabase.co");
+  if (!/^https:\/\/[a-z0-9.-]+(:\d+)?$/i.test(u)) return t("A Project URL looks like https://abcdefghij.supabase.co, with nothing after it.", "Project URL şöyle görünür: https://abcdefghij.supabase.co, arkasında başka bir şey olmaz.");
+  return "";
+}
+function anahtarTuru(k){
+  k = String(k || "").trim();
+  if (!k) return "bos";
+  if (/^sb_secret_/i.test(k)) return "gizli";
+  if (/^sb_publishable_/.test(k)) return "acik";
+  if (/^eyJ/.test(k)) { try { var p = JSON.parse(atob(k.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))); if (p.role === "service_role") return "gizli"; if (p.role === "anon") return "acik"; } catch (e) {} return "belirsiz"; }
+  return "belirsiz";
+}
+function maske(k){ k = String(k || ""); return k.length <= 20 ? k.slice(0, 8) + "…" : k.slice(0, 20) + "…"; }
+function kisaUrl(u){ return String(u).replace(/^https:\/\//, ""); }
+function benKontrol(v){
+  v = String(v || "").trim();
+  if (!v) return {ok:false, m:t("Let's write a nickname.", "Bir takma ad yazalım.")};
+  if (v.length > 20) return {ok:false, m:t("At most 20 characters.", "En çok 20 karakter.")};
+  if (!/^[A-Za-z0-9 _.\-çğıöşüÇĞİÖŞÜâÂîÎûÛ]+$/.test(v)) return {ok:false, m:t("Only letters, digits, space, - and _.", "Yalnız harf, rakam, boşluk, - ve _.")};
+  var u = uygunMu(v, S.lang); if (!u.ok) return u;
+  return {ok:true, m:""};
+}
+function benGecerli(){ return benKontrol(S.ben).ok; }
+var AD1 = ["Mavi", "Hızlı", "Sessiz", "Parlak", "Cesur", "Yeşil", "Kırmızı", "Bilge", "Neşeli", "Gece"], AD2 = ["Kartal", "Yunus", "Tilki", "Baykuş", "Kaplan", "Martı", "Ceylan", "Ahtapot", "Penguen", "Vaşak"];
+function adUret(){ return AD1[Math.floor(Math.random() * AD1.length)] + " " + AD2[Math.floor(Math.random() * AD2.length)] + " " + (10 + Math.floor(Math.random() * 90)); }
+
+/* ---------- sending: cloud or practice ---------- */
+function gonder(istek, nereden){
+  var a = aktif(), p;
+  if (a.kaynak === "deneme") p = new Promise(function(r){ setTimeout(function(){ r(yerelRest(istek)); }, 60); });
+  else if (!a.url || !a.anahtar || urlKontrol(a.url) || anahtarTuru(a.anahtar) === "gizli") p = Promise.resolve({ayarYok:true});
+  else p = restIstegi(a, istek);
+  var kayit = {istek:istek, nereden:nereden, ayar:{url:a.url, anahtar:a.anahtar, kaynak:a.kaynak}, zaman:Date.now()};
+  return p.then(function(s){ kayit.sonuc = s; gozle(kayit); return s; });
+}
+function gozle(k){
+  var i = k.istek, s = k.sonuc, ok = s.durum >= 200 && s.durum < 300;
+  if (k.nereden === "pano") { T.sonPano = k; if (!/(^|&)id=gt\./.test(i.sorgu || "")) T.sonPanoTam = k; }
+  if (ok && i.yontem === "POST" && k.ayar.kaynak === "kendi" && i.govde && i.govde.tablo !== "baglanti_testi" && !S.done.kendiYaz) { S.done.kendiYaz = 1; save(); setTimeout(function(){ rTabs(); r6(); }, 0); }
+  if (k.nereden === "onizleme") {
+    T.gozlem.push({yontem:i.yontem, ttablo:i.ttablo, secenek:i.secenek || {}, veri:i.govde && i.govde.veri, ok:ok});
+    if (T.gozlem.length > 300) T.gozlem.shift();
+    ologIstek(k); kontrol4(false);
+  }
+}
+
+/* practice mode: a small PostgREST-like store in this browser (not shared) */
+var DSUT = ["id", "oda", "takma_ad", "tablo", "veri", "olusturma"];
+function yerelOku(){ try { var d = JSON.parse(localStorage.getItem(DKEY) || "null"); if (d && Array.isArray(d.rows)) return d; } catch (e) {} return {n:0, rows:[]}; }
+function yerelRest(istek){
+  function c(d, g){ return {durum:d, govde:g, deneme:true}; }
+  function pg(code, msg){ return {code:code, details:null, hint:null, message:msg}; }
+  if (istek.tablo !== "sinif_kayit") return c(404, pg("PGRST205", "Could not find the table 'public." + istek.tablo + "' in the schema cache"));
+  var db = yerelOku();
+  if (istek.yontem === "GET") {
+    var rows = db.rows.slice(), sel = "*", ord = "", lim = null, parts = (istek.sorgu || "").split("&").filter(Boolean);
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i], e = p.indexOf("=");
+      if (e < 0) return c(400, pg("PGRST100", '"failed to parse filter (' + p + ')" (line 1, column 1)'));
+      var k = dec(p.slice(0, e)), v = dec(p.slice(e + 1));
+      if (k === "select") { sel = v; continue; }
+      if (k === "order") { ord = v; continue; }
+      if (k === "limit") { lim = parseInt(v, 10); if (isNaN(lim)) return c(400, pg("PGRST100", '"failed to parse limit (' + v + ')"')); continue; }
+      if (DSUT.indexOf(k) < 0) return c(400, pg("42703", "column sinif_kayit." + k + " does not exist"));
+      var m = /^(eq|neq|gt|gte|lt|lte)\.([\s\S]*)$/.exec(v);
+      if (!m) return c(400, pg("PGRST100", '"failed to parse filter (' + v + ')" (line 1, column ' + (v.length + 1) + ')'));
+      if (k === "id" && !/^-?\d+$/.test(m[2])) return c(400, pg("22P02", 'invalid input syntax for type bigint: "' + m[2] + '"'));
+      rows = rows.filter(yerelSuzgec(k, m[1], m[2]));
+    }
+    if (ord) {
+      var ol = ord.split(",").map(function(x){ var a = x.split("."); return {k:a[0], d:a[1] === "desc"}; });
+      for (var j = 0; j < ol.length; j++) if (DSUT.indexOf(ol[j].k) < 0) return c(400, pg("42703", "column sinif_kayit." + ol[j].k + " does not exist"));
+      rows.sort(function(a, b){ for (var q = 0; q < ol.length; q++) { var x = a[ol[q].k], y = b[ol[q].k], r = x < y ? -1 : x > y ? 1 : 0; if (r) return ol[q].d ? -r : r; } return 0; });
+    }
+    if (lim != null) rows = rows.slice(0, Math.max(0, lim));
+    if (sel !== "*") {
+      var cols = sel.split(",");
+      for (var z = 0; z < cols.length; z++) if (DSUT.indexOf(cols[z]) < 0) return c(400, pg("42703", "column sinif_kayit." + cols[z] + " does not exist"));
+      rows = rows.map(function(r){ var o = {}; cols.forEach(function(cl){ o[cl] = r[cl]; }); return o; });
+    }
+    return c(200, rows);
+  }
+  if (istek.yontem === "POST") {
+    var g = Array.isArray(istek.govde) ? istek.govde[0] : istek.govde; g = g || {};
+    var ks = Object.keys(g);
+    for (var y = 0; y < ks.length; y++) { if (DSUT.indexOf(ks[y]) < 0) return c(400, pg("PGRST204", "Could not find the '" + ks[y] + "' column of 'sinif_kayit' in the schema cache")); if (ks[y] === "id") return c(400, pg("428C9", 'cannot insert a non-DEFAULT value into column "id"')); }
+    var nn = ["oda", "takma_ad", "tablo", "veri"];
+    for (y = 0; y < nn.length; y++) if (g[nn[y]] == null) return c(400, pg("23502", 'null value in column "' + nn[y] + '" of relation "sinif_kayit" violates not-null constraint'));
+    function ck(ad){ return c(400, pg("23514", 'new row for relation "sinif_kayit" violates check constraint "' + ad + '"')); }
+    if (!/^[a-z0-9-]{3,20}$/.test(String(g.oda))) return ck("oda_bicimi");
+    if (!/^[a-z0-9_]{1,30}$/.test(String(g.tablo))) return ck("tablo_bicimi");
+    var ta = String(g.takma_ad); if (ta.length > 20 || !ta.trim()) return ck("takma_ad_uzunlugu");
+    if (typeof g.veri !== "object" || Array.isArray(g.veri) || JSON.stringify(g.veri).length > 1000) return ck("veri_boyutu");
+    db.n++;
+    var row = {id:db.n, oda:g.oda, takma_ad:g.takma_ad, tablo:g.tablo, veri:g.veri, olusturma:new Date().toISOString()};
+    db.rows.push(row); if (db.rows.length > 1000) db.rows.shift();
+    try { localStorage.setItem(DKEY, JSON.stringify(db)); } catch (e2) {}
+    return c(201, istek.tercih === "return=representation" ? [row] : null);
+  }
+  return c(401, pg("42501", "permission denied for table sinif_kayit"));
+}
+function yerelSuzgec(k, op, v){
+  return function(r){
+    var x = r[k], y = v;
+    if (k === "id") { x = Number(x); y = Number(v); }
+    else if (k === "olusturma") { x = (tarihCoz(x) || 0).valueOf(); y = (tarihCoz(v) || 0).valueOf(); }
+    else { x = typeof x === "object" ? JSON.stringify(x) : String(x); }
+    switch (op) { case "eq": return x === y; case "neq": return x !== y; case "gt": return x > y; case "gte": return x >= y; case "lt": return x < y; case "lte": return x <= y; }
+    return false;
+  };
+}
+
+/* ---------- request and SQL views ---------- */
+var OPS = {eq:"=", neq:"<>", gt:">", gte:">=", lt:"<", lte:"<="};
+function sqlDeger(v, sutun){
+  if (sutun === "id" && /^-?\d+$/.test(String(v))) return String(v);
+  if (typeof v === "number" || typeof v === "boolean") return String(v);
+  if (v === null) return "NULL";
+  if (typeof v === "object") v = JSON.stringify(v);
+  return "'" + String(v).replace(/'/g, "''") + "'";
+}
+function sqlKarsiligi(istek){
+  var tb = istek.tablo;
+  if (istek.yontem === "POST") { var g = istek.govde || {}, cl = Object.keys(g); return "INSERT INTO " + tb + " (" + cl.join(", ") + ")\nVALUES (" + cl.map(function(k){ return sqlDeger(g[k]); }).join(", ") + ");"; }
+  var sel = "*", w = [], o = [], lim = "", diger = [];
+  (istek.sorgu || "").split("&").filter(Boolean).forEach(function(p){
+    var e = p.indexOf("="), k = e < 0 ? p : p.slice(0, e), v = e < 0 ? "" : dec(p.slice(e + 1));
+    if (k === "select") sel = v.split(",").join(", ");
+    else if (k === "order") o = v.split(",").map(function(x){ var a = x.split("."); return a[0] + (a[1] === "desc" ? " DESC" : ""); });
+    else if (k === "limit") lim = v;
+    else { var m = /^(eq|neq|gt|gte|lt|lte)\.([\s\S]*)$/.exec(v); if (m && e >= 0) w.push(k + " " + OPS[m[1]] + " " + sqlDeger(m[2], k)); else diger.push(dec(p)); }
+  });
+  var s = istek.yontem === "DELETE" ? "DELETE FROM " + tb : "SELECT " + sel + "\nFROM " + tb;
+  if (w.length) s += "\nWHERE " + w.join("\n  AND ");
+  if (o.length) s += "\nORDER BY " + o.join(", ");
+  if (lim) s += "\nLIMIT " + lim;
+  s += ";";
+  if (diger.length) s += "\n-- " + t("not understood: ", "anlaşılmadı: ") + diger.join(" & ");
+  return s;
+}
+function fetchKodu(istek, a){
+  var url = (a.kaynak === "deneme" ? "https://" + t("practice", "deneme") + ".bu-cihaz" : (a.url || "https://PROJE.supabase.co")) + "/rest/v1/" + istek.tablo + (istek.sorgu ? "?" + istek.sorgu : "");
+  var L2 = ['fetch("' + url + '", {', '  method: "' + istek.yontem + '",', '  headers: {', '    apikey: "' + (a.kaynak === "deneme" ? "–" : maske(a.anahtar)) + '"'];
+  if (/^eyJ/.test(a.anahtar || "")) { L2[L2.length - 1] += ","; L2.push('    Authorization: "Bearer ' + maske(a.anahtar) + '"'); }
+  if (istek.govde != null) { L2[L2.length - 1] += ","; L2.push('    "Content-Type": "application/json"'); }
+  if (istek.tercih) { L2[L2.length - 1] += ","; L2.push('    Prefer: "' + istek.tercih + '"'); }
+  L2.push("  }" + (istek.govde != null ? "," : ""));
+  if (istek.govde != null) L2.push("  body: JSON.stringify(" + JSON.stringify(istek.govde) + ")");
+  L2.push("});");
+  return L2.join("\n");
+}
+function fetchHTML(istek, a){ return esc(fetchKodu(istek, a)).replace("/rest/v1/" + istek.tablo, '<mark>/rest/v1/' + istek.tablo + '</mark>').replace('method: "' + istek.yontem + '"', 'method: <mark>"' + istek.yontem + '"</mark>'); }
+var DURUM = {200:"OK", 201:"Created", 204:"No Content", 400:"Bad Request", 401:"Unauthorized", 403:"Forbidden", 404:"Not Found", 409:"Conflict", 500:"Internal Server Error", 503:"Service Unavailable"};
+function cevapMetni(s){
+  if (!s) return "";
+  if (s.ayarYok) return t("(not sent: the cloud setting is missing)", "(gönderilmedi: bulut ayarı eksik)");
+  if (s.ag) return t("(no answer: ", "(cevap yok: ") + (s.hataMesaji || "") + ")";
+  var g = s.govde, body;
+  if (Array.isArray(g)) body = g.length > 2 ? JSON.stringify(g.slice(0, 2), null, 2).replace(/\n\]$/, ",\n  …\n]") + "\n· " + g.length + " " + t("rows", "satır") : JSON.stringify(g, null, 2) + (g.length ? "" : t("  · empty list: no rows", "  · boş liste: satır yok"));
+  else body = g == null ? "" : (typeof g === "string" ? g : JSON.stringify(g, null, 2));
+  return s.durum + " " + (DURUM[s.durum] || "") + (s.deneme ? t(" · practice, this device", " · deneme, bu cihaz") : "") + (body ? "\n" + body : "");
+}
+function anatomi(q){
+  var parts = (q || "").split("&").filter(Boolean), sawW = false, h = '<div class="anat2">';
+  parts.forEach(function(p, i){
+    var e = p.indexOf("="), k = e < 0 ? p : p.slice(0, e), v = e < 0 ? "" : dec(p.slice(e + 1)), lab, cl = "a3";
+    if (k === "select") { lab = "SELECT " + v.split(",").join(", "); cl = "a1"; }
+    else if (k === "order") { lab = "ORDER BY " + v.split(",").map(function(x){ var a = x.split("."); return a[0] + (a[1] === "desc" ? " DESC" : ""); }).join(", "); cl = "a4"; }
+    else if (k === "limit") { lab = "LIMIT " + v; cl = "a2"; }
+    else { var m = /^(eq|neq|gt|gte|lt|lte)\.([\s\S]*)$/.exec(v); lab = m ? (sawW ? "AND " : "WHERE ") + k + " " + OPS[m[1]] + " " + sqlDeger(m[2], k) : "?"; sawW = true; }
+    h += '<span class="' + cl + '"><code>' + (i ? "&amp;" : "?") + esc(k + (e < 0 ? "" : "=" + v)) + '</code><i>' + esc(lab) + '</i></span>';
+  });
+  return h + '</div>';
+}
+function istekPanel(k, bos){
+  if (!k) return '<p class="note small">' + bos + '</p>';
+  return '<div class="req"><div><div class="lab">' + t("The request (JavaScript fetch)", "İstek (JavaScript fetch)") + '</div><pre class="code">' + fetchHTML(k.istek, k.ayar) + '</pre></div><div><div class="lab">' + t("The same job in SQL", "Aynı iş SQL ile") + '</div><pre class="code sql">' + esc(sqlKarsiligi(k.istek)) + '</pre><div class="lab">' + t("The answer", "Cevap") + '</div><pre class="code ans">' + esc(cevapMetni(k.sonuc)) + '</pre></div></div>';
+}
+function kaynakAdi(k){ return k === "tarayici" ? t("Browser", "Tarayıcı") : "Supabase"; }
+function hataHTML(x){ return esc(x.m + (x.ipucu ? " " + x.ipucu : "")) + (x.orijinal ? '<span class="orig">' + kaynakAdi(x.kaynak) + ': ' + esc(x.orijinal) + '</span>' : ''); }
+
+/* ---------- parts, tabs, top ---------- */
+var PARTS = [
+  {n:1, m:4, s:["Connect", "Bağlanalım"]},
+  {n:2, m:7, s:["First record", "İlk kayıt"]},
+  {n:3, m:8, s:["Under the hood", "Perde arkası"]},
+  {n:4, m:14, s:["Our app", "Uygulamamız"]},
+  {n:5, m:3, s:["Share", "Paylaşalım"]},
+  {n:6, m:0, ek:true, s:["Own cloud", "Kendi bulutum"]},
+  {n:7, m:4, s:["Quiz", "Test"]}
+];
+function partDone(n){
+  if (n === 4) return ["defter", "skor", "anket"].some(function(s){ return SAB[s].g.filter(function(g){ return S.g4[g.id]; }).length >= 3; });
+  var ids = {1:["b1ad", "b1bag"], 2:["b2gonder"], 3:["g31", "g32", "g33"], 5:["b5"], 6:["kendiBag", "kendiYaz"], 7:["quiz"]}[n];
+  return ids.every(function(id){ return S.done[id]; });
+}
+function rTop(){
+  document.documentElement.lang = S.lang;
+  $("ltr").setAttribute("aria-pressed", S.lang === "tr"); $("len").setAttribute("aria-pressed", S.lang === "en");
+  $("brand").textContent = t("Cloud workshop", "Bulut atölyesi");
+  $("brandsub").textContent = t("Elective course", "Seçmeli ders");
+  document.title = t("Cloud workshop · Elective course", "Bulut atölyesi · Seçmeli ders");
+  var sb = $("startb"); sb.textContent = S.start ? t("Lesson running", "Ders sürüyor") : t("Start lesson", "Derse başla"); sb.disabled = !!S.start;
+  tick();
+}
+function tick(){ var el = $("timer"); if (!el) return; var s = elapsed(); el.textContent = mmss(s) + " / 40:00"; el.classList.toggle("late", s > 2400); }
+function mins(p){ return p.ek ? t("Extra task", "Ek görev") : p.m + " " + t("min", "dk"); }
+function rTabs(){
+  var h = "";
+  PARTS.forEach(function(p){ var dn = partDone(p.n); h += '<button class="tab' + (p.ek ? " ek" : "") + (dn ? " dn" : "") + '" data-act="go" data-n="' + p.n + '" aria-label="' + t("Part", "Bölüm") + " " + p.n + ": " + L(p.s) + (p.ek ? ", " + t("extra task", "ek görev") : "") + (dn ? ", " + t("done", "tamam") : "") + '"><b>' + (dn ? ico("check", 15) : "") + p.n + '</b><span>' + L(p.s) + '</span><small>' + mins(p) + '</small></button>'; });
+  $("tabs").innerHTML = h; $("tabs").setAttribute("aria-label", t("Parts", "Bölümler"));
+}
+function kickHTML(n){ var p = PARTS[n - 1]; return t("Part", "Bölüm") + " " + n + " · " + mins(p) + (partDone(n) ? ' <span class="ok">' + ico("check", 16) + t("done", "tamam") + '</span>' : ''); }
+function head(n, title){ return '<div class="dh wood' + (PARTS[n - 1].ek ? " ekdh" : "") + '"><div class="plate"><span class="pno">' + n + '</span><div><div class="kick" id="kick' + n + '">' + kickHTML(n) + '</div><h2>' + title + '</h2></div></div><span class="pull" aria-hidden="true"></span></div>'; }
+function rKick(n){ var el = $("kick" + n); if (el) el.innerHTML = kickHTML(n); }
+function job(txt){ return '<div class="job"><b>' + t("Our task", "Görevimiz") + '</b><span>' + txt + '</span></div>'; }
+function tkBox(id, no, title, body, dn){
+  dn = dn == null ? !!S.done[id] : dn;
+  return '<div class="tk' + (dn ? " dn" : "") + '" id="t-' + id + '"><div class="tk-h"><span class="no">' + no + '</span><span class="tt">' + title + '</span>' + (dn ? '<span class="ic">' + ico("check", 22) + '</span>' : '') + '</div><div class="tk-b">' + body + '</div></div>';
+}
+function predHTML(id, q, opts, a, shown){
+  var pv = S.pred[id], h = '<div class="pred" id="pred-' + id + '"><h4>' + q + '</h4><div class="popts">';
+  opts.forEach(function(o, j){ var cl = shown ? (j === a ? " good" : pv === j ? " bad" : "") : ""; h += '<button class="popt' + cl + '" data-act="pred" data-id="' + id + '" data-o="' + j + '" aria-pressed="' + (pv === j) + '"' + (shown ? " disabled" : "") + '>' + L(o) + '</button>'; });
+  return h + '</div>' + (pv != null && !shown ? '<p class="small" style="margin:6px 0 0">' + t("Our guess is saved.", "Tahminimiz kaydedildi.") + '</p>' : '') + '</div>';
+}
+function heroSVG(){
+  function tab(x, y, c){ return '<g transform="translate(' + x + ' ' + y + ')"><rect width="96" height="66" rx="10" fill="#1d1a16"/><rect x="7" y="7" width="82" height="52" rx="3" fill="#f7f4ea"/><rect x="13" y="14" width="44" height="8" rx="2" fill="' + c + '"/><rect x="13" y="28" width="66" height="6" rx="2" fill="#a9c8e6"/><rect x="13" y="40" width="58" height="6" rx="2" fill="#a9c8e6"/></g>'; }
+  var wires = [[104, 47, 148, 112], [276, 47, 232, 112], [104, 231, 148, 186], [276, 231, 232, 186]].map(function(w){ return '<path d="M' + w[0] + ' ' + w[1] + 'L' + w[2] + ' ' + w[3] + '" stroke="#6b4629" stroke-width="3" stroke-dasharray="7 6"/><rect x="' + ((w[0] + w[2]) / 2 - 6) + '" y="' + ((w[1] + w[3]) / 2 - 6) + '" width="12" height="12" fill="#ffe14d" stroke="#211d18" stroke-width="2"/>'; }).join("");
+  return '<svg class="cab" viewBox="0 0 380 290" role="img" aria-label="' + t("Four tablets connected to one database cabinet in the cloud.", "Buluttaki tek bir veritabanı dolabına bağlı dört tablet.") + '">' +
+    '<path d="M118 150C88 150 84 112 112 104C108 70 148 56 170 74C184 44 230 44 242 74C270 66 294 90 282 116C306 122 302 152 276 152Z" fill="#fffdf4" stroke="#d6ac4c" stroke-width="3"/>' + wires +
+    '<rect x="139" y="84" width="102" height="12" rx="3" fill="#a87b52" stroke="#2b1d14" stroke-width="2.5"/><rect x="145" y="94" width="90" height="126" fill="#6b4629" stroke="#2b1d14" stroke-width="3"/>' +
+    [102, 140, 178].map(function(y, i){ return '<rect x="153" y="' + y + '" width="74" height="32" rx="2" fill="#82583a" stroke="#2b1d14" stroke-width="2"/>' + (i === 0 ? '<rect x="160" y="' + (y + 4) + '" width="60" height="14" fill="#fffdf4" stroke="#d6ac4c" stroke-width="2"/><text x="190" y="' + (y + 14.5) + '" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="8.6" font-weight="700" fill="#211d18">sinif_kayit</text>' : '') + '<path d="M180 ' + (y + 21) + 'h20a10 7 0 0 1-20 0z" fill="#d6ac4c" stroke="#9a7326" stroke-width="1.5"/>'; }).join("") +
+    '<rect x="150" y="218" width="12" height="16" fill="#2b1d14"/><rect x="218" y="218" width="12" height="16" fill="#2b1d14"/>' +
+    tab(8, 14, "#1d4f9e") + tab(276, 14, "#c4372c") + tab(8, 198, "#22744a") + tab(276, 198, "#d6ac4c") + '</svg>';
+}
+function rIntro(){
+  $("intro").innerHTML = '<div class="hero"><div><div class="kick">' + t("Elective course · Databases · page 2", "Seçmeli ders · Veritabanları · 2. sayfa") + '</div><h1>' + t("One table for the whole class", "Bütün sınıf, tek bir tablo") + '</h1>' +
+    '<p class="lead">' + t("Today the whole class writes to the same cloud database. First we see each other's messages arrive, then we look at the request behind the app, and at the end we build our own small app. All we need is the internet and a nickname: no account, no payment, no AI tool.", "Bugün bütün sınıf aynı bulut veritabanına yazıyor. Önce birbirimizin mesajlarının gelişini görüyoruz, sonra uygulamanın arkasında giden isteğe bakıyoruz, en sonda da kendi küçük uygulamamızı kuruyoruz. Gereken tek şey internet ve bir takma ad: hesap yok, ücret yok, yapay zekâ aracı yok.") + '</p>' +
+    '<p style="margin-bottom:.2em"><b>' + t("Together we will see:", "Birlikte göreceğiz:") + '</b></p><ol>' +
+    '<li>' + t("how a record we write reaches everyone's screen;", "yazdığımız bir kaydın herkesin ekranına nasıl geldiğini;") + '</li>' +
+    '<li>' + t("which request the app sends to the cloud, and which SQL it matches;", "uygulamanın buluta hangi isteği gönderdiğini ve bunun hangi SQL'e denk geldiğini;") + '</li>' +
+    '<li>' + t("what the rule at the door of the table (RLS) allows and what it does not;", "tablonun kapısındaki kuralın (RLS) neye izin verip neye vermediğini;") + '</li>' +
+    '<li>' + t("how we build and share our own app.", "kendi uygulamamızı nasıl kurup paylaşacağımızı.") + '</li></ol>' +
+    '<p class="note small">' + t("This page connects only to the cloud address written in the connection card. The whole class sees everything we write, so we use a nickname and write no personal information.", "Bu sayfa yalnız bağlantı kartında yazan bulut adresine bağlanır. Yazdığımız her şeyi bütün sınıf görür; bu yüzden takma ad kullanıyoruz ve kişisel bilgi yazmıyoruz.") + '</p>' +
+    '</div>' + heroSVG() + '</div>';
+}
+
+/* ---------- part 1 ---------- */
+function r1(){
+  var h = head(1, t("Local or cloud? Let's connect", "Yerel mi, bulut mu? Bağlanalım"));
+  h += '<p class="lead">' + t("On page 1, in Part 6, our record did not appear on our friend's tablet: every device kept the data in its own browser. Today every app connects to the same database in the cloud.", "1. sayfada, Bölüm 6'da kaydımız arkadaşımızın tabletinde görünmüyordu: her cihaz veriyi kendi tarayıcısında tutuyordu. Bugün herkesin uygulaması buluttaki aynı veritabanına bağlanıyor.") + '</p>';
+  h += '<div class="row"><a class="btn" href="veritabani.html#b6">' + t("Page 1, Part 6", "1. sayfa, Bölüm 6") + '</a></div>';
+  if (T.startMsg) h += '<p class="fb info" id="startMsg">' + t("Timer started. Let's begin with the first task.", "Süre başladı. İlk görevle başlıyoruz.") + '</p>';
+  h += tkBox("b1ad", t("Task 1", "Görev 1"), t("Our nickname", "Takma adımız"), '<p>' + t("We do not write our real name. We choose a nickname; it appears next to every message we send.", "Gerçek adımızı yazmıyoruz. Bir takma ad seçiyoruz; gönderdiğimiz her mesajın yanında o görünecek.") + '</p><div class="inl"><label class="sr" for="ben">' + t("Nickname", "Takma ad") + '</label><input class="tin" id="ben" maxlength="20" ' + KAP + ' placeholder="' + t("for example Blue Eagle 42", "örneğin Mavi Kartal 42") + '" value="' + esc(S.ben) + '"><button class="btn" data-act="uret">' + ico("dice", 18) + t("Make one up", "Üret") + '</button></div><div id="fb-ben" aria-live="polite">' + benFb() + '</div>');
+  h += tkBox("b1bag", t("Task 2", "Görev 2"), t("Let's test the connection", "Bağlantıyı deneyelim"), '<p>' + t("The class code and the cloud address come from our teacher. Everyone with the same class code sees the same messages. Let's press Test the connection: all four lines should turn green.", "Sınıf kodu ve bulut adresi öğretmenimizden geliyor. Aynı sınıf kodunu kullanan herkes aynı mesajları görür. Bağlantıyı dene'ye basalım: dört satır da yeşil olmalı.") + '</p><div id="bagkart">' + kartHTML() + '</div>');
+  h += '<p class="note">' + t("Everything we write goes into one shared table: the whole class sees it, and it stays in the cloud. So we write no real names, phone numbers, addresses or photos. The page refuses e-mail addresses, phone numbers and rude words before sending.", "Yazdığımız her şey ortak bir tabloya gider: bütün sınıf görür ve bulutta saklanır. Bu yüzden gerçek ad, telefon, adres ya da fotoğraf yazmıyoruz. Sayfa e-posta adresini, telefon numarasını ve kaba kelimeleri göndermeden önce reddeder.") + '</p>';
+  $("b1").innerHTML = h; drawTest();
+}
+function benFb(){ if (!S.ben) return ""; var k = benKontrol(S.ben); return '<div class="fb ' + (k.ok ? "ok" : "no") + '">' + esc(k.ok ? t("Our nickname: ", "Takma adımız: ") + S.ben.trim() : k.m) + '</div>'; }
+function segBtn(act, v, cur, lab){ return '<button class="btn" data-act="' + act + '" data-v="' + v + '" aria-pressed="' + (String(cur) === String(v)) + '">' + lab + '</button>'; }
+function kartHTML(){
+  var a = aktif(), k = S.kaynak, h = '<div class="bag" id="bag">';
+  h += '<div class="fld2"><label for="oda">' + t("Class code", "Sınıf kodu") + '</label><input class="tin mono" id="oda" maxlength="20" ' + KAP + ' value="' + esc(odaKodu()) + '"></div>';
+  h += '<div class="fld2"><span class="flab">' + t("Which cloud?", "Hangi bulut?") + '</span><div class="seg" role="group" aria-label="' + t("Which cloud?", "Hangi bulut?") + '">' + segBtn("kaynak", "ogretmen", k, t("Teacher's cloud", "Öğretmenin bulutu")) + segBtn("kaynak", "kendi", k, t("My own cloud", "Kendi bulutum")) + segBtn("kaynak", "deneme", k, t("Practice (offline)", "Deneme (internetsiz)")) + '</div></div>';
+  if (k === "deneme") h += '<p class="note small">' + t("Practice: the page keeps the table in this browser and sends nothing over the internet. The steps work, but nobody else sees our records. We use it only if the cloud cannot be reached.", "Deneme: sayfa tabloyu bu tarayıcıda tutar, internetten hiçbir şey göndermez. Adımlar çalışır ama kayıtlarımızı başka kimse görmez. Yalnız buluta ulaşılamazsa kullanıyoruz.") + '</p>';
+  else {
+    var acik = k === "kendi" || !a.url || !a.anahtar || T.ayarAcik, uv = k === "kendi" ? S.kendi.url : (S.ogr.url || AY.url || ""), kv = k === "kendi" ? S.kendi.anahtar : (S.ogr.anahtar || AY.anahtar || "");
+    h += '<details class="ayr" data-k="ayr"' + (acik ? " open" : "") + '><summary>' + (k === "kendi" ? t("Our own Project URL and key", "Kendi Project URL'miz ve anahtarımız") : t("Cloud address and key", "Bulut adresi ve anahtar")) + (a.url ? ' <span class="small">· ' + esc(kisaUrl(a.url)) + '</span>' : '') + '</summary>' +
+      '<div class="fld2"><label for="url">Project URL</label><input class="tin mono" id="url" type="url" inputmode="url" ' + KAP + ' placeholder="https://abcdefghijklmnop.supabase.co" value="' + esc(uv) + '"></div>' +
+      '<div class="fld2"><label for="key">Publishable key</label><input class="tin mono" id="key" ' + KAP + ' placeholder="sb_publishable_…" value="' + esc(kv) + '"></div>' +
+      '<div id="keyuyari">' + (T.keyUyari ? '<div class="warn">' + esc(T.keyUyari) + '</div>' : '') + '</div>' +
+      '<p class="small">' + t("The publishable key starts with sb_publishable_. It is meant to be public: it sits inside the page and anyone can see it. What protects the data is the rule of the table (RLS). The secret key (sb_secret_ or service_role) skips the rules; it never goes into a browser or into code.", "Publishable key sb_publishable_ ile başlar. Herkese açık olması için yapılmıştır: sayfanın içinde durur, herkes görebilir. Veriyi koruyan, tablonun kuralıdır (RLS). Gizli anahtar (sb_secret_ ya da service_role) kuralları atlar; tarayıcıya ve koda asla yazılmaz.") + '</p>' +
+      (k === "ogretmen" && (S.ogr.url || S.ogr.anahtar) && (AY.url || AY.anahtar) ? '<div class="row"><button class="btn sm" data-act="ogrsifirla">' + ico("reset", 16) + t("Back to the teacher's setting", "Öğretmenin ayarına dön") + '</button></div>' : '') + '</details>';
+  }
+  h += '<div class="row"><button class="btn run" data-act="dene">' + ico("plug", 20) + t("Test the connection", "Bağlantıyı dene") + '</button></div><div id="testbox" aria-live="polite"></div></div>';
+  return h;
+}
+function drawTest(){
+  var box = $("testbox"); if (!box) return;
+  var x = T.test;
+  if (!x) { box.innerHTML = S.done.b1bag ? '<p class="small">' + t("An earlier test was successful. We can test again at any time.", "Daha önceki deneme başarılıydı. İstediğimiz zaman yeniden deneyebiliriz.") + '</p>' : ""; return; }
+  var ad = [["i", t("Internet", "İnternet")], ["a", t("Cloud address and key", "Bulut adresi ve anahtar")], ["tb", t("The table sinif_kayit", "sinif_kayit tablosu")], ["w", t("Writing rule (RLS)", "Yazma kuralı (RLS)")]];
+  var h = '<ul class="chk">';
+  ad.forEach(function(a){ var s = x.L[a[0]] || {}, d = s.d || "?"; h += '<li class="' + (d === "ok" ? "ok" : d === "no" ? "no" : "") + '" data-s="' + a[0] + '" data-d="' + d + '"><i>' + (d === "ok" ? ico("ok", 15) : d === "no" ? ico("x", 15) : d === "bekle" ? "…" : "–") + '</i><div><b>' + a[1] + '</b>' + (s.m ? '<div>' + esc(s.m) + '</div>' : (d === "?" ? '<div class="small">' + t("not tested", "denenmedi") + '</div>' : '')) + (s.o ? '<div class="orig">' + kaynakAdi(s.ok) + ': ' + esc(s.o) + '</div>' : '') + '</div></li>'; });
+  h += '</ul>';
+  if (x.son === "ok") h += '<p class="fb ok" id="testson">' + (x.kaynak === "deneme" ? t("The practice table is ready. Only this device sees it.", "Deneme tablosu hazır. Onu yalnız bu cihaz görür.") : t("Connected. Now let's go to Part 2.", "Bağlandık. Şimdi Bölüm 2'ye geçelim.")) + '</p>';
+  else if (x.son === "no") h += '<p class="fb no" id="testson">' + t("Not connected yet. Let's read the red line.", "Henüz bağlanamadık. Kırmızı satırı okuyalım.") + '</p>';
+  box.innerHTML = h;
+}
+function baglantiDene(){
+  var a = aktif(), Lx = {i:{d:"bekle"}, a:{d:"bekle"}, tb:{d:"bekle"}, w:{d:"bekle"}}, my = {};
+  T.test = {L:Lx, son:null, kaynak:a.kaynak}; T.testNo = my; drawTest();
+  function bitir(ok){
+    if (T.testNo !== my) return;
+    ["i", "a", "tb", "w"].forEach(function(k){ if (Lx[k].d === "bekle") Lx[k] = {d:"?"}; });
+    T.test.son = ok ? "ok" : "no";
+    if (ok) { S.done.b1bag = 1; if (a.kaynak === "kendi") S.done.kendiBag = 1; }
+    save(); drawTest(); rTabs(); rKick(1); rKick(6); if (a.kaynak === "kendi") r6();
+    if (ok) { panoSifirla(); if (T.panoGorunur) panoYokla(); }
+  }
+  if (a.kaynak !== "deneme") {
+    if (navigator.onLine === false) { Lx.i = {d:"no", m:t("There is no internet connection. Let's check the Wi-Fi.", "İnternet bağlantısı yok. Wi-Fi'ye bakalım.")}; bitir(false); return; }
+    var uk = urlKontrol(a.url), kt = anahtarTuru(a.anahtar);
+    if (uk || kt === "bos" || kt === "gizli") { Lx.i = {d:"?"}; Lx.a = {d:"no", m:uk || (kt === "gizli" ? t("This is a secret key. It never goes into a browser.", "Bu gizli bir anahtar. Tarayıcıya asla yazılmaz.") : t("The publishable key is missing.", "Publishable key eksik."))}; bitir(false); return; }
+  } else Lx.i = {d:"ok", m:t("Practice: the internet is not used.", "Deneme: internet kullanılmıyor.")};
+  gonder({yontem:"GET", tablo:"sinif_kayit", sorgu:"select=id&limit=1", is:"test"}, "test").then(function(s1){
+    if (T.testNo !== my) return;
+    if (s1.durum === 200 && Array.isArray(s1.govde)) {
+      if (a.kaynak !== "deneme") Lx.i = {d:"ok"};
+      Lx.a = {d:"ok", m:a.kaynak === "deneme" ? "" : kisaUrl(a.url)}; Lx.tb = {d:"ok"}; drawTest();
+      return gonder({yontem:"POST", tablo:"sinif_kayit", govde:{oda:"test-baglanti", takma_ad:"", tablo:"baglanti_testi", veri:{}}, tercih:"return=minimal", is:"test"}, "test").then(function(s2){
+        if (T.testNo !== my) return;
+        var x2 = hataAcikla(s2, S.lang, navigator.onLine);
+        if (s2.durum === 400 && s2.govde && s2.govde.code === "23514") { Lx.w = {d:"ok", m:t("Adding is allowed and the CHECK rules work. The test row was refused on purpose, so nothing was written.", "Eklemeye izin var, CHECK kuralları çalışıyor. Deneme satırı bilerek reddedildi; tabloya bir şey yazılmadı.")}; bitir(true); }
+        else if (s2.durum >= 200 && s2.durum < 300) { Lx.w = {d:"no", m:t("Adding works, but the CHECK rules are missing: an empty test row was written. Let's run the setup SQL again.", "Ekleme çalışıyor ama CHECK kuralları eksik: boş bir deneme satırı yazıldı. Kurulum SQL'ini yeniden çalıştıralım.")}; bitir(false); }
+        else { Lx.w = {d:"no", m:x2.m + " " + x2.ipucu, o:x2.orijinal, ok:x2.kaynak}; bitir(false); }
+      });
+    }
+    var x = hataAcikla(s1, S.lang, navigator.onLine), mm = {d:"no", m:x.m + (x.ipucu ? " " + x.ipucu : ""), o:x.orijinal, ok:x.kaynak};
+    if (x.tur === "internet") Lx.i = mm;
+    else if (x.tur === "tablo") { Lx.i = {d:"ok"}; Lx.a = {d:"ok"}; Lx.tb = mm; }
+    else if (x.tur === "izin" || x.tur === "rls") { Lx.i = {d:"ok"}; Lx.a = {d:"ok"}; Lx.tb = {d:"ok"}; Lx.w = mm; }
+    else { Lx.i = navigator.onLine === false ? {d:"no"} : {d:"?"}; Lx.a = mm; }
+    bitir(false);
+  });
+}
+
+/* ---------- part 2: the class board ---------- */
+var P2 = [["Yes, within a few seconds.", "Evet, birkaç saniye içinde görünür."], ["Only if our friend reloads the page.", "Yalnız arkadaşımız sayfayı yenilerse görünür."], ["No, never: like in Part 6.", "Hayır, görünmez: Bölüm 6'daki gibi."]];
+function r2(){
+  var h = head(2, t("Our first record in the cloud", "Bulutta ilk kaydımız"));
+  h += '<p class="lead">' + t("We write a message and send it to the cloud. The message becomes a new row in the table sinif_kayit.", "Bir mesaj yazıp buluta gönderiyoruz. Mesaj, bulut veritabanındaki sinif_kayit tablosuna yeni bir satır olarak eklenir.") + '</p>';
+  var shown = S.pred.b2 != null && S.done.b2gonder;
+  var body = '<p>' + t("Let's write a short message (at most 140 characters). Before we send it, a guess:", "Kısa bir mesaj yazalım (en çok 140 karakter). Göndermeden önce bir tahmin:") + '</p>' +
+    predHTML("b2", t("What will happen, do you think? Will it appear on our friend's screen?", "Ne olacak sence? Arkadaşımızın ekranında görünecek mi?"), P2, 0, shown) +
+    '<p class="small" id="b2ben">' + (benGecerli() ? t("We send as: ", "Gönderen: ") + '<b>' + esc(S.ben.trim()) + '</b>' : t("We have no nickname yet. Let's write one in Part 1.", "Henüz takma adımız yok. Bölüm 1'de yazalım.")) + '</p>' +
+    '<div class="inl"><label class="sr" for="msg">' + t("Message", "Mesaj") + '</label><input class="tin" id="msg" maxlength="140" autocomplete="off" placeholder="' + t("Hello from 9A!", "9A'dan merhaba!") + '"><button class="btn run" data-act="gonder" id="gonderb">' + ico("send", 18) + t("Send", "Gönder") + '</button></div>' +
+    '<div id="fb-b2" aria-live="polite">' + (T.b2fb ? '<div class="fb ' + T.b2fb.k + '">' + T.b2fb.h + '</div>' : '') + '</div>';
+  h += tkBox("b2gonder", t("Task 1", "Görev 1"), t("Our message in the cloud", "Bulutta mesajımız"), body);
+  h += '<div class="panoh"><h3>' + t("The class board", "Sınıfın panosu") + '</h3><span class="say" id="panosay" aria-live="polite"></span><button class="btn" data-act="yans">' + ico("screen", 18) + t("Big screen", "Büyük ekran") + '</button></div><p class="small" id="panodurum"></p><div class="pano" id="pano"></div>';
+  if (shown) h += '<div class="note" id="b2ders"><b>' + t("What happened?", "Ne oldu?") + '</b> ' + t("We all write to the same table and read from the same table. Our page asks the cloud every 3 seconds: are there new rows? When a new row comes, it goes on the board. Nobody's tablet sends anything to another tablet; everything goes through the cloud.", "Hepimiz aynı tabloya yazıyor ve aynı tablodan okuyoruz. Sayfamız her 3 saniyede bir buluta 'yeni satır var mı?' diye soruyor; yeni satır gelince panoya ekliyor. Hiçbir tablet başka bir tablete bir şey göndermiyor; her şey buluttan geçiyor.") + '</div>';
+  h += '<h3>' + t("Where did our message go?", "Mesajımız nereye gitti?") + '</h3><div id="serit"></div>';
+  $("b2").innerHTML = h; T.panoSig = ""; drawPano(); gozleKur();
+}
+function metinOf(r){ return r && r.veri && typeof r.veri === "object" && r.veri.metin != null ? String(r.veri.metin) : ""; }
+function bizMi(r){ return !!T.bizim[r.id] || (benGecerli() && r.takma_ad === S.ben.trim()); }
+function kartMsg(r){ var yeni = T.yeniler[r.id] && Date.now() - T.yeniler[r.id] < 2600; return '<div class="msg' + (bizMi(r) ? " biz" : "") + (yeni ? " yeni" : "") + '" data-id="' + r.id + '"><div class="mh"><b>' + esc(r.takma_ad) + '</b><span class="zm">' + saatYaz(r.olusturma) + '</span></div><p>' + esc(metinOf(r)) + '</p></div>'; }
+function drawPano(){
+  var list = T.pano, sig = list.map(function(r){ return r.id + (T.yeniler[r.id] && Date.now() - T.yeniler[r.id] < 2600 ? "y" : ""); }).join(",") + "|" + (T.panoHata ? T.panoHata.m : "") + "|" + S.lang + "|" + (T.panoZaman ? 1 : 0) + "|" + T.yans;
+  var cards = list.length ? list.map(kartMsg).join("") : '<p class="idle">' + (T.panoZaman && !T.panoHata ? t("No messages yet with this class code. Let's send the first one.", "Bu sınıf kodunda henüz mesaj yok. İlkini biz gönderelim.") : T.panoHata ? "" : t("Asking the cloud…", "Buluta soruyoruz…")) + '</p>';
+  var n = list.length, say = n + " " + t(n === 1 ? "message" : "messages", "mesaj");
+  var ps = $("pano"); if (ps && sig !== T.panoSig) ps.innerHTML = cards;
+  var sy = $("panosay"); if (sy) sy.textContent = say;
+  var pd = $("panodurum");
+  if (pd) pd.innerHTML = T.panoHata ? '<span class="fb no" style="display:block">' + t("The board could not be read: ", "Pano okunamadı: ") + hataHTML(T.panoHata) + '</span>' : esc(t("Class code: ", "Sınıf kodu: ") + odaKodu() + (T.panoZaman ? t(" · last asked at ", " · buluta son soru ") + saatYaz(new Date(T.panoZaman).toISOString(), true) : "") + t(" · we ask every 3 seconds", " · 3 saniyede bir soruyoruz") + (aktif().kaynak === "deneme" ? t(" · practice: only this device", " · deneme: yalnız bu cihaz") : ""));
+  var yb = $("yansbox");
+  if (T.yans) { if (sig !== T.panoSig || !yb.firstChild) yb.innerHTML = '<div class="yans" role="dialog" aria-modal="true" aria-label="' + t("Class board, big screen", "Sınıfın panosu, büyük ekran") + '"><div class="yh"><b>' + t("Class board", "Sınıfın panosu") + '</b><span>' + esc(t("class code ", "sınıf kodu ") + odaKodu() + " · " + say) + '</span><span class="sp"></span><button class="btn" data-act="yanskapat">' + ico("x", 18) + t("Close", "Kapat") + '</button></div><div class="pano">' + cards + '</div></div>'; }
+  else if (yb.firstChild) yb.innerHTML = "";
+  document.body.classList.toggle("kilit", !!T.yans);
+  T.panoSig = sig; drawSerit();
+}
+function drawSerit(){
+  var box = $("serit"); if (!box) return;
+  var biz = T.pano.filter(bizMi)[0], dig = T.pano.filter(function(r){ return !bizMi(r); })[0];
+  var h = '<div class="devs"><div class="dev"><div class="scr"><b>' + t("Our screen", "Bizim ekran") + '</b><div>' + esc(biz ? metinOf(biz) : "–") + '</div></div><div class="cap">' + esc(benGecerli() ? S.ben.trim() : "?") + '</div></div>' +
+    '<div class="wire" id="w1"><span class="pkt"></span></div><div class="srv wood"><b>' + t("Cloud", "Bulut") + '</b><div class="scr"><div>sinif_kayit</div><div>' + T.pano.length + ' ' + t("rows", "satır") + '</div></div></div><div class="wire" id="w2"><span class="pkt"></span></div>' +
+    '<div class="dev"><div class="scr"><b>' + t("Our friends' screens", "Arkadaşlarımızın ekranı") + '</b><div>' + esc(dig ? dig.takma_ad + ": " + metinOf(dig) : "–") + '</div></div><div class="cap">' + t("the same table", "aynı tablo") + '</div></div></div>';
+  if (box.innerHTML !== h) box.innerHTML = h;
+}
+function pkt(id){ var w = $(id); if (!w || !moving()) return; var p = w.querySelector(".pkt"); p.classList.remove("go"); void p.offsetWidth; p.classList.add("go"); }
+function panoSifirla(){ T.pano = []; T.sonId = 0; T.panoAnahtar = ""; T.panoHata = null; T.panoZaman = 0; T.yeniler = {}; T.hataSay = 0; drawPano(); }
+function panoEkle(rows, yeniIsaretle){
+  var var0 = {}, gelen = 0; T.pano.forEach(function(r){ var0[r.id] = 1; });
+  rows.forEach(function(r){ if (!r || var0[r.id] || r.tablo !== "mesaj") return; var0[r.id] = 1; T.pano.push(r); if (yeniIsaretle && !bizMi(r)) { T.yeniler[r.id] = Date.now(); gelen++; } if (r.id > T.sonId && !T.bizim[r.id]) {} });
+  T.pano.sort(function(a, b){ return b.id - a.id; });
+  if (T.pano.length > 60) T.pano.length = 60;
+  return gelen;
+}
+function panoYokla(){
+  if (T.panoMesgul) return;
+  var a = aktif(), oda = odaKodu();
+  if (a.kaynak !== "deneme" && (!a.url || !a.anahtar)) { T.panoHata = hataAcikla({ayarYok:true}, S.lang); drawPano(); return; }
+  if (oda.length < 3) { T.panoHata = {m:t("The class code must have at least 3 characters.", "Sınıf kodu en az 3 karakter olmalı."), ipucu:"", orijinal:""}; drawPano(); return; }
+  var anahtar = a.kaynak + "|" + a.url + "|" + oda;
+  if (T.panoAnahtar !== anahtar) { T.pano = []; T.sonId = 0; T.yeniler = {}; T.panoAnahtar = anahtar; T.panoZaman = 0; }
+  var q = ["select=*", "oda=eq." + encodeURIComponent(oda), "tablo=eq.mesaj"], ilk = !T.sonId && !T.panoZaman;
+  if (T.sonId) q.push("id=gt." + T.sonId, "order=id.asc", "limit=50"); else q.push("order=id.desc", "limit=50");
+  T.panoMesgul = true;
+  gonder({yontem:"GET", tablo:"sinif_kayit", sorgu:q.join("&"), is:"pano"}, "pano").then(function(s){
+    T.panoMesgul = false;
+    if (T.panoAnahtar !== anahtar) return;
+    T.panoZaman = Date.now();
+    if (s.durum === 200 && Array.isArray(s.govde)) {
+      T.panoHata = null; T.hataSay = 0;
+      var gelen = panoEkle(s.govde, !ilk);
+      s.govde.forEach(function(r){ if (r.id > T.sonId) T.sonId = r.id; });
+      if (gelen) pkt("w2");
+    } else { T.panoHata = hataAcikla(s, S.lang, navigator.onLine); T.hataSay++; }
+    drawPano();
+  });
+}
+function mesajGonder(){
+  var fbx = function(k, html){ T.b2fb = {k:k, h:html}; var b = $("fb-b2"); if (b) b.innerHTML = '<div class="fb ' + k + '">' + html + '</div>'; };
+  if (S.pred.b2 == null) { fbx("info", esc(t("First our guess: what will happen?", "Önce tahminimiz: ne olacak?"))); var pe = $("pred-b2"); if (pe) { pe.classList.remove("shake"); void pe.offsetWidth; pe.classList.add("shake"); pe.scrollIntoView({block:"nearest"}); } return; }
+  var bk = benKontrol(S.ben); if (!bk.ok) { fbx("no", esc(t("First a nickname in Part 1: ", "Önce Bölüm 1'de takma ad: ") + bk.m)); return; }
+  var el = $("msg"), m = el ? el.value.trim() : "";
+  if (!m) { fbx("info", esc(t("Let's write a message first.", "Önce bir mesaj yazalım."))); if (el) el.focus(); return; }
+  if (m.length > 140) { fbx("no", esc(t("At most 140 characters.", "En çok 140 karakter."))); return; }
+  var u = uygunMu(m, S.lang); if (!u.ok) { fbx("no", esc(u.m)); return; }
+  if (Date.now() - T.sonGonder < 2000) { fbx("info", esc(t("Too fast: one message every 2 seconds.", "Çok hızlı: iki saniyede bir mesaj."))); return; }
+  if (aktif().kaynak !== "deneme" && odaKodu().length < 3) { fbx("no", esc(t("The class code must have at least 3 characters.", "Sınıf kodu en az 3 karakter olmalı."))); return; }
+  T.sonGonder = Date.now();
+  var b = $("gonderb"); if (b) b.disabled = true;
+  var istek = {yontem:"POST", tablo:"sinif_kayit", govde:{oda:odaKodu(), takma_ad:S.ben.trim(), tablo:"mesaj", veri:{metin:m}}, tercih:"return=representation", is:"mesaj"};
+  var a = aktif();
+  gonder(istek, "mesaj").then(function(s){
+    if (b) b.disabled = false;
+    if (s.durum === 201 && Array.isArray(s.govde) && s.govde[0]) {
+      var row = s.govde[0]; T.bizim[row.id] = 1; panoEkle([row], false);
+      var first = !S.done.b2gonder;
+      S.done.b2gonder = 1; S.sonEkle = {istek:istek, sonuc:{durum:s.durum, govde:s.govde, deneme:s.deneme}, ayar:{url:a.url, anahtar:a.anahtar, kaynak:a.kaynak}};
+      T.b2fb = {k:"ok", h:esc(t("Sent. It is now a row in the cloud table. Let's look at the board: whose messages are arriving?", "Gönderildi. Artık bulut tablosunda bir satır. Panoya bakalım: kimlerin mesajları geliyor?"))};
+      save(); r2(); rTabs(); r3();
+      pkt("w1");
+      if (first) { var d2 = $("pano"); if (d2) d2.scrollIntoView({block:"nearest", behavior:moving() ? "smooth" : "auto"}); }
+    } else { var x = hataAcikla(s, S.lang, navigator.onLine); fbx("no", hataHTML(x)); }
+  });
+}
+
+/* ---------- part 3 ---------- */
+var P33 = [["It is deleted.", "Silinir."], ["The database does not allow it.", "Veritabanı izin vermez."], ["The whole table is deleted.", "Bütün tablo silinir."]];
+function r3(){
+  var h = head(3, t("Under the hood: the request and the SQL", "Perde arkası: istek ve SQL"));
+  h += '<p class="lead">' + (S.lang === "tr" ? "Gönder'e basınca sayfamız buluta bir " + term("request", "istek") + " gönderdi. Supabase bu isteği bir SQL komutuna çevirip veritabanında çalıştırdı. Bu adres düzenine REST API denir: her tablonun bir adresi vardır, örneğin <code>/rest/v1/sinif_kayit</code>. İsteğin türü ne yapılacağını söyler: POST ekler, GET okur, DELETE siler." : "When we pressed Send, our page sent a " + term("request", "istek") + " to the cloud. Supabase turned it into an SQL command and ran it in the database. This way of using addresses is called a REST API: every table has an address, for example <code>/rest/v1/sinif_kayit</code>. The kind of request says what to do: POST adds, GET reads, DELETE deletes.") + '</p>';
+  h += '<h3>' + t("1. When we sent our message", "1. Mesajımızı gönderirken") + '</h3>' + istekPanel(S.sonEkle, t("First let's send a message in Part 2. Then our request appears here.", "Önce Bölüm 2'de bir mesaj gönderelim. Sonra isteğimiz burada görünür."));
+  h += '<dl class="parts"><dt>apikey</dt><dd>' + t("the publishable key of the project. It is public; we shorten it on the screen. The secret key (sb_secret_ or service_role) is different: it skips the rules, so it never goes into a browser or into code.", "projenin herkese açık anahtarı (publishable key). Gizli değil; ekranda kısaltıyoruz. Gizli anahtar (sb_secret_ ya da service_role) başkadır: kuralları atlar, bu yüzden tarayıcıya ve koda asla yazılmaz.") + '</dd><dt>Content-Type</dt><dd>' + t("the body is JSON: data written as name: value pairs inside { }.", "gövde JSON biçiminde: veriyi { } içinde ad: değer çiftleriyle yazma biçimi.") + '</dd><dt>Prefer</dt><dd>' + t("return=representation: send the new row back to us, with its id and time.", "return=representation: eklenen satırı, id'si ve saatiyle bize geri gönder.") + '</dd><dt>veri</dt><dd>' + t("a jsonb column. Every app keeps its own fields here: metin, puan, secim…", "bir jsonb sütunu. Her uygulama kendi alanlarını burada tutar: metin, puan, secim…") + '</dd></dl>';
+  h += '<h3>' + t("2. When the board reads", "2. Pano okurken") + '</h3>' + istekPanel(T.sonPanoTam, t("The board has not read yet. Let's open Part 2 once.", "Pano henüz okumadı. Bölüm 2'yi bir kez açalım."));
+  if (T.sonPanoTam) h += anatomi(T.sonPanoTam.istek.sorgu) + '<p class="small">' + t("eq means equal, gt means greater than, desc means from big to small. After the first read, the board asks only for the new rows every 3 seconds: ", "eq eşittir, gt büyüktür, desc büyükten küçüğe demek. Pano ilk okumadan sonra her 3 saniyede bir yalnız yeni satırları soruyor: ") + '<code>id=gt.' + esc(String(T.sonId || "57")) + '</code> → <code>WHERE id &gt; ' + esc(String(T.sonId || "57")) + '</code></p>';
+  h += '<h3>' + t("3. Our own query", "3. Kendi sorgumuz") + '</h3><p>' + t("We choose with the buttons; the page builds the address after the question mark and the matching SQL.", "Düğmelerle seçiyoruz; sayfa soru işaretinden sonraki adresi ve ona denk gelen SQL'i kuruyor.") + '</p>';
+  h += tkBox("g31", t("Task 1", "Görev 1"), t("Only our messages, newest first", "Yalnız bizim mesajlarımız, en yeni üstte"), '<p>' + t("Who: Only me. Order: Newest first. Then Send the query.", "Kim: Yalnız ben. Sıra: En yeni üstte. Sonra Sorguyu gönder.") + '</p>');
+  h += tkBox("g32", t("Task 2", "Görev 2"), t("The 3 oldest messages", "En eski 3 mesaj"), '<p>' + t("Who: Everyone. Order: Oldest first. How many: 3.", "Kim: Herkes. Sıra: En eski üstte. Kaç satır: 3.") + '</p>');
+  h += '<div id="f3"></div>';
+  var p33 = S.pred.g33, sh = p33 != null && S.done.g33;
+  h += tkBox("g33", t("Task 3", "Görev 3"), t("Can we delete someone else's message?", "Başkasının mesajını silebilir miyiz?"), '<p>' + t("The key is in our page; anyone can see it. Let's try: in the result table above, we press Delete next to a message of someone else.", "Anahtar sayfamızın içinde; herkes görebilir. Deneyelim: yukarıdaki sonuç tablosunda başkasına ait bir mesajın yanındaki Sil düğmesine basıyoruz.") + '</p>' + predHTML("g33", t("What will happen, do you think?", "Ne olacak sence?"), P33, 1, sh) + '<div id="silsonuc"></div>');
+  h += '<details class="ek" data-k="el"' + (T.elAcik ? " open" : "") + '><summary>' + t("Extra task", "Ek görev") + ' · ' + t("we write the address ourselves", "adresi kendimiz yazıyoruz") + '</summary><p>' + t("We write the part after the question mark by hand. Examples: ", "Soru işaretinden sonraki kısmı elle yazıyoruz. Örnekler: ") + '<code>select=takma_ad,olusturma&amp;order=takma_ad.asc</code> · <code>select=*&amp;takma_ad=eq.' + esc(benGecerli() ? S.ben.trim() : "Mavi Kartal 42") + '</code></p><div class="inl"><label class="sr" for="f3el">' + t("Query", "Sorgu") + '</label><input class="tin mono" id="f3el" ' + KAP + ' value="' + esc(T.elDeger != null ? T.elDeger : "select=takma_ad,olusturma&order=takma_ad.asc&limit=5") + '"><button class="btn go" data-act="elgonder">' + ico("send", 18) + t("Send", "Gönder") + '</button></div><div id="elsonuc"></div></details>';
+  $("b3").innerHTML = h; drawF3(); drawSil(); drawEl();
+}
+function f3Sorgu(){
+  var f = S.f3, q = ["select=*", "oda=eq." + encodeURIComponent(odaKodu()), "tablo=eq.mesaj"];
+  if (f.kim === "ben") q.push("takma_ad=eq." + encodeURIComponent(benGecerli() ? S.ben.trim() : ""));
+  if (f.bugun) { var g = new Date(); g.setHours(0, 0, 0, 0); q.push("olusturma=gte." + encodeURIComponent(g.toISOString())); }
+  q.push("order=" + ({yeni:"id.desc", eski:"id.asc", ad:"takma_ad.asc"})[f.sira], "limit=" + f.sinir);
+  return q.join("&");
+}
+function sonucTablo(rows, silBtn){
+  var h = '<div class="icard"><div class="ic-h"><span class="tn">sinif_kayit</span><span class="cnt">' + rows.length + " " + t("rows", "satır") + '</span></div><div class="tw"><table class="dt"><thead><tr><th>id</th><th>takma_ad</th><th>veri</th><th>olusturma</th>' + (silBtn ? '<th></th>' : '') + '</tr></thead><tbody>';
+  if (!rows.length) h += '<tr><td class="empty" colspan="' + (silBtn ? 5 : 4) + '">' + t("No rows came. The condition matched no row.", "Hiç satır gelmedi. Koşula uyan satır yok.") + '</td></tr>';
+  rows.forEach(function(r){ var biz = r.takma_ad != null && bizMi(r); h += '<tr' + (biz ? ' class="biz"' : '') + '><td class="n">' + esc(r.id == null ? "" : r.id) + '</td><td>' + esc(r.takma_ad == null ? "" : r.takma_ad) + '</td><td class="vj">' + esc(r.veri == null ? "" : JSON.stringify(r.veri)) + '</td><td>' + esc(r.olusturma ? saatYaz(r.olusturma, true) : "") + '</td>' + (silBtn ? '<td><button class="btn" data-act="sil" data-id="' + esc(r.id) + '">' + ico("trash", 16) + t("Delete", "Sil") + '</button></td>' : '') + '</tr>'; });
+  return h + '</tbody></table></div></div>';
+}
+function drawF3(){
+  var box = $("f3"); if (!box) return;
+  var f = S.f3, q = f3Sorgu(), istek = {yontem:"GET", tablo:"sinif_kayit", sorgu:q};
+  var h = '<div class="frm"><div class="fld2"><span class="flab">' + t("Who?", "Kim?") + '</span><div class="seg">' + segBtn("f3kim", "herkes", f.kim, t("Everyone", "Herkes")) + segBtn("f3kim", "ben", f.kim, t("Only me", "Yalnız ben")) + '</div></div>' +
+    '<div class="fld2"><span class="flab">' + t("Order", "Sıra") + '</span><div class="seg">' + segBtn("f3sira", "yeni", f.sira, t("Newest first", "En yeni üstte")) + segBtn("f3sira", "eski", f.sira, t("Oldest first", "En eski üstte")) + segBtn("f3sira", "ad", f.sira, t("By nickname, A→Z", "Takma ada göre A→Z")) + '</div></div>' +
+    '<div class="fld2"><span class="flab">' + t("How many?", "Kaç satır?") + '</span><div class="seg">' + [3, 5, 10, 20].map(function(n){ return segBtn("f3sinir", n, f.sinir, String(n)); }).join("") + '</div></div>' +
+    '<div class="fld2"><span class="flab">' + t("Day", "Gün") + '</span><label class="cb"><input type="checkbox" id="f3bugun"' + (f.bugun ? " checked" : "") + '>' + t("Only today", "Yalnız bugün") + '</label></div></div>';
+  h += '<div class="lab">' + t("The address after /rest/v1/sinif_kayit", "/rest/v1/sinif_kayit adresinden sonrası") + '</div>' + anatomi(q);
+  h += '<div class="lab">SQL</div><pre class="code sql">' + esc(sqlKarsiligi(istek)) + '</pre>';
+  if (f.kim === "ben" && !benGecerli()) h += '<p class="fb info">' + t("We have no nickname yet: Part 1.", "Henüz takma adımız yok: Bölüm 1.") + '</p>';
+  h += '<div class="row"><button class="btn run" data-act="f3gonder"' + (T.f3bekle ? " disabled" : "") + '>' + ico("send", 18) + t("Send the query", "Sorguyu gönder") + '</button></div><div id="f3sonuc" aria-live="polite">';
+  var r = T.f3sonuc;
+  if (r) {
+    if (r.sonuc.durum === 200 && Array.isArray(r.sonuc.govde)) h += '<p class="small">' + t("Answer: ", "Cevap: ") + r.sonuc.durum + ' OK · ' + r.sonuc.govde.length + ' ' + t("rows", "satır") + '</p>' + sonucTablo(r.sonuc.govde, S.pred.g33 != null);
+    else h += '<div class="fb no">' + hataHTML(hataAcikla(r.sonuc, S.lang, navigator.onLine)) + '</div>';
+  }
+  h += '</div>';
+  box.innerHTML = h;
+}
+function f3Gonder(){
+  var q = f3Sorgu(), istek = {yontem:"GET", tablo:"sinif_kayit", sorgu:q, is:"f3"}, f = JSON.parse(JSON.stringify(S.f3));
+  T.f3bekle = true; drawF3();
+  gonder(istek, "f3").then(function(s){
+    T.f3bekle = false; T.f3sonuc = {istek:istek, sonuc:s};
+    if (s.durum === 200) {
+      if (f.kim === "ben" && f.sira === "yeni" && benGecerli()) S.done.g31 = 1;
+      if (f.kim === "herkes" && f.sira === "eski" && Number(f.sinir) === 3) S.done.g32 = 1;
+      save(); rTabs(); rKick(3);
+      ["g31", "g32"].forEach(function(id){ var el = $("t-" + id); if (el && S.done[id] && !el.classList.contains("dn")) { el.classList.add("dn"); el.querySelector(".tk-h").insertAdjacentHTML("beforeend", '<span class="ic">' + ico("check", 22) + '</span>'); } });
+    }
+    drawF3();
+  });
+}
+function silDene(id){
+  if (S.pred.g33 == null) { var pe = $("pred-g33"); if (pe) { pe.classList.remove("shake"); void pe.offsetWidth; pe.classList.add("shake"); pe.scrollIntoView({block:"nearest"}); } return; }
+  var a = aktif(), istek = {yontem:"DELETE", tablo:"sinif_kayit", sorgu:"id=eq." + id + "&oda=eq." + encodeURIComponent(odaKodu()), tercih:"return=representation", is:"sil"};
+  T.silSonuc = {bekle:true}; drawSil();
+  gonder(istek, "sil").then(function(s){
+    T.silSonuc = {istek:istek, sonuc:s, ayar:{url:a.url, anahtar:a.anahtar, kaynak:a.kaynak}, id:id};
+    var silindi = s.durum >= 200 && s.durum < 300 && Array.isArray(s.govde) && s.govde.length;
+    if (silindi) { T.pano = T.pano.filter(function(r){ return String(r.id) !== String(id); }); if (T.f3sonuc && Array.isArray(T.f3sonuc.sonuc.govde)) T.f3sonuc.sonuc.govde = T.f3sonuc.sonuc.govde.filter(function(r){ return String(r.id) !== String(id); }); }
+    var ilk = !S.done.g33; S.done.g33 = 1; save(); rTabs(); rKick(3);
+    var el = $("t-g33"); if (el && ilk) { el.outerHTML = tkBox("g33", t("Task 3", "Görev 3"), t("Can we delete someone else's message?", "Başkasının mesajını silebilir miyiz?"), '<p>' + t("The key is in our page; anyone can see it. Let's try: in the result table above, we press Delete next to a message of someone else.", "Anahtar sayfamızın içinde; herkes görebilir. Deneyelim: yukarıdaki sonuç tablosunda başkasına ait bir mesajın yanındaki Sil düğmesine basıyoruz.") + '</p>' + predHTML("g33", t("What will happen, do you think?", "Ne olacak sence?"), P33, 1, true) + '<div id="silsonuc"></div>'); }
+    drawF3(); drawSil(); drawPano();
+    var ss = $("silsonuc"); if (ss) ss.scrollIntoView({block:"nearest", behavior:moving() ? "smooth" : "auto"});
+  });
+}
+function drawSil(){
+  var box = $("silsonuc"); if (!box) return;
+  var r = T.silSonuc; if (!r) { box.innerHTML = ""; return; }
+  if (r.bekle) { box.innerHTML = '<p class="idle">' + t("Sending…", "Gönderiliyor…") + '</p>'; return; }
+  var s = r.sonuc, ok = s.durum >= 200 && s.durum < 300, n = ok && Array.isArray(s.govde) ? s.govde.length : 0, h = istekPanel(r, "");
+  if (ok && n) h += '<p class="fb ok">' + t("Deleted: in this project the table has a delete rule. The owner of the table decides the rules.", "Silindi: bu projede tablonun bir silme kuralı var. Kuralları tablonun sahibi koyar.") + '</p>';
+  else if (ok) h += '<p class="fb info">' + t("Nothing was deleted: the request was accepted, but the rule matched no row.", "Hiçbir şey silinmedi: istek kabul edildi ama kural hiçbir satıra uymadı.") + '</p>';
+  else { var x = hataAcikla(s, S.lang, navigator.onLine); h += '<div class="stamp red' + (moving() ? " thump" : "") + '">' + t("NOT ALLOWED", "İZİN YOK") + '</div><div class="fb no">' + hataHTML(x) + '</div>'; }
+  h += '<p class="note"><b>' + t("What did we learn?", "Ne öğrendik?") + '</b> ' + t("Our key is public: it is inside the page and anyone can see it. What protects the data is the rule at the door of the table: anyone who comes with this key may only read and add (RLS and permissions). Nobody can delete or change someone else's row.", "Anahtarımız herkese açık: sayfanın içinde duruyor, herkes görebilir. Veriyi koruyan, tablonun kapısındaki kural: bu anahtarla gelen herkes yalnız okuyabilir ve ekleyebilir (RLS ve izinler). Kimse başkasının satırını silemez, değiştiremez.") + '</p>';
+  box.innerHTML = h;
+}
+function drawEl(){
+  var box = $("elsonuc"); if (!box) return;
+  var r = T.elSonuc; if (!r) { box.innerHTML = ""; return; }
+  if (r.bekle) { box.innerHTML = '<p class="idle">' + t("Sending…", "Gönderiliyor…") + '</p>'; return; }
+  var s = r.sonuc, h = '<div class="lab">SQL</div><pre class="code sql">' + esc(sqlKarsiligi(r.istek)) + '</pre>';
+  if (s.durum === 200 && Array.isArray(s.govde)) h += sonucTablo(s.govde, false);
+  else h += '<div class="fb no">' + hataHTML(hataAcikla(s, S.lang, navigator.onLine)) + '</div>';
+  box.innerHTML = h;
+}
+function elGonder(){
+  var el = $("f3el"), v = el ? el.value.trim().replace(/^\?/, "") : "";
+  T.elDeger = el ? el.value : "";
+  if (!v) return;
+  if (v.length > 400 || /[#\s]/.test(v)) { T.elSonuc = {istek:{yontem:"GET", tablo:"sinif_kayit", sorgu:v}, sonuc:{yerel:t("Let's write it without spaces and without #. For a space we write %20.", "Boşluksuz ve # olmadan yazalım. Boşluk yerine %20 yazarız.")}}; drawEl(); return; }
+  var istek = {yontem:"GET", tablo:"sinif_kayit", sorgu:v, is:"el"};
+  T.elSonuc = {bekle:true}; drawEl();
+  gonder(istek, "el").then(function(s){ T.elSonuc = {istek:istek, sonuc:s}; if (s.durum === 200) { S.done.g3el = 1; save(); } drawEl(); });
+}
+
+/* ---------- part 4: our app ---------- */
+var SAB = {
+  defter:{ad:["Class guestbook", "Sınıf ziyaretçi defteri"], tablo:"defter", temel:["metin"], h1:["Our class guestbook", "Sınıfımızın ziyaretçi defteri"], g:[
+    {id:"d1", t:["Change the title", "Başlığı değiştirelim"], p:["In the HTML tab, let's write our own title between <h1> and </h1>. Then Run.", "HTML sekmesinde <h1> ile </h1> arasına kendi başlığımızı yazalım. Sonra Çalıştır."], h:["<h1>9A's guestbook</h1>", "<h1>9A'nın defteri</h1>"], chk:"h1"},
+    {id:"d2", t:["A new field: favourite colour", "Yeni alan: sevdiğimiz renk"], p:["Let's add a second box for our favourite colour and send it with the note. Three changes: the HTML, the bulut.ekle line and the list line. Then Run and send a note.", "Sevdiğimiz renk için ikinci bir kutu ekleyip notla birlikte gönderelim. Üç değişiklik: HTML, bulut.ekle satırı ve liste satırı. Sonra Çalıştır ve bir not gönder."], h:['HTML:  <input id="renk" placeholder="Favourite colour">\nJS:    bulut.ekle("defter", { metin: metin, renk: document.getElementById("renk").value })\nList:  ... + k.metin + " <i>" + (k.renk || "") + "</i></li>";', 'HTML:  <input id="renk" placeholder="Sevdiğimiz renk">\nJS:    bulut.ekle("defter", { metin: metin, renk: document.getElementById("renk").value })\nListe: ... + k.metin + " <i>" + (k.renk || "") + "</i></li>";'], chk:"alan"},
+    {id:"d3", t:["Newest first", "En yeniler üstte"], p:["Now the oldest note is at the top. Let's put the newest at the top. Which word changes in bulut.dinle?", "Şu an en eski not en üstte. En yeniyi üste alalım. bulut.dinle satırında hangi kelime değişiyor?"], h:['{ sirala: "id", azalan: true }', '{ sirala: "id", azalan: true }'], chk:"azalan"},
+    {id:"d4", t:["Only today's notes", "Yalnız bugünkü notlar"], p:["Only the notes written today should stay in the list. We add one more part to the options of bulut.dinle.", "Listede yalnız bugün yazılan notlar kalsın. bulut.dinle'nin seçeneklerine bir parça daha ekliyoruz."], h:['{ sirala: "id", azalan: true, bugun: true }', '{ sirala: "id", azalan: true, bugun: true }'], chk:"bugun"}
+  ]},
+  skor:{ad:["Game leaderboard", "Oyun skor tablosu"], tablo:"skor", temel:["puan"], h1:["Game leaderboard", "Oyun skor tablosu"], g:[
+    {id:"s1", t:["Change the title", "Başlığı değiştirelim"], p:["In the HTML tab, let's give the leaderboard the name of our own game. Then Run.", "HTML sekmesinde skor tablosuna kendi oyunumuzun adını verelim. Sonra Çalıştır."], h:["<h1>Space Race scores</h1>", "<h1>Uzay Yarışı skorları</h1>"], chk:"h1"},
+    {id:"s2", t:["A new field: which game?", "Yeni alan: hangi oyun?"], p:["Let's add a box for the name of the game and save it with the score. Then Run and save a score.", "Oyunun adı için bir kutu ekleyip puanla birlikte kaydedelim. Sonra Çalıştır ve bir puan kaydet."], h:['HTML:  <input id="oyun" placeholder="Game">\nJS:    bulut.ekle("skor", { puan: Number(yazi), oyun: document.getElementById("oyun").value })\nList:  ... + "</span> points <i>" + (k.oyun || "") + "</i></li>";', 'HTML:  <input id="oyun" placeholder="Oyun">\nJS:    bulut.ekle("skor", { puan: Number(yazi), oyun: document.getElementById("oyun").value })\nListe: ... + "</span> puan <i>" + (k.oyun || "") + "</i></li>";'], chk:"alan"},
+    {id:"s3", t:["Sort by score", "Puana göre sıralayalım"], p:["A leaderboard shows the biggest score at the top. In bulut.dinle, we sort by puan instead of id.", "Skor tablosu en büyük puanı en üstte gösterir. bulut.dinle satırında id yerine puan'a göre sıralıyoruz."], h:['{ sirala: "puan", azalan: true, sinir: 20 }', '{ sirala: "puan", azalan: true, sinir: 20 }'], chk:"puan"},
+    {id:"s4", t:["Only the top 5", "Yalnız ilk 5"], p:["Only the five best scores should be on the screen.", "Ekranda yalnız en iyi beş puan kalsın."], h:['{ sirala: "puan", azalan: true, sinir: 5 }', '{ sirala: "puan", azalan: true, sinir: 5 }'], chk:"sinir5"}
+  ]},
+  anket:{ad:["Mini poll", "Mini anket"], tablo:"anket", temel:["soru", "secim"], soru:["What do we do most at break time?", "Teneffüste en çok ne yapıyoruz?"], h1:["Mini poll", "Mini anket"], g:[
+    {id:"a1", t:["Our own question", "Kendi sorumuz"], p:["In the JS tab, let's write our own question in the SORU line. Then Run.", "JS sekmesinde SORU satırına kendi sorumuzu yazalım. Sonra Çalıştır."], h:['var SORU = "Which club do we like most?";', 'var SORU = "En çok hangi kulübü seviyoruz?";'], chk:"soru"},
+    {id:"a2", t:["A fourth choice", "Dördüncü seçenek"], p:["Let's add a fourth choice to the SECENEKLER list. Then Run.", "SECENEKLER listesine dördüncü bir seçenek ekleyelim. Sonra Çalıştır."], h:['var SECENEKLER = ["Chat", "Games", "Books", "Sport"];', 'var SECENEKLER = ["Sohbet", "Oyun", "Kitap", "Spor"];'], chk:"secenek4"},
+    {id:"a3", t:["Show the percentage", "Yüzdeyi gösterelim"], p:["The page already works out yuzde (percentage) for every choice. Let's also write it next to the votes. Then Run.", "Sayfa her seçeneğin yüzdesini (yuzde) zaten hesaplıyor. Onu oyların yanına da yazalım. Sonra Çalıştır."], h:['html += "<p>" + secim + ": " + sayi + " votes (" + yuzde + "%)</p>" +', 'html += "<p>" + secim + ": " + sayi + " oy (%" + yuzde + ")</p>" +'], chk:"yuzde"},
+    {id:"a4", t:["Only today's votes", "Yalnız bugünkü oylar"], p:["Only today's votes should be counted. We add one part to the options of bulut.dinle.", "Yalnız bugünkü oylar sayılsın. bulut.dinle'nin seçeneklerine bir parça ekliyoruz."], h:['{ sinir: 200, bugun: true }', '{ sinir: 200, bugun: true }'], chk:"bugun"}
+  ]}
+};
+var TPL = {};
+Array.prototype.forEach.call(document.querySelectorAll('script[type="text/plain"][data-sab]'), function(el){ var s = el.getAttribute("data-sab"), d = el.getAttribute("data-dil") || "*", f = el.getAttribute("data-dosya"); TPL[s + "|" + d + "|" + f] = el.textContent.replace(/^\n/, "").replace(/\s+$/, "") + "\n"; });
+function varsayilan(sab, dil){ return {html:TPL[sab + "|" + dil + "|html"], css:TPL[sab + "|*|css"], js:TPL[sab + "|" + dil + "|js"]}; }
+function kod(sab){ sab = sab || S.app.sablon; var k = S.app.kod[sab]; return k ? k : varsayilan(sab, S.lang); }
+function kodYaz(sekme, v){ var sab = S.app.sablon; if (!S.app.kod[sab]) S.app.kod[sab] = JSON.parse(JSON.stringify(kod(sab))); S.app.kod[sab][sekme] = v; }
+function g4Tamam(sab, g, kosuldu){
+  var k = kod(sab), d = SAB[sab], obs = T.gozlem.filter(function(o){ return o.ttablo === d.tablo && o.ok; });
+  function gor(f){ return obs.some(function(o){ return o.yontem === "GET" && f(o.secenek || {}); }); }
+  switch (g.chk) {
+    case "h1": if (!kosuldu) return false; var m = /<h1[^>]*>([\s\S]*?)<\/h1>/i.exec(k.html); if (!m) return false; var x = m[1].replace(/<[^>]*>/g, "").trim(); return !!x && x !== d.h1[0] && x !== d.h1[1];
+    case "alan": return obs.some(function(o){ return o.yontem === "POST" && o.veri && Object.keys(o.veri).some(function(f){ return d.temel.indexOf(f) < 0 && o.veri[f] !== "" && o.veri[f] != null; }); });
+    case "azalan": return gor(function(s){ return s.azalan && (!s.sirala || s.sirala === "id" || s.sirala === "olusturma"); });
+    case "bugun": return gor(function(s){ return !!s.bugun; });
+    case "puan": return gor(function(s){ return s.sirala === "puan" && !!s.azalan; });
+    case "sinir5": return gor(function(s){ return Number(s.sinir) === 5; });
+    case "soru": if (!kosuldu) return false; var q = /SORU\s*=\s*(["'])([\s\S]*?)\1/.exec(k.js); return !!q && !!q[2].trim() && q[2] !== d.soru[0] && q[2] !== d.soru[1];
+    case "secenek4": if (!kosuldu) return false; var a = /SECENEKLER\s*=\s*\[([\s\S]*?)\]/.exec(k.js); return !!a && (a[1].match(/"[^"]+"|'[^']+'/g) || []).length >= 4;
+    case "yuzde": if (!kosuldu) return false; return /%\s*["']\s*\+\s*yuzde\b/.test(k.js) || /\byuzde\s*\+\s*["']\s*%/.test(k.js);
+  }
+  return false;
+}
+function kontrol4(kosuldu){
+  var sab = S.app.sablon, yeni = null;
+  SAB[sab].g.forEach(function(g){ if (!S.g4[g.id] && g4Tamam(sab, g, kosuldu)) { S.g4[g.id] = 1; yeni = g.id; } });
+  if (yeni) { T.g4fb = yeni; var ts = SAB[sab].g, ai = S.app.akt[sab] || 0; if (ts[ai] && S.g4[ts[ai].id] && ts[ai].id !== yeni) {} S.app.akt[sab] = ts.map(function(g){ return g.id; }).indexOf(yeni); save(); drawG4(); rTabs(); rKick(4); }
+}
+var KEYS4 = ["<", ">", "/", "=", '"', "'", "{", "}", "(", ")", "[", "]", ";", ":", ",", ".", "+", "%", "|"];
+function r4(calistirma){
+  var h = head(4, t("We build our own app", "Kendi uygulamamızı kuruyoruz"));
+  h += '<p class="lead">' + t("We choose one of three starter apps and change it step by step. The apps reach the cloud with four helpers. Each helper sends one of the requests we saw in Part 3:", "Üç başlangıç uygulamasından birini seçip adım adım değiştiriyoruz. Uygulamalar buluta dört yardımcıyla ulaşıyor. Her yardımcı, Bölüm 3'te gördüğümüz isteklerden birini gönderiyor:") + '</p>';
+  h += '<table class="yard"><tbody>' +
+    '<tr><td>bulut.ekle("defter", { metin: "…" })</td><td>' + t("POST: adds a row. SQL: INSERT", "POST: satır ekler. SQL: INSERT") + '</td></tr>' +
+    '<tr><td>bulut.oku("defter", { sirala: "id", azalan: true })</td><td>' + t("GET: reads rows. SQL: SELECT … ORDER BY id DESC", "GET: satırları okur. SQL: SELECT … ORDER BY id DESC") + '</td></tr>' +
+    '<tr><td>bulut.dinle("defter", { … }, function (kayitlar) { … })</td><td>' + t("reads every 3 seconds and calls our function when something changes", "her 3 saniyede bir okur, bir şey değişince fonksiyonumuzu çağırır") + '</td></tr>' +
+    '<tr><td>bulut.sil(12)</td><td>' + t("DELETE: in this table there is no permission (Part 3)", "DELETE: bu tabloda izin yok (Bölüm 3)") + '</td></tr></tbody></table>';
+  h += '<p class="small">' + t("Options of bulut.oku and bulut.dinle: sirala (field name), azalan (true: from big to small), sinir (how many rows), bugun (true: only today), benim (true: only ours). The app sees the fields of the veri column directly: we write k.metin instead of k.veri.metin. The < and > signs in texts are made safe.", "bulut.oku ve bulut.dinle seçenekleri: sirala (alan adı), azalan (true: büyükten küçüğe), sinir (kaç satır), bugun (true: yalnız bugün), benim (true: yalnız bizimkiler). Uygulama veri sütunundaki alanları doğrudan görür: k.veri.metin yerine k.metin yazıyoruz. Metinlerdeki < ve > işaretleri güvenli hâle getirilir.") + '</p>';
+  h += '<div class="seg" role="group" aria-label="' + t("Starter app", "Başlangıç uygulaması") + '" style="margin:12px 0">' + ["defter", "skor", "anket"].map(function(s){ var n = SAB[s].g.filter(function(g){ return S.g4[g.id]; }).length; return segBtn("sab", s, S.app.sablon, L(SAB[s].ad) + (n ? " · " + n + "/4" : "")); }).join("") + '</div>';
+  var k = kod(), sk = S.app.sekme;
+  h += '<div class="con"><div><div id="g4" class="tasks"></div><div class="desk"><div class="ftabs" role="group" aria-label="' + t("File", "Dosya") + '">' + ["html", "css", "js"].map(function(f){ return '<button class="btn" data-act="sekme" data-v="' + f + '" aria-pressed="' + (sk === f) + '">' + f.toUpperCase() + '</button>'; }).join("") + '</div>' +
+    '<label class="sr" for="ed4">' + t("Code", "Kod") + '</label><textarea class="ed" id="ed4" ' + KAP + ' wrap="soft" rows="14">' + esc(k[sk]) + '</textarea>' +
+    '<div class="keys">' + KEYS4.map(function(x){ return '<button class="key" data-act="key4" data-k="' + esc(x) + '" aria-label="' + esc(x) + '">' + esc(x) + '</button>'; }).join("") + '</div>' +
+    '<div class="runrow"><button class="btn run" data-act="calistir" id="calb">' + ico("play", 20) + t("Run", "Çalıştır") + '</button><button class="btn" data-act="sablon0">' + ico("reset", 18) + t("Back to the start", "Şablona dön") + '</button></div><p class="saved">' + t("Our code is saved in this browser. After every change we press Run.", "Kodumuz bu tarayıcıda kaydediliyor. Her değişiklikten sonra Çalıştır'a basıyoruz.") + '</p></div></div>' +
+    '<div><div class="lab" style="margin-top:0">' + t("Preview", "Önizleme") + '</div><iframe class="onz" id="onz" sandbox="allow-scripts allow-modals" title="' + t("Preview of our app", "Uygulamamızın önizlemesi") + '"></iframe><div class="lab">' + t("Messages from the preview", "Önizleme mesajları") + '</div><div class="olog" id="olog" aria-live="polite"></div></div></div>';
+  $("b4").innerHTML = h; drawG4(); drawOlog(); gozleKur();
+  var fr = $("onz");
+  if (T.calisti && !calistirma) calistir(true); else if (!T.calisti) fr.srcdoc = '<!DOCTYPE html><html><body style="font:17px sans-serif;color:#5a5144;padding:16px">' + esc(t("Let's press Run: our app appears here.", "Çalıştır'a basalım: uygulamamız burada görünecek.")) + '</body></html>';
+}
+function drawG4(){
+  var box = $("g4"); if (!box) return;
+  var sab = S.app.sablon, ts = SAB[sab].g, ai = Math.min(S.app.akt[sab] || 0, ts.length - 1), bar = "";
+  ts.forEach(function(g, i){ var dn = !!S.g4[g.id]; bar += '<button class="tkt' + (i === ai ? " on" : "") + (dn ? " dn" : "") + '" data-act="g4" data-i="' + i + '" aria-pressed="' + (i === ai) + '" aria-label="' + esc(t("Task ", "Görev ") + (i + 1) + ": " + L(g.t) + (dn ? ", " + t("done", "tamam") : "")) + '">' + (dn ? ico("check", 15) : "") + (i + 1) + '</button>'; });
+  var g = ts[ai], dn = !!S.g4[g.id], hn = T.hint[g.id];
+  var b = '<div class="tk' + (dn ? " dn" : "") + '" id="t-' + g.id + '"><div class="tk-h"><span class="no">' + t("Task ", "Görev ") + (ai + 1) + '</span><span class="tt">' + esc(L(g.t)) + '</span>' + (dn ? '<span class="ic">' + ico("check", 22) + '</span>' : '') + '</div><div class="tk-b"><p>' + esc(L(g.p)) + '</p>';
+  b += '<div class="row"><button class="btn" data-act="g4ipucu">' + ico("hint", 18) + t("Hint", "İpucu") + '</button></div>';
+  if (hn) b += '<div class="hintbox">' + t("We write it like this:", "Şöyle yazıyoruz:") + '<pre>' + esc(L(g.h)) + '</pre></div>';
+  if (dn) b += '<div class="stamp' + (T.g4fb === g.id && moving() ? " thump" : "") + '">' + t("DONE", "TAMAM") + '</div>';
+  else b += '<p class="small">' + t("When we do it and press Run, the task is checked by itself.", "Yapıp Çalıştır'a basınca görev kendiliğinden denetlenir.") + '</p>';
+  if (dn && ai < ts.length - 1) b += '<div class="row"><button class="btn" data-act="g4" data-i="' + (ai + 1) + '">' + t("Next task", "Sıradaki görev") + ' ›</button></div>';
+  b += '</div></div>';
+  box.innerHTML = '<div class="tkbar" role="group" aria-label="' + t("Tasks", "Görevler") + '">' + bar + '</div>' + b;
+  if (T.g4fb === g.id) T.g4fb = null;
+}
+function uygulamaBelgesi(mod){
+  var k = kod(), a = aktif(), ayar = {oda:odaKodu(), dil:S.lang, ben:mod === "onizleme" ? (benGecerli() ? S.ben.trim() : "") : ""};
+  if (mod === "indir") { ayar.url = a.kaynak === "deneme" ? "" : a.url; ayar.anahtar = a.kaynak === "deneme" ? "" : a.anahtar; }
+  else ayar.cs = T.cs;
+  var yard = [tarihCoz, hataAcikla, uygunMu, bulutKur].map(String).join("\n") + "\n";
+  if (mod === "indir") yard += String(restIstegi) + "\n" + String(indirKoprusu) + "\nindirKoprusu(" + JSON.stringify(ayar).replace(/</g, "\\u003c") + ");";
+  else yard += String(onizlemeKoprusu) + "\nonizlemeKoprusu(" + JSON.stringify(ayar).replace(/</g, "\\u003c") + ");";
+  var m = /<h1[^>]*>([\s\S]*?)<\/h1>/i.exec(k.html), baslik = m ? m[1].replace(/<[^>]*>/g, "").trim() : L(SAB[S.app.sablon].ad);
+  var bas = '<!DOCTYPE html>\n<html lang="' + S.lang + '">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>' + esc(baslik) + '</title>\n' + (mod === "indir" ? '<!-- ' + t("Made in the Cloud workshop. The publishable key below is public by design; the table rules (RLS) protect the data.", "Bulut atölyesinde yapıldı. Aşağıdaki publishable key herkese açık olması için yapılmıştır; veriyi tablonun kuralları (RLS) korur.") + ' -->\n' : '') + '<script>\n' + yard + '\n<\/script>\n<style>\n' + k.css.replace(/<\/style/gi, "<\\/style") + '</style>\n</head>\n<body>\n';
+  var html = k.html, orta = '\n<script>\n', js = k.js.replace(/<\/script/gi, "<\\/script");
+  var tum = bas + html + orta + js + '<\/script>\n</body>\n</html>\n';
+  function satir(s){ return s.split("\n").length; }
+  return {html:tum, satir:{html:satir(bas), js:satir(bas + html + orta)}};
+}
+function calistir(sessiz){
+  var fr = $("onz"); if (!fr) return;
+  T.cs = Math.random().toString(36).slice(2) + Date.now().toString(36);
+  var b = uygulamaBelgesi("onizleme"); T.onzSatir = b.satir;
+  fr.srcdoc = b.html; T.calisti = true;
+  if (!sessiz) { T.olog = [{k:"i", m:t("Running · ", "Çalışıyor · ") + saatYaz(new Date().toISOString(), true) + (benGecerli() ? "" : t(" · no nickname yet (Part 1)", " · henüz takma ad yok (Bölüm 1)"))}]; T.okSay = {}; drawOlog(); kontrol4(true); }
+}
+function ologEkle(k, m){ T.olog.push({k:k, m:m}); if (T.olog.length > 40) T.olog.shift(); drawOlog(); }
+function drawOlog(){ var box = $("olog"); if (!box) return; box.innerHTML = T.olog.length ? T.olog.map(function(x){ return '<div class="' + x.k + '">' + esc(x.m) + '</div>'; }).join("") : '<div class="i">' + t("Errors, console.log lines and the requests of our app appear here.", "Uygulamamızın hataları, console.log satırları ve istekleri burada görünür.") + '</div>'; box.scrollTop = box.scrollHeight; }
+function ologIstek(k){
+  var i = k.istek, s = k.sonuc, ok = s.durum >= 200 && s.durum < 300, tb = i.ttablo || "";
+  if (!ok) { var x = hataAcikla(s, S.lang, navigator.onLine); ologEkle("e", i.yontem + " · " + tb + " · " + x.m); return; }
+  if (i.yontem === "POST") ologEkle("r", "POST · " + tb + " · " + t("added, id ", "eklendi, id ") + (Array.isArray(s.govde) && s.govde[0] ? s.govde[0].id : "?"));
+  else if (i.yontem === "GET") { var n = Array.isArray(s.govde) ? s.govde.length : 0, key = tb + "|" + i.sorgu; if (T.okSay[key] !== n) { T.okSay[key] = n; ologEkle("r", "GET · " + tb + " · " + n + " " + t("rows", "satır")); } }
+  else ologEkle("r", i.yontem + " · " + s.durum);
+}
+function koprudenIstek(istek){
+  if (!istek || istek.tablo !== "sinif_kayit" || ["GET", "POST", "DELETE"].indexOf(istek.yontem) < 0) return Promise.resolve({yerel:t("This request is not allowed in the preview.", "Bu istek önizlemede izinli değil.")});
+  var oda = odaKodu(), od = "oda=eq." + encodeURIComponent(oda);
+  if (istek.yontem === "POST") {
+    if (!benGecerli()) return Promise.resolve({yerel:t("First a nickname in Part 1.", "Önce Bölüm 1'de takma ad.")});
+    if (Date.now() - T.sablonEk < 1500) return Promise.resolve({yerel:t("Too fast: one record every 2 seconds.", "Çok hızlı: iki saniyede bir kayıt.")});
+    T.sablonEk = Date.now();
+    var g = istek.govde || {}; istek.govde = {oda:oda, takma_ad:S.ben.trim(), tablo:g.tablo, veri:g.veri};
+  } else if ((istek.sorgu || "").split("&").indexOf(od) < 0) return Promise.resolve({yerel:t("The class code of the request is wrong.", "İsteğin sınıf kodu yanlış.")});
+  if (istek.dinle && !T.onzGorunur) return Promise.resolve({atlandi:true});
+  return gonder(istek, "onizleme");
+}
+window.addEventListener("message", function(e){
+  var fr = $("onz"); if (!fr || e.source !== fr.contentWindow) return;
+  var d = e.data; if (!d || d.bulut !== 1 || d.cs !== T.cs) return;
+  if (d.tur === "hata") { var sn = d.satir, yer = ""; if (sn && T.onzSatir) { if (sn >= T.onzSatir.js) yer = "JS, " + t("line ", "satır ") + (sn - T.onzSatir.js + 1) + ": "; else if (sn >= T.onzSatir.html) yer = "HTML, " + t("line ", "satır ") + (sn - T.onzSatir.html + 1) + ": "; } ologEkle("e", t("Error · ", "Hata · ") + yer + d.mesaj); return; }
+  if (d.tur === "log") { ologEkle("l", "console.log · " + d.mesaj); return; }
+  if (d.tur === "istek") { var cs = d.cs; koprudenIstek(d.istek).then(function(s){ if (cs !== T.cs) return; try { fr.contentWindow.postMessage({bulut:1, tur:"cevap", no:d.no, cs:cs, sonuc:s}, "*"); } catch (er) {} }); }
+});
+function insertKey4(k){
+  var ed = $("ed4"); if (!ed) return;
+  var v = ed.value, s = T.caret4 ? T.caret4[0] : v.length, e = T.caret4 ? T.caret4[1] : v.length;
+  if (document.activeElement === ed) { s = ed.selectionStart; e = ed.selectionEnd; }
+  if (s > v.length) s = e = v.length;
+  ed.value = v.slice(0, s) + k + v.slice(e); var np = s + k.length; T.caret4 = [np, np];
+  try { ed.setSelectionRange(np, np); } catch (er) {}
+  kodYaz(S.app.sekme, ed.value); save();
+}
+function fixQuotes(ed){
+  var v = ed.value;
+  if (!/[‘’‚‛“”„‟—]/.test(v)) return;
+  var s = ed.selectionStart, e = ed.selectionEnd, before = v.slice(0, s), shift = (before.match(/—/g) || []).length;
+  v = v.replace(/[‘’‚‛]/g, "'").replace(/[“”„‟]/g, '"').replace(/—/g, "--");
+  ed.value = v; try { ed.setSelectionRange(s + shift, e + shift); } catch (er) {}
+}
+
+/* ---------- part 5 ---------- */
+function r5(){
+  var h = head(5, t("Let's share our app", "Uygulamamızı paylaşalım"));
+  h += '<p class="lead">' + t("We download our app as one HTML file. Inside it there is our code, the cloud helpers, the cloud address, the class code and the public key. There is no secret key in it.", "Uygulamamızı tek bir HTML dosyası olarak indiriyoruz. İçinde kodumuz, bulut yardımcıları, bulut adresi, sınıf kodu ve herkese açık anahtar var. Gizli anahtar yok.") + '</p>';
+  h += job(t("We download our app. If downloading does not work, we copy the code.", "Uygulamamızı indiriyoruz. İndirme olmazsa kodu kopyalıyoruz."));
+  h += '<div class="row"><button class="btn brass" data-act="indir">' + ico("down", 18) + t("Download my app (.html)", "Uygulamamı indir (.html)") + '</button><button class="btn" data-act="kopyala">' + ico("copy", 18) + t("Copy the code", "Kodu kopyala") + '</button></div><div id="fb-b5" aria-live="polite">' + (T.pmsg ? '<p class="fb ' + T.pmsg.k + '">' + esc(T.pmsg.m) + '</p>' : '') + '</div>';
+  if (aktif().kaynak === "deneme") h += '<p class="warn">' + t("We are in practice mode: a downloaded app cannot reach the cloud. Before downloading, let's choose the teacher's cloud in Part 1.", "Deneme modundayız: indirilen uygulama buluta ulaşamaz. İndirmeden önce Bölüm 1'de öğretmenin bulutunu seçelim.") + '</p>';
+  h += '<h3>' + t("Where do we open the file?", "Dosyayı nerede açıyoruz?") + '</h3><ul class="steps">' +
+    '<li>' + t("The app works when it is opened from a web server, that is, from a link: for example the class link of our teacher.", "Uygulama bir web sunucusundan, yani bir bağlantıdan açılınca çalışır: örneğin öğretmenimizin sınıf bağlantısı.") + '</li>' +
+    '<li>' + t("On the iPad, an HTML file opened straight from the Files app may not run (we have seen this happen). So on the iPad we share a link, not a file.", "iPad'de Dosyalar uygulamasından doğrudan açılan HTML dosyası çalışmayabilir (bunu daha önce yaşadık). Bu yüzden iPad'de dosya değil, bağlantı paylaşıyoruz.") + '</li>' +
+    '<li>' + t("On a computer, we can try opening the file with a browser.", "Bilgisayarda dosyayı bir tarayıcıyla açmayı deneyebiliriz.") + '</li>' +
+    '<li>' + t("We give the file to our teacher; the teacher can put it on the class link. Later we can also publish it with our own hosting account.", "Dosyayı öğretmenimize veriyoruz; öğretmen sınıfın bağlantısına koyabilir. İleride kendi barındırma (hosting) hesabımızla da yayınlayabiliriz.") + '</li></ul>';
+  h += '<p class="note">' + t("Everyone who opens the app chooses a nickname the first time and writes to the table of the same class code. So the same rules hold there: nicknames only, no personal information.", "Uygulamayı açan herkes ilk açılışta bir takma ad seçer ve aynı sınıf kodunun tablosuna yazar. Orada da aynı kurallar geçerli: yalnız takma ad, kişisel bilgi yok.") + '</p>';
+  $("b5").innerHTML = h;
+}
+function b5Bitti(m, k){ var ilk = !S.done.b5; S.done.b5 = 1; T.pmsg = {k:k || "ok", m:m}; save(); r5(); if (ilk) { rTabs(); } }
+function indir(){
+  var b = uygulamaBelgesi("indir"), ad = "uygulamam-" + S.app.sablon + ".html";
+  var blob = new Blob([b.html], {type:"text/html;charset=utf-8"}), url = URL.createObjectURL(blob);
+  var a = document.createElement("a"); a.href = url; a.download = ad; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 30000);
+  b5Bitti(t("Downloaded: ", "İndirildi: ") + ad);
+}
+function kopyala(){
+  var b = uygulamaBelgesi("indir");
+  function bitti(){ b5Bitti(t("Copied. We can paste it into a new file named uygulamam.html.", "Kopyalandı. uygulamam.html adlı yeni bir dosyaya yapıştırabiliriz.")); }
+  try { navigator.clipboard.writeText(b.html).then(bitti, function(){ T.pmsg = {k:"no", m:t("Copying did not work here. Let's download instead.", "Kopyalama burada olmadı. İndirmeyi deneyelim.")}; r5(); }); } catch (e) { T.pmsg = {k:"no", m:t("Copying did not work here. Let's download instead.", "Kopyalama burada olmadı. İndirmeyi deneyelim.")}; r5(); }
+}
+
+/* ---------- part 6: own cloud ---------- */
+var KURULUM_SQL = [
+"-- Bulut atölyesi: ortak sınıf tablosu (Supabase / PostgreSQL)",
+"-- SQL Editor > New query: hepsini yapıştırıp Run. Bir kez çalıştırmak yeter;",
+"-- yeniden çalıştırmak da zarar vermez.",
+"",
+"create table if not exists public.sinif_kayit (",
+"  id bigint generated always as identity primary key,",
+"  oda text not null,",
+"  takma_ad text not null,",
+"  tablo text not null,",
+"  veri jsonb not null,",
+"  olusturma timestamptz not null default now(),",
+"  constraint oda_bicimi check (oda ~ '^[a-z0-9-]{3,20}$'),",
+"  constraint takma_ad_uzunlugu check (char_length(takma_ad) <= 20 and char_length(btrim(takma_ad)) >= 1),",
+"  constraint tablo_bicimi check (tablo ~ '^[a-z0-9_]{1,30}$'),",
+"  constraint veri_boyutu check (jsonb_typeof(veri) = 'object' and octet_length(veri::text) <= 1000)",
+");",
+"",
+"-- Kapıdaki kural: RLS açık. Anahtarla gelen herkes (anon) yalnız okur ve ekler.",
+"alter table public.sinif_kayit enable row level security;",
+"revoke all on table public.sinif_kayit from anon, authenticated;",
+"grant select, insert on table public.sinif_kayit to anon, authenticated;",
+"",
+"drop policy if exists \"herkes okur\" on public.sinif_kayit;",
+"create policy \"herkes okur\" on public.sinif_kayit",
+"  for select to anon, authenticated using (true);",
+"",
+"drop policy if exists \"herkes ekler\" on public.sinif_kayit;",
+"create policy \"herkes ekler\" on public.sinif_kayit",
+"  for insert to anon, authenticated with check (true);",
+"",
+"-- Güncelleme ve silme için ne izin ne kural var:",
+"-- öğrenciler başkasının kaydını değiştiremez, silemez.",
+"",
+"-- Ders bitince öğretmen verileri SQL Editor'de siler (sınıf kodunu yazın):",
+"--   delete from public.sinif_kayit where oda = 'secmeli';",
+"-- Bir günden eski bütün kayıtlar:",
+"--   delete from public.sinif_kayit where olusturma < now() - interval '1 day';"
+].join("\n");
+var SILME_SQL = [
+"-- Yalnız KENDİ deneme projemizde: anahtarı bilen herkes silebilsin.",
+"-- Öğretmenin projesinde çalıştırılmaz.",
+"grant delete on table public.sinif_kayit to anon;",
+"drop policy if exists \"deneme: herkes siler\" on public.sinif_kayit;",
+"create policy \"deneme: herkes siler\" on public.sinif_kayit",
+"  for delete to anon using (true);"
+].join("\n");
+function r6(){
+  var h = head(6, t("Extra task: my own cloud", "Ek görev: kendi bulutum"));
+  h += '<p class="lead">' + t("If we have our own Supabase account, or we are allowed to open one, the same app can write to our own database. The page does not change; only the address and the key change.", "Kendi Supabase hesabımız varsa ya da açmamıza izin verildiyse aynı uygulama kendi veritabanımıza yazabilir. Sayfa değişmez; yalnız adres ve anahtar değişir.") + '</p>';
+  h += '<p class="note">' + t("Before opening an account we ask our teacher. We stay on the free plan: if a step asks for card details, we stop. On the free plan there can be at most 2 active projects, and a project that is not used for about a week is paused.", "Hesap açmadan önce öğretmenimize soruyoruz. Ücretsiz planda kalıyoruz: kart bilgisi isteyen bir adımda duruyoruz. Ücretsiz planda en çok 2 etkin proje olur; yaklaşık bir hafta kullanılmayan proje duraklatılır.") + '</p>';
+  h += '<ol class="steps">' +
+    '<li>' + t("We open supabase.com/dashboard and sign up (with e-mail, or another way it offers). If it asks, we confirm our e-mail.", "supabase.com/dashboard adresini açıp kaydoluyoruz (e-postayla ya da sunduğu başka bir yolla). İsterse e-postamızı doğruluyoruz.") + '</li>' +
+    '<li>' + t("New project: name bulut-atolyem. For the database password we press Generate and do not write it anywhere: not into the page, not into code. Region: Central EU (Frankfurt) or the closest one. Free plan. Preparing takes a few minutes.", "New project: adı bulut-atolyem. Veritabanı parolası (database password) için Generate'e basıyoruz ve hiçbir yere yazmıyoruz: ne sayfaya ne koda. Bölge: Central EU (Frankfurt) ya da en yakını. Ücretsiz plan. Hazırlanması birkaç dakika sürer.") + '</li>' +
+    '<li>' + t("Left menu: SQL Editor, then New query. We copy the SQL below, paste it and press Run. We should see Success.", "Soldaki menüden SQL Editor, sonra New query. Aşağıdaki SQL'i kopyalayıp yapıştırıyoruz ve Run'a basıyoruz. Success görmeliyiz.") + '</li>' +
+    '<li>' + t("The Connect button at the top, or Project Settings › API Keys: we copy the Project URL (https://….supabase.co) and the publishable key (sb_publishable_…). We do not touch the secret key. Menu names can change over time.", "Üstteki Connect düğmesi ya da Project Settings › API Keys: Project URL'yi (https://….supabase.co) ve publishable key'i (sb_publishable_…) kopyalıyoruz. Secret key'e dokunmuyoruz. Menü adları zamanla değişebilir.") + '</li>' +
+    '<li>' + t("We press My own cloud below, paste both into the connection card in Part 1 and press Test the connection.", "Aşağıdaki Kendi bulutuma geç düğmesine basıp ikisini Bölüm 1'deki bağlantı kartına yapıştırıyoruz ve Bağlantıyı dene'ye basıyoruz.") + '</li>' +
+    '<li>' + t("We go back to our app in Part 4 and press Run. Now it writes to our own database. In Supabase, Table Editor › sinif_kayit shows our rows.", "Bölüm 4'teki uygulamamıza dönüp Çalıştır'a basıyoruz. Artık kendi veritabanımıza yazıyor. Supabase'de Table Editor › sinif_kayit satırlarımızı gösterir.") + '</li></ol>';
+  h += '<div class="lab">' + t("The setup SQL (the same as in the teacher's project)", "Kurulum SQL'i (öğretmenin projesindekiyle aynı)") + '</div><pre class="code" id="kurulumsql">' + esc(KURULUM_SQL) + '</pre><div class="row"><button class="btn" data-act="sqlkopya" data-v="kurulum">' + ico("copy", 18) + t("Copy the SQL", "SQL'i kopyala") + '</button><span class="small" id="sqlmsg"></span></div>';
+  h += '<div class="row"><button class="btn brass" data-act="kendiye">' + ico("cloud", 18) + t("Switch to my own cloud", "Kendi bulutuma geç") + '</button>' + (S.kaynak === "kendi" ? '<button class="btn" data-act="kaynak" data-v="ogretmen">' + t("Back to the teacher's cloud", "Öğretmenin bulutuna dön") + '</button>' : '') + '</div>';
+  h += '<ul class="check" style="list-style:none;padding:0">' + [["kendiBag", t("We connected to our own cloud (Test the connection, four green lines).", "Kendi bulutumuza bağlandık (Bağlantıyı dene, dört yeşil satır).")], ["kendiYaz", t("Our app wrote a row to our own cloud.", "Uygulamamız kendi bulutumuza bir satır yazdı.")]].map(function(x){ return '<li class="fb ' + (S.done[x[0]] ? "ok" : "info") + '" data-k="' + x[0] + '" style="display:flex;gap:8px;align-items:center">' + (S.done[x[0]] ? ico("check", 18) : ico("plug", 18)) + '<span>' + esc(x[1]) + '</span></li>'; }).join("") + '</ul>';
+  h += '<details class="ek" data-k="silek"><summary>' + t("Extra", "Ek") + ' · ' + t("a delete rule in our own project", "kendi projemizde silme kuralı") + '</summary><p>' + t("In our own test project we can open deleting. Then we try Part 3, Task 3 again: this time the row is deleted. The owner of the table decides the rules. This rule lets anyone who knows the key delete everything, so we use it only in a test project.", "Kendi deneme projemizde silmeyi açabiliriz. Sonra Bölüm 3, Görev 3'ü yeniden deneriz: bu kez satır silinir. Kuralları tablonun sahibi koyar. Bu kural anahtarı bilen herkese her şeyi silme izni verir; bu yüzden yalnız deneme projesinde kullanıyoruz.") + '</p><pre class="code">' + esc(SILME_SQL) + '</pre><div class="row"><button class="btn" data-act="sqlkopya" data-v="silme">' + ico("copy", 18) + t("Copy the SQL", "SQL'i kopyala") + '</button></div></details>';
+  $("b6").innerHTML = h;
+}
+
+/* ---------- part 7: quiz ---------- */
+var QUIZ = [
+  {q:["We sent a message. Why did it appear on our friend's screen too?", "Mesajımızı gönderdik. Neden arkadaşımızın ekranında da göründü?"], o:[["Our tablet sent it to our friend's tablet", "Tabletimiz onu arkadaşımızın tabletine yolladı"], ["Everyone reads the same database in the cloud", "Herkes buluttaki aynı veritabanını okuyor"], ["The browser copied it", "Tarayıcı onu kopyaladı"], ["It did not appear", "Görünmedi"]], a:1, w:["We all write to one table and read from it.", "Hepimiz tek bir tabloya yazıyor ve ondan okuyoruz."]},
+  {q:["How does our page learn about new messages?", "Sayfamız yeni mesajları nasıl öğreniyor?"], o:[["The teacher sends them by e-mail", "Öğretmen e-postayla gönderiyor"], ["Only when we restart the tablet", "Yalnız tableti yeniden başlatınca"], ["It asks the cloud every 3 seconds", "Her 3 saniyede bir buluta soruyor"], ["It guesses", "Tahmin ediyor"]], a:2, w:["The page sends a reading request every 3 seconds: are there new rows?", "Sayfa her 3 saniyede bir okuma isteği gönderiyor: yeni satır var mı?"]},
+  {q:["A POST request to /rest/v1/sinif_kayit does the job of which SQL command?", "/rest/v1/sinif_kayit adresine giden POST isteği hangi SQL komutunun işini yapar?"], code:true, o:[["SELECT", "SELECT"], ["INSERT", "INSERT"], ["DELETE", "DELETE"], ["DROP TABLE", "DROP TABLE"]], a:1, w:["POST adds a new row: INSERT.", "POST yeni bir satır ekler: INSERT."]},
+  {q:["Which SQL command matches a GET request?", "GET isteği hangi SQL komutuna denk gelir?"], code:true, o:[["INSERT", "INSERT"], ["DELETE", "DELETE"], ["SELECT", "SELECT"], ["CREATE TABLE", "CREATE TABLE"]], a:2, w:["GET reads: SELECT.", "GET okur: SELECT."]},
+  {q:["What does takma_ad=eq.Deniz mean in SQL?", "takma_ad=eq.Deniz SQL'de neye denk gelir?"], code:true, o:[["WHERE takma_ad = 'Deniz'", "WHERE takma_ad = 'Deniz'"], ["ORDER BY takma_ad", "ORDER BY takma_ad"], ["INSERT INTO takma_ad", "INSERT INTO takma_ad"], ["LIMIT 1", "LIMIT 1"]], a:0, w:["eq means equal: a WHERE condition.", "eq eşittir demek: bir WHERE koşulu."]},
+  {q:["What does order=id.desc do?", "order=id.desc ne yapar?"], o:[["Deletes the id column", "id sütununu siler"], ["Brings only one row", "Yalnız bir satır getirir"], ["Oldest first", "En eskiler üstte"], ["Newest first: ORDER BY id DESC", "En yeniler üstte: ORDER BY id DESC"]], a:3, w:["desc: from big to small. The newest row has the biggest id.", "desc: büyükten küçüğe. En yeni satırın id'si en büyüktür."]},
+  {q:["We tried to delete someone else's message. What happened?", "Başkasının mesajını silmeyi denedik. Ne oldu?"], o:[["It was deleted", "Silindi"], ["The database did not allow it", "Veritabanı izin vermedi"], ["The whole table was deleted", "Bütün tablo silindi"], ["Our tablet turned off", "Tabletimiz kapandı"]], a:1, w:["The rule at the door of the table allows only reading and adding.", "Tablonun kapısındaki kural yalnız okumaya ve eklemeye izin veriyor."]},
+  {q:["Everyone can see the publishable key. What protects the data?", "Publishable key'i herkes görebilir. Veriyi ne korur?"], o:[["Hiding the key", "Anahtarı saklamak"], ["The colour of the page", "Sayfanın rengi"], ["The rules of the table (RLS and permissions)", "Tablonun kuralları (RLS ve izinler)"], ["The nickname", "Takma ad"]], a:2, w:["The key is public by design. The rules decide what it may do.", "Anahtar zaten herkese açık. Ne yapabileceğine kurallar karar verir."]},
+  {q:["Which key must never go into a browser or into code?", "Hangi anahtar tarayıcıya ya da koda asla yazılmaz?"], o:[["The publishable key", "Publishable key"], ["The secret / service_role key", "Secret / service_role anahtarı"], ["The class code", "Sınıf kodu"], ["The Project URL", "Project URL"]], a:1, w:["The secret key skips the rules. It stays only on the server.", "Gizli anahtar kuralları atlar. Yalnız sunucuda kalır."]},
+  {q:["Why do we use a nickname instead of our real name?", "Neden gerçek adımız yerine takma ad kullanıyoruz?"], o:[["Real names are too long", "Gerçek adlar çok uzun"], ["The database does not accept real names", "Veritabanı gerçek adları kabul etmez"], ["To write faster", "Daha hızlı yazmak için"], ["The whole class sees what we write, and it stays in the cloud", "Yazdığımızı bütün sınıf görür ve bulutta saklanır"]], a:3, w:["We do not put personal information into a shared table.", "Ortak bir tabloya kişisel bilgi koymuyoruz."]}
+];
+function score(){ return QUIZ.filter(function(x, j){ return S.quiz[j] === x.a; }).length; }
+function doneCount(){ var n = 0; [1, 2, 3, 4, 5, 7].forEach(function(i){ if (partDone(i)) n++; }); return n; }
+function resultLine(){ var nm = S.name.trim() || "–", cl = S.cls.trim() || "–"; return t("Cloud workshop", "Bulut atölyesi") + " | " + t("name", "ad") + ": " + nm + " | " + t("class", "sınıf") + ": " + cl + " | " + t("quiz", "test") + ": " + (S.quizSent ? score() + "/" + QUIZ.length : "–") + " | " + t("date", "tarih") + ": " + (S.sentAt ? when(S.sentAt) : "–") + " | " + t("time spent", "geçen süre") + ": " + (S.start ? mmss(elapsed()) : "–") + " | " + t("parts", "bölüm") + ": " + doneCount() + "/6" + (partDone(6) ? " + " + t("extra", "ek") : ""); }
+function passCard(){
+  var nm = S.name.trim() || "–", cl = S.cls.trim() || "–";
+  return '<div class="pm"><div class="pt">' + t("Lesson report · Cloud workshop", "Ders raporu · Bulut atölyesi") + '</div><div class="pn" id="pname">' + esc(nm) + '</div><dl><dt>' + t("Class", "Sınıf") + '</dt><dd id="pcls">' + esc(cl) + '</dd><dt>' + t("Date and time", "Tarih ve saat") + '</dt><dd id="pdate">' + (S.sentAt ? when(S.sentAt) : "–") + '</dd><dt>' + t("Time spent", "Geçen süre") + '</dt><dd id="ptime">' + (S.quizSent && S.start ? mmss(elapsed()) : "–") + '</dd><dt>' + t("Parts", "Bölümler") + '</dt><dd>' + doneCount() + ' / 6' + (partDone(6) ? " + " + t("extra task", "ek görev") : "") + '</dd></dl></div><div class="ps"><div><b id="pscore">' + (S.quizSent ? score() + "/" + QUIZ.length : "–") + '</b><span>' + t("quiz score", "test puanı") + '</span></div></div>';
+}
+function r7(){
+  var h = head(7, t("The quiz", "Test"));
+  h += job(t("Everyone writes their name, then answers the questions. We can change our answers until Finish the quiz.", "Herkes adını yazıp soruları cevaplıyor. Testi bitir'e basana kadar cevaplarımızı değiştirebiliriz."));
+  var ans = QUIZ.filter(function(_, j){ return S.quiz[j] != null; }).length, named = !!S.name.trim() || S.quizSent;
+  h += '<div class="quiz" id="quiz"><div class="quiz-h">' + t("Quiz · " + QUIZ.length + " questions", "Test · " + QUIZ.length + " soru") + '<span>' + t("answered", "cevaplanan") + ' ' + ans + ' / ' + QUIZ.length + '</span></div>' +
+    '<div class="who"><label>' + t("Your name", "Adın soyadın") + '<input class="tin" id="sname" maxlength="40" autocomplete="off" value="' + esc(S.name) + '"' + (S.quizSent ? " disabled" : "") + '></label><label>' + t("Class (optional)", "Sınıf (isteğe bağlı)") + '<input class="tin" id="scls" maxlength="20" autocomplete="off" placeholder="9A" value="' + esc(S.cls) + '"' + (S.quizSent ? " disabled" : "") + '></label></div>' +
+    '<p class="small">' + t("Our name stays in this browser. It is not sent to the cloud or anywhere else.", "Adımız bu tarayıcıda kalır. Buluta ya da başka bir yere gönderilmez.") + '</p>' +
+    '<p class="lockl" id="qlock"' + (named ? ' style="display:none"' : '') + '>' + t("Let's write our name first. The questions open when the name is written.", "Önce adımızı yazalım. Sorular ad yazılınca açılır.") + '</p>';
+  QUIZ.forEach(function(x, j){
+    h += '<div class="q" id="qq' + j + '"><h4><span>' + (j + 1) + '.</span>' + esc(L(x.q)) + '</h4><div class="opts">';
+    x.o.forEach(function(o, z){ var cls = ""; if (S.quizSent) cls = z === x.a ? " good" : S.quiz[j] === z ? " bad" : ""; h += '<button class="opt' + cls + (named ? "" : " lock") + '" data-act="qa" data-q="' + j + '" data-o="' + z + '" aria-pressed="' + (S.quiz[j] === z) + '"' + (S.quizSent ? " disabled" : "") + '>' + (x.code ? '<code>' + esc(L(o)) + '</code>' : '<span>' + esc(L(o)) + '</span>') + '</button>'; });
+    h += '</div>' + (S.quizSent ? '<p class="why">' + (S.quiz[j] === x.a ? t("Correct. ", "Doğru. ") : t("Not correct. ", "Yanlış. ")) + esc(L(x.w)) + '</p>' : '') + '</div>';
+  });
+  h += '<div class="row"><button class="btn go" data-act="qsend"' + (S.quizSent ? " disabled" : "") + '>' + (S.quizSent ? t("Quiz finished", "Test bitti") + ' · ' + score() + ' / ' + QUIZ.length : t("Finish the quiz", "Testi bitir")) + '</button><span class="fb no" id="qfb" aria-live="polite" style="margin:0">' + esc(T.qfb) + '</span></div></div>';
+  h += '<div class="pass" id="pass">' + passCard() + '</div>';
+  if (S.quizSent) h += '<label class="lab" for="rline" style="display:block">' + t("Result line for our teacher", "Öğretmenimiz için sonuç satırı") + '</label><textarea class="linebox" id="rline" readonly>' + esc(resultLine()) + '</textarea><div class="row"><button class="btn" data-act="copy">' + ico("copy", 16) + (T.copied ? t("Copied", "Kopyalandı") : t("Copy the line", "Satırı kopyala")) + '</button></div>';
+  $("b7").innerHTML = h;
+}
+
+/* ---------- teacher notes ---------- */
+function rNotes(){
+  var F40 = [
+    ["0–4", "Part 1. Write the class code on the board. Everyone chooses a nickname and presses Test the connection. All four lines should turn green; for a red line see Troubleshooting below.", "Bölüm 1. Sınıf kodunu tahtaya yazın. Herkes takma ad seçer ve Bağlantıyı dene'ye basar. Dört satır da yeşil olmalı; kırmızı satır için aşağıdaki Sorun giderme listesine bakın."],
+    ["4–11", "Part 2. Open Big screen on the projector. Everyone chooses a guess first. Then count down together: 3, 2, 1, send. The messages arrive on every screen within a few seconds.", "Bölüm 2. Yansıda Büyük ekran'ı açın. Önce herkes tahminini seçer. Sonra birlikte sayın: 3, 2, 1, gönder. Mesajlar birkaç saniye içinde bütün ekranlara gelir."],
+    ["11–19", "Part 3. Read the request and the SQL together on the projector. Tasks 1 and 2 alone. Stop the class at Task 3: guess first, then everyone tries to delete a message. Nobody can.", "Bölüm 3. İsteği ve SQL'i yansıda birlikte okuyun. Görev 1 ve 2 tek başına. Görev 3'te sınıfı durdurun: önce tahmin, sonra herkes bir mesajı silmeyi dener. Kimse silemez."],
+    ["19–33", "Part 4. Everyone chooses one app and does tasks 1–3. Fast students: task 4 and another app.", "Bölüm 4. Herkes bir uygulama seçer, görev 1–3'ü yapar. Hızlı bitirenler: 4. görev ve başka bir uygulama."],
+    ["33–36", "Part 5. Everyone downloads their app. Collect the files if you want to put them on the class link later.", "Bölüm 5. Herkes uygulamasını indirir. Sonra sınıf bağlantısına koymak isterseniz dosyaları toplayın."],
+    ["36–40", "Part 7. The quiz. Name first; answers can change until Finish the quiz. Students show or copy the result line.", "Bölüm 7. Test. Önce ad; cevaplar Testi bitir'e kadar değişebilir. Öğrenciler sonuç satırını gösterir ya da kopyalar."]
+  ];
+  var F80 = [
+    ["0–6", "Part 1, and a short talk: where have you seen an app where many people write to the same list?", "Bölüm 1 ve kısa sohbet: birçok kişinin aynı listeye yazdığı bir uygulamayı nerede gördünüz?"],
+    ["6–14", "Part 2, with a second round of messages after the first surprise.", "Bölüm 2; ilk şaşkınlıktan sonra ikinci bir mesaj turu."],
+    ["14–26", "Part 3, with the extra task: writing the address by hand.", "Bölüm 3 ve ek görev: adresi elle yazmak."],
+    ["26–50", "Part 4: two apps, all four tasks.", "Bölüm 4: iki uygulama, dört görevin hepsi."],
+    ["50–55", "Part 5: download, and look inside the file together.", "Bölüm 5: indirme ve dosyanın içine birlikte bakma."],
+    ["55–72", "Part 6 (extra task) only for students who are allowed to open an account. The others continue with Part 4.", "Bölüm 6 (ek görev) yalnız hesap açmasına izin verilen öğrenciler için. Ötekiler Bölüm 4'e devam eder."],
+    ["72–80", "Part 7: the quiz.", "Bölüm 7: test."]
+  ];
+  var h = '<div class="tag">' + t("For the teacher", "Öğretmen için") + '</div>';
+  h += '<details><summary>' + t("40-minute flow", "40 dakikalık akış") + '</summary><ul>' + F40.map(function(x){ return '<li><b>' + x[0] + ' ' + t("min", "dk") + '</b> ' + t(x[1], x[2]) + '</li>'; }).join("") + '</ul></details>';
+  h += '<details><summary>' + t("80-minute flow (with the extra tasks)", "80 dakikalık akış (ek görevlerle)") + '</summary><ul>' + F80.map(function(x){ return '<li><b>' + x[0] + ' ' + t("min", "dk") + '</b> ' + t(x[1], x[2]) + '</li>'; }).join("") + '</ul></details>';
+  h += '<details><summary>' + t("Setup: one free project for the whole class", "Kurulum: bütün sınıfa tek bir ücretsiz proje") + '</summary><ol>' +
+    '<li>' + t("supabase.com: a new free project; region Central EU (Frankfurt) or the closest one.", "supabase.com: yeni, ücretsiz bir proje; bölge Central EU (Frankfurt) ya da en yakını.") + '</li>' +
+    '<li>' + t("SQL Editor › New query: the SQL below › Run.", "SQL Editor › New query: aşağıdaki SQL › Run.") + '</li>' +
+    '<li>' + t("Copy the Project URL and the publishable key into BULUT_AYARI at the top of bulut.html (and the class code, if you want another one).", "Project URL ve publishable key'i bulut.html'in başındaki BULUT_AYARI'na yazın (başka bir sınıf kodu isterseniz onu da).") + '</li>' +
+    '<li>' + t("Test with two devices: a message from one must appear on the other.", "İki cihazla deneyin: birinden gönderilen mesaj ötekinde görünmeli.") + '</li>' +
+    '<li>' + t("Before the lesson, press Test the connection on the school network: the school network may block *.supabase.co.", "Dersten önce okul ağında Bağlantıyı dene'ye basın: okul ağı *.supabase.co'yu engelliyor olabilir.") + '</li>' +
+    '<li>' + t("After the lesson, delete the class data (the last lines of the SQL).", "Ders bitince sınıfın verisini silin (SQL'in son satırları).") + '</li></ol><p>' + t("Step by step: BULUT-KURULUM.md next to this page.", "Adım adım: bu sayfanın yanındaki BULUT-KURULUM.md.") + '</p><pre>' + esc(KURULUM_SQL) + '</pre></details>';
+  h += '<details><summary>' + t("Free plan and age (checked on 30 Nov)", "Ücretsiz plan ve yaş (30 Kas'ta kontrol edildi)") + '</summary><ul>' +
+    '<li>' + t("Free plan: at most 2 active projects per owner.", "Ücretsiz plan: bir hesap sahibinin en çok 2 etkin projesi olur.") + '</li>' +
+    '<li>' + t("Free projects are paused after about a week of low activity. Test the connection the day before the lesson; a paused project can be restored in the dashboard.", "Ücretsiz projeler yaklaşık bir hafta düşük kullanımdan sonra duraklatılır. Dersten önceki gün Bağlantıyı dene'ye basın; duraklatılmış proje panelden yeniden başlatılabilir.") + '</li>' +
+    '<li>' + t("About 0.5 GB of database per project. The veri column of one row is at most 1,000 bytes here (the CHECK limit).", "Proje başına yaklaşık 0,5 GB veritabanı. Burada bir satırın veri sütunu en çok 1.000 bayttır (CHECK sınırı).") + '</li>' +
+    '<li>' + t("Supabase's minimum age is not verified. Before a student opens their own account, check the age limit in the Supabase terms.", "Supabase'in en küçük yaş şartı doğrulanmadı. Öğrencinin kendi hesabını açmadan önce Supabase şartlarındaki yaş sınırını kontrol edin.") + '</li></ul></details>';
+  h += '<details><summary>' + t("Privacy", "Gizlilik") + '</summary><ul>' +
+    '<li>' + t("Students are minors: nicknames only. No real names, school numbers, phone numbers, e-mail addresses or photos.", "Öğrenciler reşit değil: yalnız takma ad. Gerçek ad, okul numarası, telefon, e-posta ya da fotoğraf yok.") + '</li>' +
+    '<li>' + t("Before sending, the page refuses e-mail addresses, phone numbers, links, social media names and a short list of rude words, and it limits lengths. This is a simple filter; it does not catch everything. The CHECK rules in the database limit the length on the server.", "Sayfa göndermeden önce e-posta adresini, telefon numarasını, bağlantıyı, sosyal medya adını ve kısa bir kaba kelime listesini reddeder, uzunlukları sınırlar. Bu basit bir süzgeçtir, her şeyi yakalamaz. Sunucuda uzunluğu veritabanındaki CHECK kuralları sınırlar.") + '</li>' +
+    '<li>' + t("Every row can be read by anyone who has the publishable key (it is public by design). Delete the class data after the lesson: delete from public.sinif_kayit where oda = '…';", "Her satırı publishable key'i olan herkes okuyabilir (anahtar herkese açık olması için yapılmıştır). Ders bitince sınıfın verisini silin: delete from public.sinif_kayit where oda = '…';") + '</li>' +
+    '<li>' + t("The quiz name and result stay in the browser; they do not go to the cloud.", "Testteki ad ve sonuç tarayıcıda kalır; buluta gitmez.") + '</li></ul></details>';
+  h += '<details><summary>' + t("Troubleshooting", "Sorun giderme") + '</summary><ul>' +
+    '<li><b>' + t("There is no internet connection.", "İnternet bağlantısı yok.") + '</b> ' + t("The device is offline: Wi-Fi.", "Cihaz çevrimdışı: Wi-Fi.") + '</li>' +
+    '<li><b>' + t("We could not reach the server.", "Sunucuya ulaşamadık.") + '</b> ' + t("A typo in the Project URL; the school network blocks *.supabase.co; or the project is paused (dashboard: restore). If the cloud cannot be reached at all, students choose Practice (offline) in Part 1: Parts 3–5 still work, but nobody sees the others.", "Project URL'de yazım hatası; okul ağı *.supabase.co'yu engelliyor; ya da proje duraklatılmış (panel: Restore). Buluta hiç ulaşılamıyorsa öğrenciler Bölüm 1'de Deneme (internetsiz) seçer: Bölüm 3–5 yine çalışır, ama kimse ötekileri görmez.") + '</li>' +
+    '<li><b>' + t("The key is wrong.", "Anahtar yanlış.") + '</b> ' + t("Copy the publishable key again. An older anon key (eyJ…) works too.", "Publishable key'i yeniden kopyalayın. Eski anon key (eyJ…) de çalışır.") + '</li>' +
+    '<li><b>' + t("The table sinif_kayit was not found.", "sinif_kayit tablosu bulunamadı.") + '</b> ' + t("Run the setup SQL. If it was just run, wait a few seconds; if it continues, run: notify pgrst, 'reload schema';", "Kurulum SQL'ini çalıştırın. Az önce çalıştırıldıysa birkaç saniye bekleyin; sürerse şunu çalıştırın: notify pgrst, 'reload schema';") + '</li>' +
+    '<li><b>' + t("The table's rule (RLS) does not allow this.", "Tablonun kuralı (RLS) buna izin vermiyor.") + '</b> ' + t("The policies are missing: run the whole setup SQL again.", "Kurallar (policy) eksik: kurulum SQL'inin tamamını yeniden çalıştırın.") + '</li>' +
+    '<li><b>' + t("No error, but nobody sees the others.", "Hata yok ama kimse ötekileri görmüyor.") + '</b> ' + t("Different class codes. Everyone must use exactly the same code.", "Sınıf kodları farklı. Herkes tam olarak aynı kodu kullanmalı.") + '</li>' +
+    '<li><b>' + t("Load", "Yük") + '</b> ' + t("While Part 2 (the board) or the app preview is on the screen, every student sends one reading request every 3 seconds. With 30 students that is about 10 requests per second. When neither is on the screen, the page does not ask.", "Bölüm 2 (pano) ya da uygulama önizlemesi ekrandayken her öğrenci 3 saniyede bir okuma isteği gönderir. 30 öğrencide bu saniyede yaklaşık 10 istek eder. İkisi de ekranda değilken sayfa sormaz.") + '</li></ul></details>';
+  var key = '<li><b>' + t("Part 2", "Bölüm 2") + '</b> ' + t("Guess: yes, within a few seconds.", "Tahmin: evet, birkaç saniye içinde görünür.") + '</li>' +
+    '<li><b>' + t("Part 3", "Bölüm 3") + '</b> ' + t("Task 1: Who = Only me, Order = Newest first → takma_ad=eq.…&order=id.desc. Task 2: Everyone, Oldest first, 3 → order=id.asc&limit=3. Task 3 guess: the database does not allow it; the answer is 401 with 42501 permission denied for table sinif_kayit.", "Görev 1: Kim = Yalnız ben, Sıra = En yeni üstte → takma_ad=eq.…&order=id.desc. Görev 2: Herkes, En eski üstte, 3 → order=id.asc&limit=3. Görev 3 tahmini: veritabanı izin vermez; cevap 401, 42501 permission denied for table sinif_kayit.") + '</li>';
+  ["defter", "skor", "anket"].forEach(function(s){ key += '<li><b>' + t("Part 4", "Bölüm 4") + ' · ' + L(SAB[s].ad) + '</b><pre>' + SAB[s].g.map(function(g, i){ return (i + 1) + ". " + L(g.t) + "\n" + L(g.h); }).map(esc).join("\n") + '</pre></li>'; });
+  key += '<li><b>' + t("Quiz", "Test") + '</b> ' + QUIZ.map(function(x, j){ return (j + 1) + " " + "ABCD".charAt(x.a); }).join(" · ") + '</li>';
+  h += '<details><summary>' + t("Answer key", "Cevap anahtarı") + '</summary><ul>' + key + '</ul></details>';
+  h += '<details><summary>' + t("About this page", "Bu sayfa hakkında") + '</summary><p>' + t("One file, no CDN, no SDK, no outside fonts. At run time it contacts only the Supabase address in the connection card (BULUT_AYARI or what the student typed), through the REST API (PostgREST) with plain fetch. Requests used: GET with select, eq, gt, gte, order, limit; POST with Prefer: return=representation; DELETE (refused by the rules). Practice mode keeps a small copy of the table in this browser and sends nothing. The app preview runs in a closed frame; its requests go through this page, which fixes the class code and the nickname and limits the speed (one record every 2 seconds).", "Tek dosya; CDN, SDK ve dış font yok. Çalışırken yalnız bağlantı kartındaki Supabase adresine (BULUT_AYARI ya da öğrencinin yazdığı) REST API (PostgREST) üzerinden düz fetch ile bağlanır. Kullanılan istekler: select, eq, gt, gte, order, limit ile GET; Prefer: return=representation ile POST; DELETE (kurallar reddeder). Deneme modu tablonun küçük bir kopyasını bu tarayıcıda tutar ve hiçbir şey göndermez. Uygulama önizlemesi kapalı bir çerçevede çalışır; istekleri bu sayfadan geçer: sayfa sınıf kodunu ve takma adı sabitler, hızı sınırlar (iki saniyede bir kayıt).") + '</p><p>' + t("Progress, the nickname, the settings, the app code and the quiz are saved only in this browser (localStorage). The messages and the app records go to the cloud table.", "İlerleme, takma ad, ayarlar, uygulama kodu ve test yalnız bu tarayıcıda (localStorage) saklanır. Mesajlar ve uygulama kayıtları bulut tablosuna gider.") + '</p><div class="row"><button class="btn" data-act="resetall">' + t("Clear everything and start over", "Her şeyi sil ve baştan başla") + '</button></div></details>';
+  $("notes").innerHTML = h;
+}
+
+function renderAll(){ rTop(); rTabs(); rIntro(); r1(); r2(); r3(); r4(); r5(); r6(); r7(); rNotes(); }
+
+/* ---------- visibility: ask the cloud only while Part 2 (the board) or the preview is on the screen ---------- */
+var IO = window.IntersectionObserver ? new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if (!document.contains(e.target)) { IO.unobserve(e.target); return; }
+    if (e.target.id === "b2") { var once = T.panoGorunur; T.panoGorunur = e.isIntersecting; if (!once && T.panoGorunur && (!T.panoZaman || Date.now() - T.panoZaman > 2500)) panoYokla(); }
+    if (e.target.id === "b4") T.onzGorunur = e.isIntersecting;
+  });
+}) : null;
+function gozleKur(){ ["b2", "b4"].forEach(function(id){ var el = $(id); if (!el) return; if (IO) IO.observe(el); else { if (id === "b2") T.panoGorunur = true; else T.onzGorunur = true; } }); }
+setInterval(function(){
+  if (document.visibilityState === "hidden") return;
+  T.tik++;
+  if (T.hataSay >= 3 && T.tik % 4) return;
+  if (T.yans || T.panoGorunur) panoYokla();
+}, 3000);
+
+/* ---------- events ---------- */
+function ayarDegisti(){ T.test = null; drawTest(); panoSifirla(); if (T.panoGorunur) panoYokla(); }
+document.addEventListener("mousedown", function(e){ if (e.target.closest && e.target.closest(".key")) e.preventDefault(); });
+document.addEventListener("click", function(e){
+  var a = e.target.closest ? e.target.closest("[data-act]") : null;
+  if (!a || a.disabled) return;
+  var act = a.getAttribute("data-act"), d = a.dataset || {};
+  if (act === "lang") { S.lang = d.l; T.fb = {}; T.qfb = ""; T.pmsg = null; T.b2fb = null; T.keyUyari = ""; if (T.test) T.test = null; save(); renderAll(); return; }
+  if (act === "start") { if (S.start) return; S.start = Date.now(); T.startMsg = true; save(); rTop(); r1(); var f1 = $("t-b1ad") || $("b1"); window.scrollBy(0, f1.getBoundingClientRect().top - 70); return; }
+  if (act === "go") { var sec = $("b" + d.n); if (sec) sec.scrollIntoView(); return; }
+  if (act === "resetall") { if (confirm(t("Clear all answers, settings and app code, and start over?", "Bütün cevaplar, ayarlar ve uygulama kodu silinip baştan başlansın mı?"))) { try { localStorage.setItem(KEY, JSON.stringify({v:1, lang:S.lang})); localStorage.removeItem(DKEY); } catch (er) {} location.reload(); } return; }
+  if (act === "pred") { var id = d.id; if (S.done[id]) return; S.pred[id] = +d.o; save(); if (id === "b2") { var p2 = $("pred-b2"); if (p2) p2.outerHTML = predHTML("b2", t("What will happen, do you think? Will it appear on our friend's screen?", "Ne olacak sence? Arkadaşımızın ekranında görünecek mi?"), P2, 0, false); T.b2fb = null; var fb2 = $("fb-b2"); if (fb2) fb2.innerHTML = ""; } else if (id === "g33") { var p3 = $("pred-g33"); if (p3) p3.outerHTML = predHTML("g33", t("What will happen, do you think?", "Ne olacak sence?"), P33, 1, false); drawF3(); } return; }
+  /* part 1 */
+  if (act === "uret") { S.ben = adUret(); S.done.b1ad = benGecerli() ? 1 : 0; save(); var bi = $("ben"); if (bi) bi.value = S.ben; var fb = $("fb-ben"); if (fb) fb.innerHTML = benFb(); rTabs(); rKick(1); benDegisti(); return; }
+  if (act === "kaynak") { if (S.kaynak === d.v) return; S.kaynak = d.v; T.keyUyari = ""; save(); var bk = $("bagkart"); if (bk) bk.innerHTML = kartHTML(); ayarDegisti(); r5(); r6(); return; }
+  if (act === "ogrsifirla") { S.ogr = {url:"", anahtar:""}; save(); $("bagkart").innerHTML = kartHTML(); ayarDegisti(); return; }
+  if (act === "dene") { baglantiDene(); return; }
+  /* part 2 */
+  if (act === "gonder") { mesajGonder(); return; }
+  if (act === "yans") { T.yans = true; drawPano(); panoYokla(); var cb = document.querySelector('[data-act="yanskapat"]'); if (cb) cb.focus(); return; }
+  if (act === "yanskapat") { T.yans = false; drawPano(); var yb = document.querySelector('[data-act="yans"]'); if (yb) yb.focus(); return; }
+  /* part 3 */
+  if (act === "f3kim" || act === "f3sira" || act === "f3sinir") { var kk = act.slice(2); S.f3[kk] = kk === "sinir" ? +d.v : d.v; save(); drawF3(); return; }
+  if (act === "f3gonder") { f3Gonder(); return; }
+  if (act === "sil") { silDene(d.id); return; }
+  if (act === "elgonder") { elGonder(); return; }
+  /* part 4 */
+  if (act === "sab") { if (S.app.sablon === d.v) return; S.app.sablon = d.v; save(); var wasRun = T.calisti; r4(true); if (wasRun) calistir(); return; }
+  if (act === "sekme") { var ed = $("ed4"); if (ed) kodYaz(S.app.sekme, ed.value); S.app.sekme = d.v; T.caret4 = null; save(); if (ed) ed.value = kod()[d.v]; Array.prototype.forEach.call(document.querySelectorAll('[data-act="sekme"]'), function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-v") === d.v); }); return; }
+  if (act === "key4") { insertKey4(d.k); return; }
+  if (act === "calistir") { var ed2 = $("ed4"); if (ed2) { kodYaz(S.app.sekme, ed2.value); save(); } calistir(); return; }
+  if (act === "sablon0") { if (!confirm(t("Bring back the starter code of this app? Our changes in it go away.", "Bu uygulamanın başlangıç kodu geri gelsin mi? İçindeki değişikliklerimiz gider."))) return; delete S.app.kod[S.app.sablon]; save(); var ed3 = $("ed4"); if (ed3) ed3.value = kod()[S.app.sekme]; calistir(); return; }
+  if (act === "g4") { S.app.akt[S.app.sablon] = +d.i; save(); drawG4(); return; }
+  if (act === "g4ipucu") { var g = SAB[S.app.sablon].g[S.app.akt[S.app.sablon] || 0]; T.hint[g.id] = !T.hint[g.id]; drawG4(); return; }
+  /* part 5, 6 */
+  if (act === "indir") { indir(); return; }
+  if (act === "kopyala") { kopyala(); return; }
+  if (act === "sqlkopya") { var txt = d.v === "silme" ? SILME_SQL : KURULUM_SQL, sm = $("sqlmsg"); try { navigator.clipboard.writeText(txt).then(function(){ if (sm) sm.textContent = t("Copied.", "Kopyalandı."); }, function(){ if (sm) sm.textContent = t("Let's select the text and copy it.", "Metni seçip kopyalayalım."); }); } catch (er) { if (sm) sm.textContent = t("Let's select the text and copy it.", "Metni seçip kopyalayalım."); } return; }
+  if (act === "kendiye") { if (S.kaynak !== "kendi") { S.kaynak = "kendi"; T.keyUyari = ""; save(); $("bagkart").innerHTML = kartHTML(); ayarDegisti(); r5(); r6(); } var bg = $("bag"); if (bg) bg.scrollIntoView({block:"start", behavior:moving() ? "smooth" : "auto"}); var u0 = $("url"); if (u0) { try { u0.focus({preventScroll:true}); } catch (er) {} } return; }
+  /* part 7 */
+  if (act === "qa") {
+    if (S.quizSent) return;
+    if (!S.name.trim()) { var ql = $("qlock"), sn = $("sname"); if (ql) { ql.classList.remove("shake"); void ql.offsetWidth; ql.classList.add("shake"); } if (sn) { sn.scrollIntoView({block:"center"}); try { sn.focus({preventScroll:true}); } catch (er) {} } return; }
+    S.quiz[+d.q] = +d.o; T.qfb = ""; save(); var sy2 = window.scrollY; r7(); window.scrollTo(0, sy2); return;
+  }
+  if (act === "qsend") {
+    if (!S.name.trim()) { T.qfb = t("Let's write our name first.", "Önce adımızı yazalım."); r7(); var sn2 = $("sname"); if (sn2) { sn2.scrollIntoView({block:"center"}); try { sn2.focus({preventScroll:true}); } catch (er) {} } return; }
+    var miss = QUIZ.map(function(_, j){ return j; }).filter(function(j){ return S.quiz[j] == null; });
+    if (miss.length) { T.qfb = t("Unanswered: ", "Cevapsız: ") + miss.map(function(j){ return j + 1; }).join(", "); r7(); var qq = $("qq" + miss[0]); if (qq) qq.scrollIntoView({block:"center"}); return; }
+    S.quizSent = true; S.sentAt = Date.now(); S.done.quiz = 1; T.qfb = ""; save(); r7(); rTabs(); var ps = $("pass"); if (ps) ps.scrollIntoView({block:"nearest"}); return;
+  }
+  if (act === "copy") { var lb = $("rline"); if (!lb) return; lb.select(); try { navigator.clipboard.writeText(lb.value).then(function(){ T.copied = true; r7(); }, function(){ try { document.execCommand("copy"); } catch (er2) {} T.copied = true; r7(); }); } catch (er) { try { document.execCommand("copy"); } catch (er2) {} T.copied = true; r7(); } return; }
+});
+function benDegisti(){ var b2 = $("b2ben"); if (b2) b2.innerHTML = benGecerli() ? t("We send as: ", "Gönderen: ") + '<b>' + esc(S.ben.trim()) + '</b>' : t("We have no nickname yet. Let's write one in Part 1.", "Henüz takma adımız yok. Bölüm 1'de yazalım."); drawSerit(); }
+document.addEventListener("keydown", function(e){
+  var el = e.target;
+  if (e.key === "Escape" && T.yans) { T.yans = false; drawPano(); return; }
+  if (el && el.id === "msg" && e.key === "Enter") { e.preventDefault(); mesajGonder(); return; }
+  if (el && el.id === "f3el" && e.key === "Enter") { e.preventDefault(); elGonder(); return; }
+  if (el && el.id === "ed4" && (e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); kodYaz(S.app.sekme, el.value); save(); calistir(); }
+});
+document.addEventListener("toggle", function(e){ var el = e.target; if (!el || !el.getAttribute) return; var k = el.getAttribute("data-k"); if (k === "ayr") T.ayarAcik = el.open; if (k === "el") T.elAcik = el.open; }, true);
+var edTimer = null, ayTimer = null;
+document.addEventListener("input", function(e){
+  var el = e.target, id = el.id;
+  if (id === "ed4") { fixQuotes(el); T.caret4 = [el.selectionStart, el.selectionEnd]; kodYaz(S.app.sekme, el.value); clearTimeout(edTimer); edTimer = setTimeout(save, 400); return; }
+  if (id === "ben") { S.ben = el.value; var ok = benGecerli(); S.done.b1ad = ok ? 1 : 0; if (ok) S.ben = S.ben.replace(/^\s+/, ""); save(); var fb = $("fb-ben"); if (fb) fb.innerHTML = benFb(); rTabs(); rKick(1); benDegisti(); return; }
+  if (id === "oda") { var n = normOda(el.value); if (n !== el.value) { el.value = n; } S.oda = n; save(); clearTimeout(ayTimer); ayTimer = setTimeout(ayarDegisti, 500); return; }
+  if (id === "url" || id === "key") {
+    var hedef = S.kaynak === "kendi" ? S.kendi : S.ogr, v = el.value;
+    if (id === "key") {
+      var kt = anahtarTuru(v);
+      if (kt === "gizli") { el.value = ""; v = ""; T.keyUyari = t("This is a secret key (sb_secret_ or service_role)! It never goes into a browser or into code, because it skips the rules. We deleted it from the box and did not save it. Let's tell our teacher.", "Bu gizli bir anahtar (sb_secret_ ya da service_role)! Kuralları atladığı için tarayıcıya ve koda asla yazılmaz. Kutudan sildik, kaydetmedik. Öğretmenimize haber verelim."); }
+      else T.keyUyari = v && kt === "belirsiz" ? t("This does not look like a publishable key (sb_publishable_…). Let's check it.", "Bu bir publishable key'e (sb_publishable_…) benzemiyor. Kontrol edelim.") : "";
+      var ku = $("keyuyari"); if (ku) ku.innerHTML = T.keyUyari ? '<div class="warn">' + esc(T.keyUyari) + '</div>' : "";
+      hedef.anahtar = v;
+    } else hedef.url = v;
+    save(); clearTimeout(ayTimer); ayTimer = setTimeout(ayarDegisti, 500); return;
+  }
+  if (id === "f3el") { T.elDeger = el.value; return; }
+  if (id === "sname" || id === "scls") {
+    if (id === "sname") S.name = el.value; else S.cls = el.value; save();
+    var named = !!S.name.trim();
+    var ql = $("qlock"); if (ql) ql.style.display = named ? "none" : "";
+    Array.prototype.forEach.call(document.querySelectorAll(".opt"), function(b){ b.classList.toggle("lock", !named); });
+    var pn = $("pname"); if (pn) pn.textContent = S.name.trim() || "–"; var pc = $("pcls"); if (pc) pc.textContent = S.cls.trim() || "–";
+    return;
+  }
+});
+document.addEventListener("change", function(e){ var el = e.target; if (el.id === "f3bugun") { S.f3.bugun = el.checked; save(); drawF3(); } });
+["keyup", "click", "select"].forEach(function(ev){ document.addEventListener(ev, function(e){ var el = e.target; if (el && el.id === "ed4") T.caret4 = [el.selectionStart, el.selectionEnd]; }); });
+document.addEventListener("focusout", function(e){ var el = e.target; if (el && el.id === "ed4") { T.caret4 = [el.selectionStart, el.selectionEnd]; kodYaz(S.app.sekme, el.value); save(); } });
+document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "visible" && (T.panoGorunur || T.yans)) panoYokla(); });
+
+renderAll();
+setInterval(tick, 1000);
+window.__bt = {S:S, T:T, aktif:aktif, odaKodu:odaKodu, gonder:gonder, panoYokla:panoYokla, yerelRest:yerelRest, hataAcikla:hataAcikla, uygunMu:uygunMu, sqlKarsiligi:sqlKarsiligi, uygulamaBelgesi:uygulamaBelgesi, KURULUM_SQL:KURULUM_SQL, SILME_SQL:SILME_SQL, kod:kod};
+})();
+</script>
+</body>
+</html>
