@@ -4,27 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bulut atölyesi · Seçmeli ders</title>
-<script>
-/* =========================================================================
-   ÖĞRETMEN AYARI: BULUT_AYARI
-   Bu ayar YEDEK yol içindir: hesap açamayan öğrenciler ve Bölüm 8 (sınıfın
-   panosu) öğretmenin projesine yazar. Öğrencilerin ana yolu kendi projeleridir.
-   Öğretmen projesini kurduktan sonra (BULUT-KURULUM.md) yalnız bu üç değeri
-   doldurun. Boş kalırsa öğrenciler adresi ve anahtarı Bölüm 3'te kendisi yazar.
-
-   url     : Project URL, örnek "https://abcdefghijklmnop.supabase.co"
-   anahtar : publishable key, "sb_publishable_" ile başlar
-             (eski projelerde "eyJ" ile başlayan anon key de çalışır).
-             secret / service_role anahtarını ASLA buraya yazmayın.
-   oda     : sınıf kodu. Aynı kodu kullananlar birbirinin kayıtlarını görür.
-             3–20 karakter: küçük harf, rakam ve tire (örnek "secmeli-1").
-   ========================================================================= */
-var BULUT_AYARI = {
-  url: "",
-  anahtar: "",
-  oda: "secmeli"
-};
-</script>
 <style>
 :root{--oak-d:#2b1d14;--oak:#6b4629;--oak-m:#82583a;--oak-l:#a87b52;--brass:#d6ac4c;--brass-d:#9a7326;--brass-l:#f3dc97;--paper:#f3ecdb;--card:#fffdf4;--card2:#f6eed8;--rule:#a9c8e6;--red:#c4372c;--ink:#211d18;--mute:#5a5144;--hl:#ffe14d;--green:#22744a;--blue:#1d4f9e;--slate:#1b2621;--chalk:#f2ead3;--manila:#e8d39a;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--sans:"Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif}
 *{box-sizing:border-box}
@@ -375,6 +354,60 @@ select.tin{padding:6px 8px}
 h3.alt3{font-size:22px;margin:22px 0 8px}
 @media (max-width:620px){.sl{grid-template-columns:minmax(0,1fr)}.sl span{padding-bottom:4px}.kural,.sfb{margin-left:0}.sutsil{margin-left:0}}
 @media (max-width:400px){.tabs{padding:6px 2px 0}}
+/* setup steps: one action per step (1 Dec) */
+.nered{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font:700 16px/1.35 var(--sans);background:var(--card);border:2px solid var(--oak);border-left-width:8px;padding:6px 12px;margin:10px 0 12px;max-width:52em}
+.nered b{font-weight:900}
+.nered .tum{font-weight:600;color:var(--mute)}
+ol.adl{list-style:none;padding:0;margin:10px 0 14px;max-width:52em}
+.ad2{position:relative;background:var(--card);border:1px solid #cfc2a2;border-left:7px solid #b9ad8f;box-shadow:3px 4px 0 rgba(43,29,20,.12);padding:10px 12px;margin:0 0 12px;min-width:0;transition:opacity .2s}
+.ad2.simdi{border-color:var(--ink);border-left-color:var(--red);box-shadow:0 0 0 3px var(--hl),4px 5px 0 rgba(43,29,20,.2)}
+.ad2.sonra{opacity:.6}
+.ad2.sonra:hover,.ad2.sonra:focus-within{opacity:1}
+.ad2.dn{border-left-color:var(--green);background:#f6faf2}
+.ad2-h{display:flex;gap:12px;align-items:flex-start}
+.ad2-h .no{flex:0 0 40px;height:40px;border-radius:50%;display:grid;place-items:center;font:900 22px/1 var(--sans);color:#fff;background:#8f8670;margin-top:2px}
+.ad2.simdi .ad2-h .no{background:var(--red)}
+.ad2.dn .ad2-h .no{background:var(--green)}
+.ad2-m{min-width:0;flex:1}
+.ad2 .yap{font:700 18px/1.45 var(--sans);margin:.25em 0 .45em}
+.ad2 .ner,.ad2 .gor{margin:.3em 0;font-size:16px;max-width:46em}
+.ad2 .gor{background:#e2f3e6;border-left:4px solid var(--green);padding:4px 8px}
+.ad2 .neden{margin:.4em 0;font-size:16px;max-width:46em}
+b.ui{font-weight:800;background:#fff;border:1px solid #cfc2a2;border-radius:3px;padding:0 4px;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.adf{font-size:14px;color:var(--mute);font-weight:600}
+.ad2 a{display:inline-flex;align-items:center;min-height:44px}
+details.takil{border:1px solid #d3c7a8;background:#fffaf0;margin:8px 0 4px;padding:0 10px;max-width:46em}
+details.takil>summary{min-height:44px;display:flex;align-items:center;gap:6px;font:800 16px var(--sans);cursor:pointer;color:#7a1e16}
+details.takil>summary svg{flex:0 0 auto}
+details.takil dl.sorun{margin:2px 0 10px}
+.ad2 .fld2{margin:8px 0 4px}
+.anahtarlar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:8px 0;max-width:46em}
+.ak{display:flex;gap:8px;align-items:flex-start;padding:6px 10px;border:2px solid;background:#fff;min-width:0;overflow-wrap:anywhere;font-size:15px}
+.ak svg{flex:0 0 auto;margin-top:2px}
+.ak.dogru{border-color:var(--green)}.ak.dogru svg{color:var(--green)}
+.ak.yanlis{border-color:var(--red)}.ak.yanlis svg{color:var(--red)}
+.ak code{display:block;font:700 16px var(--mono)}
+.kontrol{border:2px solid var(--blue);background:#eef3fc;padding:8px 12px;margin:12px 0;max-width:52em}
+.kontrol .fb{display:block}
+footer details.deneme{border-color:var(--red)}
+@media (max-width:620px){.anahtarlar{grid-template-columns:minmax(0,1fr)}.ad2{padding:8px 10px}.ad2-h{gap:8px}.ad2-h .no{flex-basis:32px;height:32px;font-size:18px}.ad2 .yap{font-size:17px}}
+/* the printable step card: only this is printed */
+.adimkart{display:none}
+@media print{
+@page{size:A4;margin:10mm 12mm}
+html,body{background:#fff!important}
+body>*:not(.adimkart){display:none!important}
+.adimkart{display:block!important;color:#000;font:10.5pt/1.35 "Avenir Next","Segoe UI","Helvetica Neue",Roboto,sans-serif}
+.adimkart h1{font:800 15pt/1.2 "Avenir Next","Segoe UI","Helvetica Neue",Roboto,sans-serif;margin:0 0 1.5mm}
+.adimkart .ak-alt{margin:0 0 2mm}
+.adimkart h2{font:800 11.5pt/1.2 "Avenir Next","Segoe UI","Helvetica Neue",Roboto,sans-serif;margin:2.5mm 0 .8mm;padding-bottom:.5mm;border-bottom:1.2pt solid #000;break-after:avoid}
+.adimkart ol{list-style:none;margin:0;padding:0}
+.adimkart li{display:flex;gap:2mm;align-items:flex-start;padding:1.1mm 0;border-bottom:.5pt solid #bbb;break-inside:avoid}
+.adimkart .kutu{flex:0 0 3.8mm;height:3.8mm;border:1.2pt solid #000;margin-top:.4mm}
+.adimkart .kno{font-weight:800;min-width:4.5mm}
+.adimkart .kg{color:#333}
+.adimkart .ak-son{margin-top:2.5mm;font-size:8.5pt}
+}
 @media (prefers-reduced-motion: reduce){
 *,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;transition-duration:.001s!important;transition-delay:0s!important;scroll-behavior:auto!important}
 }
@@ -398,10 +431,9 @@ h3.alt3{font-size:22px;margin:22px 0 8px}
   <section id="b5"></section>
   <section id="b6"></section>
   <section id="b7"></section>
-  <section id="b8"><div id="b8h"></div><div id="b8a"></div><div id="b8b"></div></section>
   <footer id="notes"></footer>
 </main>
-<div id="yansbox"></div>
+<div id="adimkart" class="adimkart"></div>
 <noscript><p style="padding:16px">Bu sayfa için JavaScript gerekir. This page needs JavaScript.</p></noscript>
 <script>
 /* ---------- pure helpers: these functions are also copied into the app preview and the downloaded app ---------- */
@@ -935,7 +967,7 @@ function sqlUret(n, dil) {
   if (n.sil) y("CREATE POLICY \"" + p.si + "\" ON " + T + " FOR DELETE TO anon USING (true);", t("Warning: everyone who knows the key may delete every row.", "Dikkat: anahtarı bilen herkes her satırı silebilir."));
   return {satirlar:L, metin:L.map(function (x) { return x.kod; }).join("\n") + "\n"};
 }
-/* the same checks as the CHECK and NOT NULL rules, used only for the teacher's shared table (there the database cannot check our columns) */
+/* the same checks as the CHECK and NOT NULL rules, used only for the practice table in this browser */
 function kuralDenetle(tas, tablo, veri, dil) {
   function t(en, tr) { return dil === "tr" ? tr : en; }
   if (!tas || !Array.isArray(tas.sut) || tas.ad !== tablo || !veri) return "";
@@ -1058,11 +1090,10 @@ var FAST = location.hash.indexOf("fast") >= 0;
 var RM = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
 function moving(){ return !FAST && !RM; }
 function $(id){ return document.getElementById(id); }
-var AY = (typeof BULUT_AYARI === "object" && BULUT_AYARI) ? BULUT_AYARI : {};
 
 var S = {v:2, lang:"tr", start:null, done:{}, pred:{}, ben:"", oda:null, kaynak:"kendi", ogr:{url:"", anahtar:""}, kendi:{url:"", anahtar:""}, tas:null, uyg:{kod:null, imza:"", sekme:"js", akt:0}, u4:{}, f3:{kim:"herkes", sira:"yeni", sinir:10, bugun:false}, sonEkle:null, gh:{kul:"", depo:""}, quiz:{}, quizSent:false, sentAt:null, name:"", cls:""};
 try { var saved = JSON.parse(localStorage.getItem(KEY) || "{}"); if (saved && saved.v === 2) for (var k in saved) if (k in S) S[k] = saved[k]; } catch (e) {}
-if (["kendi", "ogretmen", "deneme"].indexOf(S.kaynak) < 0) S.kaynak = "kendi";
+if (["kendi", "deneme"].indexOf(S.kaynak) < 0) S.kaynak = "kendi";
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); return true; } catch (e) { return false; } }
 
 /* transient state, not saved */
@@ -1091,6 +1122,7 @@ var IC = {
   send:'<path d="M3 11l18-8-8 18-2-8z"/>',
   plug:'<path d="M9 3v5M15 3v5M6 8h12v4a6 6 0 0 1-12 0zM12 18v3"/>',
   trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/>',
+  print:'<path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="1"/><path d="M7 14h10v7H7z"/>',
   screen:'<rect x="3" y="4" width="18" height="12"/><path d="M8 20h8M12 16v4"/>',
   cloud:'<path d="M7 18h11a4 4 0 0 0 .5-8A6 6 0 0 0 7 9a4.5 4.5 0 0 0 0 9z"/>',
   dice:'<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><circle cx="15" cy="9" r="1.2" fill="currentColor"/><circle cx="9" cy="15" r="1.2" fill="currentColor"/>'
@@ -1103,13 +1135,11 @@ IC.link = '<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1"/><path d="M14 1
 
 /* ---------- settings ---------- */
 function normOda(s){ return String(s == null ? "" : s).replace(/İ/g, "i").replace(/I/g, "i").toLowerCase().replace(/ı/g, "i").replace(/ğ/g, "g").replace(/ü/g, "u").replace(/ş/g, "s").replace(/ö/g, "o").replace(/ç/g, "c").replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "").slice(0, 20); }
-function odaKodu(){ return normOda(S.oda == null ? (AY.oda || "") : S.oda); }
+/* practice mode keeps its rows in this browser under one fixed code */
+function odaKodu(){ return "deneme"; }
 function normUrl(u){ return String(u || "").trim().replace(/\/+$/, "").replace(/\/rest\/v1.*$/i, "").replace(/\/+$/, ""); }
-/* the shared class table (teacher's cloud or practice): used by the class board and, in the backup route, by our app */
-function aktifSinif(){
-  if (S.kaynak === "deneme") return {kaynak:"deneme", url:"", anahtar:""};
-  return {kaynak:"ogretmen", url:normUrl(S.ogr.url || AY.url || ""), anahtar:String(S.ogr.anahtar || AY.anahtar || "").trim()};
-}
+/* practice (offline): a small table in this browser; nothing is shared with anyone */
+function aktifSinif(){ return {kaynak:"deneme", url:"", anahtar:""}; }
 /* our own Supabase project */
 function aktifProje(){ return {kaynak:"kendi", url:normUrl(S.kendi.url), anahtar:String(S.kendi.anahtar || "").trim()}; }
 function aktifUyg(){ return S.kaynak === "kendi" ? aktifProje() : aktifSinif(); }
@@ -1309,18 +1339,16 @@ var PARTS = [
   {n:4, m:12, s:["Our app", "Uygulama"]},
   {n:5, m:10, ek:true, s:["Publish", "Yayın"]},
   {n:6, m:2, s:["Safety", "Güvenlik"]},
-  {n:7, m:4, s:["Quiz", "Test"]},
-  {n:8, m:0, ek:true, s:["Class board", "Pano"]}
+  {n:7, m:4, s:["Quiz", "Test"]}
 ];
 function partDone(n){
-  if (n === 1) return ["p1", "p2", "p3", "p4"].every(function(id){ return S.done[id]; });
-  if (n === 2) return TD().ok && (!!S.done.psql || S.kaynak !== "kendi");
+  if (n === 1) return ilkEksik(1) < 0;
+  if (n === 2) return TD().ok && (ilkEksik(2) < 0 || S.kaynak !== "kendi");
   if (n === 3) return S.kaynak === "kendi" ? !!S.done.pbag : !!S.done.b1bag && benGecerli();
   if (n === 4) return U4().filter(function(g){ return S.u4[g.id]; }).length >= 3;
   if (n === 5) return !!S.done.indir;
   if (n === 6) return ["g1", "g2", "g3"].every(function(id){ return S.done[id]; });
   if (n === 7) return !!S.done.quiz;
-  if (n === 8) return !!S.done.b2gonder;
   return false;
 }
 function rTop(){
@@ -1377,30 +1405,220 @@ function rIntro(){
     '<li>' + t("we design our table; the page writes the SQL and we run it;", "tablomuzu tasarlıyoruz; SQL'i sayfa yazıyor, biz çalıştırıyoruz;") + '</li>' +
     '<li>' + t("we connect, and the page builds a working app from our design;", "bağlanıyoruz ve sayfa tasarımımızdan çalışan bir uygulama kuruyor;") + '</li>' +
     '<li>' + t("we change the app and, as an extra task, publish it with a link.", "uygulamayı değiştiriyor, ek görev olarak da bir bağlantıyla yayınlıyoruz.") + '</li></ol>' +
-    '<p class="note small">' + t("If we cannot open an account today, we do the same steps with the teacher's cloud (Part 3). This page sends data only to the Supabase address we write in Part 3.", "Bugün hesap açamıyorsak aynı adımları öğretmenin bulutuyla yapıyoruz (Bölüm 3). Bu sayfa veriyi yalnız Bölüm 3'te yazdığımız Supabase adresine gönderir.") + '</p>' +
+    '<p class="note small">' + t("If we cannot open an account today, we do the same steps in Practice (offline), Part 3. This page sends data only to the Supabase address we write in Part 3.", "Bugün hesap açamıyorsak aynı adımları Deneme (internetsiz) ile yapıyoruz (Bölüm 3). Bu sayfa veriyi yalnız Bölüm 3'te yazdığımız Supabase adresine gönderir.") + '</p>' +
     '</div>' + heroSVG() + '</div>';
+}
+
+/* ---------- setup steps (Parts 1–4): one action per step, a tick for each ---------- */
+/* Labels checked in the Supabase docs on 1 Dec 2026. ADF() marks a label the docs do not name. */
+function UI(s){ return '<b class="ui">"' + esc(s) + '"</b>'; }
+function ADF(){ return ' <span class="adf">(' + t("the name may differ", "adı farklı olabilir") + ')</span>'; }
+function sqlIlkSatir(){ var d = TD(); if (!d.ok) return ""; try { return sqlUret(d.n, S.lang).satirlar[0].kod; } catch (e) { return ""; } }
+function KUR(){
+  var n = tasN();
+  return {
+  1: [
+    {id:"p1",
+     yap: t("In a new tab we open ", "Yeni bir sekmede ") + dis("https://supabase.com/dashboard", "supabase.com/dashboard") + t(".", " adresini açıyoruz."),
+     ner: t("A new tab of the browser. This page stays open: after every step we come back here.", "Tarayıcıda yeni bir sekme. Bu sayfa açık kalıyor: her adımdan sonra buraya dönüyoruz."),
+     gor: t("the sign-in screen of Supabase.", "Supabase'in giriş ekranı."),
+     tak: [[t("The page does not open.", "Sayfa açılmıyor."), t("The school network may block it. We tell our teacher.", "Okul ağı engelliyor olabilir. Öğretmenimize söylüyoruz.")],
+           [t("We already have an account.", "Zaten hesabımız var."), t("We sign in, tick steps 2–4 and go on with step 5.", "Giriş yapıyor, 2–4. adımları işaretleyip 5. adımdan devam ediyoruz.")]],
+     kart: t("In a new tab: supabase.com/dashboard", "Yeni sekmede supabase.com/dashboard adresini aç."), kgor: t("the sign-in screen", "giriş ekranı")},
+    {id:"p1k",
+     yap: t("We press ", "") + UI("Sign up") + t(".", " düğmesine basıyoruz.") + ADF(),
+     ner: t("On the sign-in screen, under the sign-in boxes.", "Giriş ekranında, giriş kutularının altında."),
+     gor: t("a form that asks for an e-mail and a password.", "e-posta ve parola isteyen bir form."),
+     tak: [[t("We have a GitHub account.", "GitHub hesabımız var."), t("The GitHub button works too (for example Continue with GitHub", "GitHub düğmesi de olur (örneğin Continue with GitHub") + ADF() + t("). Then step 4 is usually not needed.", "). O zaman 4. adım çoğu zaman gerekmez.")]],
+     kart: t("Sign up", "Sign up"), kgor: t("e-mail and password form", "e-posta ve parola formu")},
+    {id:"p1f",
+     yap: t("We write our e-mail and a new password and send the form with ", "E-postamızı ve yeni bir parola yazıp formu ") + UI("Sign up") + t(".", " ile gönderiyoruz."),
+     ner: t("In the same form.", "Aynı formda."),
+     gor: t("Supabase says that it sent us an e-mail (the words may differ).", "Supabase bize bir e-posta gönderdiğini söyler (yazı farklı olabilir)."),
+     tak: [[t("Which password?", "Hangi parolayı yazalım?"), t("A new one that we use nowhere else. We keep it in our head and never write it into this page.", "Başka hiçbir yerde kullanmadığımız yeni bir parola. Aklımızda tutuyoruz; bu sayfaya asla yazmıyoruz.")]],
+     kart: t("E-mail + a new password, Sign up", "E-posta + yeni parola, Sign up"), kgor: t("an e-mail was sent", "e-posta gönderildi")},
+    {id:"p2",
+     yap: t("We press the confirm link in the e-mail from Supabase.", "Supabase'den gelen e-postadaki doğrulama bağlantısına basıyoruz."),
+     ner: t("In our e-mail inbox.", "E-posta kutumuzda."),
+     gor: t("the Supabase dashboard opens; we are signed in.", "Supabase paneli açılır; giriş yapmış oluruz."),
+     tak: [[t("The e-mail does not arrive.", "E-posta gelmiyor."), t("We look in the spam folder and wait 1–2 minutes. A school e-mail may hold outside mail back. The GitHub button also works.", "İstenmeyen (spam) klasörüne bakıyor, 1–2 dakika bekliyoruz. Okul e-postası dışarıdan gelen postayı geciktirebilir. GitHub düğmesi de olur.")],
+           [t("We signed up with GitHub.", "GitHub ile kaydolduk."), t("This step is usually not needed: we tick it and go on.", "Bu adım çoğu zaman gerekmez: işaretleyip geçiyoruz.")]],
+     kart: t("The confirm link in the e-mail", "E-postadaki doğrulama bağlantısı"), kgor: t("the Supabase dashboard", "Supabase paneli")},
+    {id:"p3",
+     yap: t("We press ", "") + UI("New project") + t(".", " düğmesine basıyoruz.") + ADF(),
+     ner: t("On the page with our projects, at the top.", "Projelerimizin sayfasında, üstte."),
+     gor: t("a form for the new project: name, database password, region.", "yeni proje formu: ad, veritabanı parolası, bölge."),
+     tak: [[t("It first asks for an organization.", "Önce bir kuruluş (organization) istiyor."), t("Name: for example school-projects; type Personal; plan Free. Then New project again.", "Ad: örneğin okul-projem; tür Personal; plan Free. Sonra yeniden New project.")],
+           [t("We cannot open a new project.", "Yeni proje açamıyoruz."), t("The free plan allows 2 active projects. We use a project we already have: one project holds many tables.", "Ücretsiz planda en çok 2 etkin proje olur. Elimizdeki projeyi kullanıyoruz: bir proje birçok tablo tutar.")]],
+     kart: t("New project", "New project"), kgor: t("the new project form", "yeni proje formu")},
+    {id:"p3a",
+     yap: t("We write a project name, for example bulut-projem: ", "Proje adını yazıyoruz, örneğin bulut-projem: ") + UI("Project name") + ADF(),
+     ner: t("The first box of the form.", "Formun ilk kutusu."),
+     gor: t("the name of our project in the box.", "kutuda projemizin adı."),
+     tak: [[t("We are not sure what to write.", "Ne yazacağımızdan emin değiliz."), t("Any short name without our real name: bulut-projem is fine.", "Gerçek adımızı içermeyen kısa bir ad: bulut-projem olur.")]],
+     kart: t("Project name: bulut-projem", "Project name: bulut-projem"), kgor: t("our project name", "proje adımız")},
+    {id:"p3b",
+     yap: t("For the database password we press ", "Veritabanı parolası için ") + UI("Generate a password") + t(".", " düğmesine basıyoruz.") + ADF(),
+     ner: t("Next to the box Database password.", "Database password kutusunun yanında."),
+     ek: '<div class="warn">' + ico("warn", 18) + ' ' + t("The database password opens the whole database; the rules (RLS) do not stop it. We write it nowhere: not into this page, not into code, not on paper. Today we do not need it at all.", "Veritabanı parolası bütün veritabanını açar; kurallar (RLS) onu durdurmaz. Hiçbir yere yazmıyoruz: ne bu sayfaya, ne koda, ne kâğıda. Bugün ona hiç ihtiyacımız yok.") + '</div>',
+     gor: t("a long, mixed password in the box. We do not copy it.", "kutuda uzun, karışık bir parola. Onu kopyalamıyoruz."),
+     tak: [[t("Should we note it down?", "Not almamız gerekir mi?"), t("No. Supabase does not show it again after the project is made; if it is ever needed, it can be reset (Reset database password).", "Hayır. Proje açıldıktan sonra Supabase onu bir daha göstermez; bir gün gerekirse sıfırlanır (Reset database password).")]],
+     kart: t("Database password: Generate a password. Write it nowhere!", "Database password: Generate a password. Hiçbir yere yazma!"), kgor: t("a long password, not copied", "uzun parola, kopyalanmadı")},
+    {id:"p3c",
+     yap: t("As the region we choose ", "Bölge olarak ") + UI("Central EU (Frankfurt)") + t(".", " seçiyoruz."),
+     ner: t("In the form, in the box Region.", "Formda, Region kutusunda."),
+     gor: t("Region: Central EU (Frankfurt), plan Free.", "Region: Central EU (Frankfurt), plan Free."),
+     tak: [[t("A step asks for card details.", "Bir adım kart bilgisi istiyor."), t("We stop and ask our teacher: the free plan needs no card.", "Duruyor ve öğretmenimize soruyoruz: ücretsiz plan kart istemez.")]],
+     kart: t("Region: Central EU (Frankfurt), plan Free", "Region: Central EU (Frankfurt), plan Free"), kgor: t("Frankfurt, Free", "Frankfurt, Free")},
+    {id:"p3d",
+     yap: t("We press ", "") + UI("Create new project") + t(".", " düğmesine basıyoruz.") + ADF(),
+     ner: t("At the bottom of the form.", "Formun altında."),
+     gor: t("a page that says the project is being set up (Setting up project).", "projenin hazırlandığını söyleyen bir sayfa (Setting up project)."),
+     tak: [[t("The button does not work.", "Düğme çalışmıyor."), t("Is every box filled? Name, password and region must be there.", "Bütün kutular dolu mu? Ad, parola ve bölge olmalı.")]],
+     kart: t("Create new project", "Create new project"), kgor: t("Setting up project", "Setting up project")},
+    {id:"p4",
+     yap: t("We wait until the project is ready. Meanwhile we design our table in Part 2.", "Proje hazır olana kadar bekliyoruz. Bu arada Bölüm 2'de tablomuzu tasarlıyoruz."),
+     ner: t("The page of our project in Supabase.", "Supabase'de projemizin sayfası."),
+     gor: t("in the menu on the left: SQL Editor and Table Editor.", "sol menüde SQL Editor ve Table Editor."),
+     tak: [[t("It is still setting up after a few minutes.", "Birkaç dakika geçti, hâlâ hazırlanıyor."), t("We reload the page. Meanwhile we go on with Part 2.", "Sayfayı yeniliyoruz. Bu arada Bölüm 2'ye devam ediyoruz.")]],
+     kart: t("Wait until it is ready (meanwhile Part 2)", "Hazır olana kadar bekle (bu arada Bölüm 2)"), kgor: t("SQL Editor, Table Editor on the left", "solda SQL Editor, Table Editor")}
+  ],
+  2: [
+    {id:"q1",
+     yap: t("Above, we press the ", "Yukarıdaki ") + UI(t("Copy the SQL", "SQL'i kopyala")) + t(" button.", " düğmesine basıyoruz."),
+     ner: t("On this page, under our SQL (the red button).", "Bu sayfada, SQL'imizin altında (kırmızı düğme)."),
+     gor: t("next to the button: Copied.", "düğmenin yanında: Kopyalandı."),
+     tak: [[t("It says that copying did not work.", "Kopyalama olmadı yazıyor."), t("The page opens the SQL as plain text and selects it. We copy with Cmd/Ctrl + C; on a tablet we hold a finger on the text and choose Copy.", "Sayfa SQL'i düz metin olarak açar ve seçer. Cmd/Ctrl + C ile kopyalıyoruz; tablette metne parmağımızı basılı tutup Kopyala'yı seçiyoruz.")]],
+     kart: t("On this page: Copy the SQL", "Bu sayfada: SQL'i kopyala"), kgor: t("Copied", "Kopyalandı")},
+    {id:"q2",
+     yap: t("In the Supabase tab, in the menu on the left, we click ", "Supabase sekmesinde, sol menüde ") + UI("SQL Editor") + t(".", " yazısına tıklıyoruz."),
+     ner: t("The menu on the left of our project.", "Projemizin sol menüsünde."),
+     gor: t("a large writing area (the editor) and a ", "büyük bir yazı alanı (editör) ve bir ") + UI("Run") + t(" button.", " düğmesi."),
+     tak: [[t("The menu shows only icons.", "Menüde yalnız simgeler var."), t("We move the pointer over the menu, or tap an icon; the names appear.", "İmleci menünün üstüne getiriyoruz ya da simgeye dokunuyoruz; adlar görünür.")]],
+     kart: t("Menu on the left: SQL Editor", "Sol menü: SQL Editor"), kgor: t("an editor and the Run button", "editör ve Run düğmesi")},
+    {id:"q3",
+     yap: t("We open a new, empty query: ", "Yeni, boş bir sorgu açıyoruz: ") + UI("New query") + "." + ADF(),
+     ner: t("In the SQL Editor, often a + button at the top or on the left.", "SQL Editor'de; çoğu zaman üstte ya da solda bir + düğmesi."),
+     gor: t("an empty editor.", "boş bir editör."),
+     tak: [[t("There is old SQL in the editor.", "Editörde eski bir SQL var."), t("We click inside, select everything (Cmd/Ctrl + A) and delete it.", "İçine tıklıyor, hepsini seçiyor (Cmd/Ctrl + A) ve siliyoruz.")]],
+     kart: t("New query (+)", "New query (+)"), kgor: t("an empty editor", "boş editör")},
+    {id:"q4",
+     yap: t("We click into the editor and paste (Cmd/Ctrl + V).", "Editörün içine tıklayıp yapıştırıyoruz (Cmd/Ctrl + V)."),
+     ner: t("Inside the editor. On a tablet: hold a finger, then Paste.", "Editörün içinde. Tablette: parmağımızı basılı tutup Yapıştır."),
+     gor: t("our SQL. Its first line: ", "SQL'imiz. İlk satırı: ") + '<code>' + esc(sqlIlkSatir()) + '</code>',
+     tak: [[t("Nothing was pasted.", "Hiçbir şey yapışmadı."), t("Did we copy in step 1? We press Copy the SQL again.", "1. adımda kopyaladık mı? SQL'i kopyala'ya yeniden basıyoruz.")]],
+     kart: t("Paste into the editor (Cmd/Ctrl + V)", "Editöre yapıştır (Cmd/Ctrl + V)"), kgor: t("our SQL", "SQL'imiz")},
+    {id:"psql",
+     yap: t("We press the ", "") + UI("Run") + t(" button (or Cmd/Ctrl + Enter).", " düğmesine basıyoruz (ya da Cmd/Ctrl + Enter)."),
+     ner: t("Usually at the bottom right of the editor.", "Genellikle editörün sağ altında."),
+     gor: t("under the editor: Success. No rows returned (the words may differ a little). Then Table Editor shows our empty table ", "editörün altında: Success. No rows returned (yazı biraz farklı olabilir). Sonra Table Editor'de boş tablomuz görünür: ") + '<code id="tadkod">' + esc(n.ad) + '</code>.',
+     tak: [['relation "…" already exists', t("We already have a table with this name: a new name, or Build the table again (its old rows are deleted).", "Bu adla bir tablomuz zaten var: yeni bir ad ya da Tabloyu baştan kur (eski satırları silinir).")],
+           ['syntax error', t("Did we copy all of it? We copy again, open a new query and paste.", "Hepsini kopyaladık mı? Yeniden kopyalayıp yeni bir sorguya yapıştırıyoruz.")]],
+     kart: t("Run", "Run"), kgor: t("Success. No rows returned", "Success. No rows returned")}
+  ],
+  3: [
+    {id:"c1",
+     yap: t("In Supabase we press the ", "Supabase'de ") + UI("Connect") + t(" button.", " düğmesine basıyoruz."),
+     ner: t("At the top of the page of our project.", "Projemizin sayfasının en üstünde."),
+     gor: t("a window opens. It shows the address of our project (Project URL) and the publishable key.", "bir pencere açılır. İçinde projemizin adresi (Project URL) ve publishable key yazar."),
+     tak: [[t("We cannot find Connect.", "Connect'i bulamıyoruz."), t("The key is also in the menu on the left: ", "Anahtar sol menüde de var: ") + UI("Project Settings") + t(" (or Settings), then ", " (ya da Settings), sonra ") + UI("API Keys") + ". " + t("The address is also under ", "Adres ") + UI("Data API") + t(".", " altında da yazar.") + ADF()],
+           [t("The window asks us to choose a framework.", "Pencere bir çatı (framework) seçmemizi istiyor."), t("Any one is fine: the address and the key are the same in all of them.", "Herhangi biri olur: adres ve anahtar hepsinde aynı.")]],
+     kart: t("At the top: Connect", "Üstte: Connect"), kgor: t("Project URL and publishable key", "Project URL ve publishable key")},
+    {id:"c2",
+     yap: t("We copy the ", "") + UI("Project URL") + t(" and paste it into the first box below.", " adresini kopyalayıp aşağıdaki ilk kutuya yapıştırıyoruz."),
+     ner: t("In the Connect window: the address that starts with https:// and ends with .supabase.co", "Connect penceresinde: https:// ile başlayıp .supabase.co ile biten adres."),
+     ek: 'URLKUTU',
+     gor: t("an address like https://abcdefghij.supabase.co in the box.", "kutuda https://abcdefghij.supabase.co gibi bir adres."),
+     tak: [[t("Our address starts with supabase.com/dashboard.", "Adresimiz supabase.com/dashboard ile başlıyor."), t("That is the address bar of the browser. We copy the address in the Connect window: https://….supabase.co", "O, tarayıcının adres çubuğu. Biz Connect penceresindeki adresi alıyoruz: https://….supabase.co")]],
+     kart: t("Project URL → first box", "Project URL → ilk kutu"), kgor: t("https://….supabase.co", "https://….supabase.co")},
+    {id:"c3",
+     yap: t("We copy the key that starts with ", "") + '<code>sb_publishable_</code>' + t(" and paste it into the second box.", " ile başlayan anahtarı kopyalayıp ikinci kutuya yapıştırıyoruz."),
+     ner: t("In the Connect window, under the Project URL. Its name there: publishable key.", "Connect penceresinde, Project URL'nin altında. Oradaki adı: publishable key."),
+     ek: 'ANAHTARKUTU',
+     gor: t("in the box a long text that starts with sb_publishable_, and no red warning.", "kutuda sb_publishable_ ile başlayan uzun bir yazı; kırmızı uyarı yok."),
+     tak: [[t("A red Stop! warning appeared.", "Kırmızı bir Dur! uyarısı çıktı."), t("We pasted the secret key. The page deleted it and did not save it. We go back to Supabase and copy the one that starts with sb_publishable_.", "Gizli anahtarı yapıştırmışız. Sayfa onu sildi ve kaydetmedi. Supabase'e dönüp sb_publishable_ ile başlayanı kopyalıyoruz.")],
+           [t("We pasted the secret key somewhere else too.", "Gizli anahtarı başka bir yere de yapıştırdık."), t("We tell our teacher at once. We do not send it to anyone.", "Hemen öğretmenimize söylüyoruz. Kimseye göndermiyoruz.")]],
+     kart: t("Key sb_publishable_… → second box. Never sb_secret_!", "sb_publishable_… anahtarı → ikinci kutu. sb_secret_ ASLA!"), kgor: t("no red warning", "kırmızı uyarı yok")},
+    {id:"pbag",
+     yap: t("We press the ", "") + UI(t("Test the connection", "Bağlantıyı dene")) + t(" button.", " düğmesine basıyoruz."),
+     ner: t("On this page, under the two boxes.", "Bu sayfada, iki kutunun altında."),
+     ek: 'DENEKUTU',
+     gor: t("four green lines: Internet, Project address and key, our table and its columns, Adding rule.", "dört yeşil satır: İnternet, Proje adresi ve anahtar, tablomuz ve sütunları, Ekleme kuralı."),
+     tak: [[t("The table line is red: the table was not found.", "Tablo satırı kırmızı: tablo bulunamadı."), t("Did we press Run in Part 2? If we ran it just now, we wait a few seconds and test again.", "Bölüm 2'de Run'a bastık mı? Az önce çalıştırdıysak birkaç saniye bekleyip yeniden deniyoruz.")],
+           [t("The table is different from our design.", "Tablo tasarımımızdan farklı."), t("We changed the design after Run. Part 2: Build the table again, copy, Run.", "Run'dan sonra tasarımı değiştirmişiz. Bölüm 2: Tabloyu baştan kur, kopyala, Run.")]],
+     kart: t("On this page: Test the connection", "Bu sayfada: Bağlantıyı dene"), kgor: t("four green lines", "dört yeşil satır")}
+  ]};
+}
+
+var ADIM_ID = {1:["p1", "p1k", "p1f", "p2", "p3", "p3a", "p3b", "p3c", "p3d", "p4"], 2:["q1", "q2", "q3", "q4", "psql"], 3:["c1", "c2", "c3", "pbag"]};
+function adimIds(n){ return ADIM_ID[n]; }
+function ilkEksik(n){ var l = adimIds(n); for (var i = 0; i < l.length; i++) if (!S.done[l[i]]) return i; return -1; }
+function tumAdim(){ var a = []; [1, 2, 3].forEach(function(n){ a = a.concat(adimIds(n)); }); return a; }
+function neredHTML(n){
+  var l = adimIds(n), i = ilkEksik(n), tum = tumAdim(), yap = tum.filter(function(id){ return S.done[id]; }).length;
+  return '<b>' + t("Where are we?", "Neredeyiz?") + '</b><span>' + (i < 0 ? t("All " + l.length + " steps of this part are done.", "Bu bölümün " + l.length + " adımı da tamam.") : t("Step " + (i + 1) + " / " + l.length, "Adım " + (i + 1) + " / " + l.length)) + '</span><span class="tum">' + t("Whole setup: " + yap + " / " + tum.length + " steps", "Bütün kurulum: " + yap + " / " + tum.length + " adım") + '</span>';
+}
+function adimEk(s){
+  if (s.ek === "URLKUTU") {
+    var h = "";
+    return h + '<div class="fld2"><label for="purl">Project URL</label><input class="tin mono" id="purl" type="url" inputmode="url" ' + KAP + ' placeholder="https://abcdefghijklmnop.supabase.co" value="' + esc(S.kendi.url) + '"></div>';
+  }
+  if (s.ek === "ANAHTARKUTU") return '<div class="anahtarlar"><div class="ak dogru">' + ico("ok", 22) + '<div><code>sb_publishable_…</code><b>' + t("We take this one.", "Bunu alıyoruz.") + '</b> ' + t("The public key. It sits inside our app.", "Herkese açık anahtar. Uygulamamızın içinde durur.") + '</div></div><div class="ak yanlis">' + ico("x", 22) + '<div><code>sb_secret_…</code><b>' + t("Never this one.", "Bunu asla almıyoruz.") + '</b> ' + t("The secret key. It skips the rules of our table.", "Gizli anahtar. Tablomuzun kurallarını atlar.") + '</div></div></div>' +
+    '<p class="small">' + t("How do we tell them apart? We read the first word: publishable means public, secret means secret. In older projects the key may start with eyJ: we take the one called anon, never service_role.", "Nasıl ayırırız? İlk kelimeyi okuyoruz: publishable herkese açık demek, secret gizli demek. Eski projelerde anahtar eyJ ile başlayabilir: anon yazanı alıyoruz, service_role yazanı asla.") + '</p>' +
+    '<div class="fld2"><label for="pkey">Publishable key</label><input class="tin mono" id="pkey" ' + KAP + ' placeholder="sb_publishable_…" value="' + esc(S.kendi.anahtar) + '"></div>' +
+    '<div id="pkeyuyari">' + (T.pkeyUyari ? '<div class="warn">' + esc(T.pkeyUyari) + '</div>' : '') + '</div>';
+  if (s.ek === "DENEKUTU") return '<div class="row"><button class="btn run" data-act="pdene">' + ico("plug", 20) + t("Test the connection", "Bağlantıyı dene") + '</button><span class="small">' + t("Our table: ", "Tablomuz: ") + '<code id="p3tablo">' + esc(tasN().ad) + '</code></span></div><div id="ptestbox" aria-live="polite"></div>';
+  return s.ek || "";
+}
+function adimHTML(s, i, n, ilk){
+  var dn = !!S.done[s.id], cl = "ad2" + (dn ? " dn" : "") + (i === ilk ? " simdi" : "") + (ilk >= 0 && i > ilk && !dn ? " sonra" : "");
+  return '<li class="' + cl + '" id="a-' + s.id + '"><div class="ad2-h"><span class="no" aria-hidden="true">' + (i + 1) + '</span><div class="ad2-m">' +
+    '<p class="yap"><span class="sr">' + t("Step", "Adım") + ' ' + (i + 1) + ': </span>' + s.yap + '</p>' +
+    (s.ner ? '<p class="ner"><b>' + t("Where?", "Nerede?") + '</b> ' + s.ner + '</p>' : '') + adimEk(s) +
+    '<p class="gor"><b>' + t("On the screen we see:", "Ekranda şunu görüyoruz:") + '</b> ' + s.gor + '</p>' +
+    (s.tak && s.tak.length ? '<details class="takil"><summary>' + ico("hint", 18) + t("Stuck?", "Takıldıysak") + '</summary><dl class="sorun">' + s.tak.map(function(x){ return '<dt>' + x[0] + '</dt><dd>' + x[1] + '</dd>'; }).join("") + '</dl></details>' : '') +
+    '<label class="cb tik"><input type="checkbox" data-done="' + s.id + '" data-n="' + n + '"' + (dn ? " checked" : "") + '>' + t("Done", "Tamam, yaptık") + '</label></div></div></li>';
+}
+function adimListe(n){ var l = KUR()[n], ilk = ilkEksik(n); return '<p class="nered" id="nered' + n + '">' + neredHTML(n) + '</p><ol class="adl" id="adl' + n + '">' + l.map(function(s, i){ return adimHTML(s, i, n, ilk); }).join("") + '</ol>'; }
+/* after a tick: classes and the progress lines, without drawing the parts again */
+function adimGuncelle(){
+  [1, 2, 3].forEach(function(n){
+    var l = adimIds(n), ilk = ilkEksik(n);
+    l.forEach(function(id, j){ var el = $("a-" + id); if (!el) return; var dn = !!S.done[id]; el.classList.toggle("dn", dn); el.classList.toggle("simdi", j === ilk); el.classList.toggle("sonra", ilk >= 0 && j > ilk && !dn); var cb = el.querySelector('input[data-done]'); if (cb) cb.checked = dn; });
+    var ne = $("nered" + n); if (ne) ne.innerHTML = neredHTML(n);
+    rKick(n);
+  });
+  rTabs();
+}
+function adimIsaretle(ids){ ids.forEach(function(id){ S.done[id] = 1; }); save(); adimGuncelle(); }
+
+function dis(href, yazi){ return '<a href="' + href + '" target="_blank" rel="noopener">' + yazi + '</a>'; }
+/* the printable step card: printed alone (see @media print) */
+function rKart(){
+  var el = $("adimkart"); if (!el) return;
+  var K = KUR(), h = '<h1>' + t("Cloud workshop · setup step card", "Bulut atölyesi · kurulum adım kartı") + '</h1><p class="ak-alt">' + t("Name", "Ad") + ': ______________________ &nbsp; ' + t("Class", "Sınıf") + ': _______ &nbsp; ' + t("We tick a step when we see its result.", "Bir adımı sonucunu görünce işaretliyoruz.") + '</p>';
+  [1, 2, 3].forEach(function(n){
+    h += '<h2>' + t("Part", "Bölüm") + ' ' + n + ' · ' + esc(L(PARTS[n - 1].s)) + '</h2><ol>' + K[n].map(function(s, i){ return '<li><span class="kutu"></span><span class="kno">' + (i + 1) + '.</span><span><b>' + esc(s.kart) + '</b> <span class="kg">· ' + t("We see: ", "Görüyoruz: ") + esc(s.kgor) + '</span></span></li>'; }).join("") + '</ol>';
+  });
+  h += '<h2>' + t("Part 4 · The real test", "Bölüm 4 · Asıl deneme") + '</h2><ol><li><span class="kutu"></span><span class="kno">1.</span><span><b>' + t("Make our app, add one row, then reload Table Editor in Supabase.", "Uygulamamızı üret, bir satır ekle, sonra Supabase'de Table Editor'ü yenile.") + '</b> <span class="kg">· ' + t("We see: our row is in our table in the cloud.", "Görüyoruz: satırımız buluttaki tablomuzda.") + '</span></span></li></ol>';
+  h += '<p class="ak-son">' + t("Stuck? Every step on the page has a Stuck? box. The secret key (sb_secret_) and the database password go nowhere. Supabase may change menu names over time.", "Takıldık mı? Sayfadaki her adımın bir Takıldıysak kutusu var. Gizli anahtar (sb_secret_) ve veritabanı parolası hiçbir yere yazılmaz. Supabase menü adlarını zamanla değiştirebilir.") + '</p>';
+  el.innerHTML = h;
 }
 
 /* ---------- part 1: account and project ---------- */
 function r1(){
   var h = head(1, t("Account and project", "Hesap ve proje"));
   if (T.startMsg) h += '<p class="fb info" id="startMsg">' + t("Timer started. Let's begin with step 1.", "Süre başladı. 1. adımla başlıyoruz.") + '</p>';
-  h += '<p class="lead">' + t("Supabase gives us a real PostgreSQL database in the cloud, for free. We open an account and one project. We do the steps in a second tab and come back here after each one.", "Supabase bize bulutta gerçek bir PostgreSQL veritabanı veriyor, ücretsiz. Bir hesap ve bir proje açıyoruz. Adımları ikinci bir sekmede yapıp her adımdan sonra buraya dönüyoruz.") + '</p>';
-  h += '<p class="note small">' + t("Supabase and GitHub are for people aged 13 and over. Our teacher tells us the school's rule.", "Supabase ve GitHub 13 yaş ve üstü içindir. Okulumuzun kuralını öğretmenimiz söyler.") + '</p>';
-  h += '<div class="adimlar">';
-  h += adim("p1", 1, "1", t("We sign up", "Kaydoluyoruz"), '<ul class="steps"><li>' + t("In a new tab we open ", "Yeni bir sekmede ") + '<a href="https://supabase.com/dashboard" target="_blank" rel="noopener">supabase.com/dashboard</a>' + t(".", " adresini açıyoruz.") + '</li><li>' + t("Sign up: with our e-mail and a password, or with Continue with GitHub if we have a GitHub account.", "Sign up: e-postamız ve bir parolayla ya da GitHub hesabımız varsa Continue with GitHub ile.") + '</li><li>' + t("We choose the account password ourselves and keep it in our head. We never write it into this page.", "Hesap parolasını kendimiz seçip aklımızda tutuyoruz. Bu sayfaya asla yazmıyoruz.") + '</li></ul>');
-  h += adim("p2", 1, "2", t("We confirm our e-mail", "E-postamızı doğruluyoruz"), '<ul class="steps"><li>' + t("Supabase sends us an e-mail. We open it and press the confirm link inside.", "Supabase bize bir e-posta gönderir. Açıp içindeki doğrulama bağlantısına basıyoruz.") + '</li><li>' + t("If we signed up with GitHub, this step is usually not needed.", "GitHub ile girdiysek bu adım çoğu zaman gerekmez.") + '</li></ul>');
-  h += adim("p3", 1, "3", t("New project (Free, Frankfurt)", "Yeni proje (Free, Frankfurt)"), '<ul class="steps"><li>' + t("The first time, Supabase may ask for an organization: a name such as school-projects, type Personal, plan Free.", "İlk girişte Supabase bir kuruluş (organization) isteyebilir: adı örneğin okul-projem, türü Personal, planı Free.") + '</li><li>' + t("We press New project. Project name: for example bulut-projem.", "New project'e basıyoruz. Project name: örneğin bulut-projem.") + '</li><li>' + t("Database password: we press Generate a password.", "Database password: Generate a password'a basıyoruz.") + '</li></ul>' +
-    '<div class="warn">' + ico("warn", 18) + ' ' + t("The database password opens the whole database; the rules (RLS) do not stop it. We write it nowhere: not into this page, not into code, not on paper. Today we do not need it at all.", "Veritabanı parolası bütün veritabanını açar; kurallar (RLS) onu durdurmaz. Hiçbir yere yazmıyoruz: ne bu sayfaya, ne koda, ne kâğıda. Bugün ona hiç ihtiyacımız yok.") + '</div>' +
-    '<ul class="steps"><li>' + t("Region: Central EU (Frankfurt), the closest one to us. Plan: Free. Then Create new project.", "Region (bölge): Central EU (Frankfurt), bize en yakını. Plan: Free. Sonra Create new project.") + '</li><li>' + t("If a step asks for card details, we stop and ask our teacher: the free plan needs no card.", "Kart bilgisi isteyen bir adım görürsek durup öğretmenimize soruyoruz: ücretsiz plan kart istemez.") + '</li></ul>');
-  h += adim("p4", 1, "4", t("We wait until it is ready", "Hazır olmasını bekliyoruz"), '<ul class="steps"><li>' + t("While the project is being prepared, the page says it is setting up. This can take a few minutes.", "Proje hazırlanırken sayfada kurulduğunu söyleyen bir yazı (Setting up project) görünür. Birkaç dakika sürebilir.") + '</li><li>' + t("Meanwhile we design our table in Part 2.", "Bu arada Bölüm 2'de tablomuzu tasarlıyoruz.") + '</li><li>' + t("When it is ready, SQL Editor and Table Editor open from the menu on the left.", "Hazır olunca soldaki menüden SQL Editor ve Table Editor açılır.") + '</li></ul>');
-  h += '</div>';
-  h += '<details class="ek" data-k="sorun1"' + (T.sorun1 ? " open" : "") + '><summary>' + ico("warn", 18) + t("A problem? Common problems and what we do", "Sorun mu var? Sık görülen sorunlar ve çözümleri") + '</summary><dl class="sorun">' +
-    '<dt>' + t("The e-mail does not arrive", "E-posta gelmiyor") + '</dt><dd>' + t("We look in the spam (junk) folder and wait 1–2 minutes. Is the address written correctly? A school e-mail may hold outside mail back. We can also try Continue with GitHub, or go on with the teacher's cloud.", "İstenmeyen (spam) klasörüne bakıyor, 1–2 dakika bekliyoruz. Adresi doğru yazdık mı? Okul e-postası dışarıdan gelen postayı geciktirebilir. Continue with GitHub ile de deneyebiliriz ya da öğretmenin bulutuyla devam ederiz.") + '</dd>' +
+  h += '<p class="lead">' + t("Supabase gives us a real PostgreSQL database in the cloud, for free. We open an account and one project. We do every step in a second tab and come back here to tick it.", "Supabase bize bulutta gerçek bir PostgreSQL veritabanı veriyor, ücretsiz. Bir hesap ve bir proje açıyoruz. Her adımı ikinci bir sekmede yapıyor, buraya dönüp işaretliyoruz.") + '</p>';
+  h += '<p class="note small">' + t("Supabase and GitHub are for people aged 13 and over. Our teacher tells us the school's rule. Menu names can change over time.", "Supabase ve GitHub 13 yaş ve üstü içindir. Okulumuzun kuralını öğretmenimiz söyler. Menü adları zamanla değişebilir.") + '</p>';
+  h += '<div class="row" id="kartrow"><button class="btn brass" data-act="yazdir">' + ico("print", 18) + t("Print the step card", "Adım kartını yazdır") + '</button><span class="small">' + t("All setup steps on one page, with tick boxes.", "Bütün kurulum adımları tek sayfada, işaret kutularıyla.") + '</span></div>';
+  h += adimListe(1);
+  h += '<details class="ek" data-k="sorun1"' + (T.sorun1 ? " open" : "") + '><summary>' + ico("warn", 18) + t("Other common problems and what we do", "Diğer sık sorunlar ve çözümleri") + '</summary><dl class="sorun">' +
+    '<dt>' + t("The e-mail does not arrive", "E-posta gelmiyor") + '</dt><dd>' + t("We look in the spam (junk) folder and wait 1–2 minutes. Is the address written correctly? A school e-mail may hold outside mail back. We can also try the GitHub button.", "İstenmeyen (spam) klasörüne bakıyor, 1–2 dakika bekliyoruz. Adresi doğru yazdık mı? Okul e-postası dışarıdan gelen postayı geciktirebilir. GitHub düğmesiyle de deneyebiliriz.") + '</dd>' +
     '<dt>' + t("The project is still starting", "Proje hâlâ hazırlanıyor") + '</dt><dd>' + t("This can take a few minutes. We reload the page. Meanwhile we design our table in Part 2.", "Birkaç dakika sürebilir. Sayfayı yeniliyoruz. Bu arada Bölüm 2'de tablomuzu tasarlıyoruz.") + '</dd>' +
     '<dt>' + t("Free plan limit: at most 2 active projects", "Ücretsiz plan sınırı: en çok 2 etkin proje") + '</dt><dd>' + t("If we already have two projects, we cannot open a new one. We do not need one: one project holds many tables, so we run our SQL in a project we already have. Or we pause or delete a project we do not use.", "Daha önce iki proje açtıysak yenisini açamayız. Gerek de yok: bir proje birçok tablo tutar; SQL'imizi elimizdeki bir projede çalıştırırız. Ya da kullanmadığımız bir projeyi durdurur (Pause) ya da sileriz.") + '</dd>' +
-    '<dt>' + t("The project was paused", "Proje duraklatıldı (paused)") + '</dt><dd>' + t("A free project pauses after about a week without use. In the dashboard we open the project and press Restore. It takes a few minutes; our tables stay.", "Ücretsiz proje yaklaşık bir hafta kullanılmayınca duraklar. Panelde projeyi açıp Restore'a basıyoruz. Birkaç dakika sürer; tablolarımız yerinde kalır.") + '</dd>' +
-    '<dt>' + t("We cannot open an account today", "Bugün hesap açamıyoruz") + '</dt><dd>' + t("No problem: we do the same lesson with the teacher's cloud. We design our table in Part 2 and choose Teacher's cloud in Part 3.", "Sorun değil: aynı dersi öğretmenin bulutuyla yapıyoruz. Bölüm 2'de tablomuzu tasarlıyor, Bölüm 3'te Öğretmen bulutu'nu seçiyoruz.") + '<div class="row"><button class="btn" data-act="yedege">' + ico("cloud", 18) + t("Go on with the teacher's cloud", "Öğretmen bulutuyla devam et") + '</button></div></dd></dl></details>';
+    '<dt>' + t("The project was paused", "Proje duraklatıldı (paused)") + '</dt><dd>' + t("A free project may pause after 7 days with little use. In the dashboard we open the project and press Restore (the name may differ). It takes a few minutes; our tables stay.", "Ücretsiz proje 7 gün az kullanılınca duraklayabilir. Panelde projeyi açıp Restore'a basıyoruz (adı farklı olabilir). Birkaç dakika sürer; tablolarımız yerinde kalır.") + '</dd>' +
+    '<dt>' + t("We cannot open an account today", "Bugün hesap açamıyoruz") + '</dt><dd>' + t("No problem: we design our table in Part 2 and choose Practice (offline) in Part 3. The table then lives only in this browser.", "Sorun değil: Bölüm 2'de tablomuzu tasarlıyor, Bölüm 3'te Deneme (internetsiz) seçiyoruz. Tablo o zaman yalnız bu tarayıcıda durur.") + '<div class="row"><button class="btn" data-act="yedege">' + ico("cloud", 18) + t("Go on with Practice (offline)", "Deneme (internetsiz) ile devam et") + '</button></div></dd></dl></details>';
   $("b1").innerHTML = h;
 }
 
@@ -1411,10 +1629,9 @@ function r2(){
   h += '<div class="lab">' + t("1. Topic", "1. Konu") + '</div><div class="seg" role="group" aria-label="' + t("Topic", "Konu") + '">' + Object.keys(KONULAR).map(function(k){ return segBtn("konu", k, S.tas.konu, L(KONULAR[k].ad)); }).join("") + '</div>';
   h += '<div id="tasarim">' + tasarimHTML() + '</div>';
   h += '<div class="lab">' + t("4. Our SQL: every line and what it does", "4. SQL'imiz: her satır ve ne yaptığı") + '</div><div id="sqlbox"></div>';
-  h += '<div class="lab">' + t("5. We run it in Supabase", "5. Supabase'de çalıştırıyoruz") + '</div>';
-  h += '<ol class="steps"><li>' + t("We press Copy above.", "Yukarıdaki Kopyala'ya basıyoruz.") + '</li><li>' + t("In Supabase, from the menu on the left: SQL Editor, then New query.", "Supabase'de soldaki menüden SQL Editor, sonra New query.") + '</li><li>' + t("We paste the SQL and press Run (or Ctrl/Cmd + Enter).", "SQL'i yapıştırıp Run'a basıyoruz (ya da Ctrl/Cmd + Enter).") + '</li><li>' + t("We expect: Success. No rows returned. Then Table Editor shows our empty table ", "Beklenen: Success. No rows returned. Sonra Table Editor'de boş tablomuz görünür: ") + '<code id="tadkod">' + esc(tasN().ad) + '</code>.</li></ol>';
-  h += '<label class="cb tik" id="psqlcb"><input type="checkbox" data-done="psql" data-n="2"' + (S.done.psql ? " checked" : "") + '>' + t("We ran the SQL and saw Success.", "SQL'i çalıştırdık, Success gördük.") + '</label>';
-  h += '<p class="note small" id="yedeknot2"' + (S.kaynak === "kendi" ? ' style="display:none"' : '') + '>' + t("We are on the teacher's cloud: we do not run this SQL. Our rows go into the shared table the teacher prepared; the page checks our NOT NULL and CHECK rules before sending.", "Öğretmen bulutundayız: bu SQL'i çalıştırmıyoruz. Satırlarımız öğretmenin hazırladığı ortak tabloya gider; NOT NULL ve CHECK kurallarımızı göndermeden önce sayfa denetler.") + '</p>';
+  h += '<div class="lab">' + t("5. We run it in Supabase, step by step", "5. Supabase'de adım adım çalıştırıyoruz") + '</div>';
+  h += '<p class="note small" id="yedeknot2"' + (S.kaynak === "kendi" ? ' style="display:none"' : '') + '>' + t("We are in Practice (offline): we do not run this SQL. Our rows stay only in this browser; the page checks our NOT NULL and CHECK rules before saving.", "Deneme (internetsiz) modundayız: bu SQL'i çalıştırmıyoruz. Satırlarımız yalnız bu tarayıcıda kalır; NOT NULL ve CHECK kurallarımızı kaydetmeden önce sayfa denetler.") + '</p>';
+  h += adimListe(2);
   h += '<details class="ek" data-k="sorun2"' + (T.sorun2 ? " open" : "") + '><summary>' + ico("warn", 18) + t("SQL Editor showed an error?", "SQL Editor bir hata mı gösterdi?") + '</summary><dl class="sorun">' +
     '<dt>relation "…" already exists (42P07)</dt><dd>' + t("We already have a table with this name. Either we give the table a new name, or we tick Build the table again (its old rows are deleted) and run it again.", "Bu adla bir tablomuz zaten var. Ya tabloya yeni bir ad veriyoruz ya da Tabloyu baştan kur'u seçip (eski satırları silinir) yeniden çalıştırıyoruz.") + '</dd>' +
     '<dt>policy "…" already exists</dt><dd>' + t("The table was set up before. Build the table again, then Run.", "Tablo daha önce kurulmuş. Tabloyu baştan kur'u seçip yeniden Run.") + '</dd>' +
@@ -1484,33 +1701,26 @@ function sqlKopyala(){
   function yaz(m){ T.sqlMsg = m; var sm = $("sqlmsg"); if (sm) sm.textContent = m; }
   function olmadi(){ T.sqlDuz = true; var det = document.querySelector('details[data-k="sqlduz"]'); if (det) det.open = true; var ta = $("sqlmetin"); if (ta) { ta.focus(); ta.select(); } yaz(t("Copying did not work here. The text below is selected: let's copy it (Cmd/Ctrl + C).", "Kopyalama burada olmadı. Aşağıdaki metin seçildi: kopyalayalım (Cmd/Ctrl + C).")); }
   S.done.sqlkop = 1; save();
-  try { navigator.clipboard.writeText(metin).then(function(){ T.kopyalandi = metin; yaz(t("Copied. Now in Supabase: SQL Editor, New query, paste, Run.", "Kopyalandı. Şimdi Supabase'de: SQL Editor, New query, yapıştır, Run.")); }, olmadi); } catch (e) { olmadi(); }
+  try { navigator.clipboard.writeText(metin).then(function(){ T.kopyalandi = metin; if (!S.done.q1) adimIsaretle(["q1"]); yaz(t("Copied. Now in Supabase: SQL Editor, New query, paste, Run.", "Kopyalandı. Şimdi Supabase'de: SQL Editor, New query, yapıştır, Run.")); }, olmadi); } catch (e) { olmadi(); }
 }
 
 /* ---------- part 3: connect ---------- */
 function r3(){
   var h = head(3, t("We connect our app to our table", "Uygulamamızı tablomuza bağlıyoruz"));
   h += '<p class="lead">' + t("Our app needs two things to find our table: the address of our project (Project URL) and its public key (publishable key).", "Uygulamamızın tablomuzu bulması için iki şey gerekiyor: projemizin adresi (Project URL) ve herkese açık anahtarı (publishable key).") + '</p>';
-  h += '<div class="seg" role="group" aria-label="' + t("Which cloud?", "Hangi bulut?") + '" style="margin:10px 0">' + segBtn("kaynak", "kendi", S.kaynak, t("My own project", "Kendi projem")) + segBtn("kaynak", "ogretmen", S.kaynak, t("Teacher's cloud (backup)", "Öğretmen bulutu (yedek)")) + segBtn("kaynak", "deneme", S.kaynak, t("Practice (offline)", "Deneme (internetsiz)")) + '</div>';
+  h += '<div class="seg" role="group" aria-label="' + t("Which cloud?", "Hangi bulut?") + '" style="margin:10px 0">' + segBtn("kaynak", "kendi", S.kaynak, t("My own project", "Kendi projem")) + segBtn("kaynak", "deneme", S.kaynak, t("Practice (offline)", "Deneme (internetsiz)")) + '</div>';
   h += '<div id="bag3">' + bag3HTML() + '</div>';
   $("b3").innerHTML = h; drawPTest(); drawTest();
 }
 function r3dur(){ var el = $("p3tablo"); if (el) el.textContent = tasN().ad; drawPTest(); }
 function bag3HTML(){
   if (S.kaynak === "kendi") {
-    var a = aktifProje();
-    var h = tkBox("pbag", t("Task", "Görev"), t("Our Project URL and key", "Project URL'miz ve anahtarımız"), '<ol class="steps"><li>' + t("In Supabase, on the page of our project, we press Connect at the top (or Project Settings › API Keys; the Project URL can also be under Data API). Menu names can change over time.", "Supabase'de projemizin sayfasında üstteki Connect düğmesine basıyoruz (ya da Project Settings › API Keys; Project URL, Data API altında da olabilir). Menü adları zamanla değişebilir.") + '</li><li>' + t("We copy the Project URL and the publishable key (sb_publishable_…) into the boxes below. We do not touch the secret key.", "Project URL'yi ve publishable key'i (sb_publishable_…) aşağıdaki kutulara kopyalıyoruz. Secret key'e dokunmuyoruz.") + '</li><li>' + t("We press Test the connection. All four lines should turn green.", "Bağlantıyı dene'ye basıyoruz. Dört satır da yeşil olmalı.") + '</li></ol>' +
-      '<div class="bag" id="pbagkart"><div class="fld2"><label for="purl">Project URL</label><input class="tin mono" id="purl" type="url" inputmode="url" ' + KAP + ' placeholder="https://abcdefghijklmnop.supabase.co" value="' + esc(S.kendi.url) + '"></div>' +
-      '<div class="fld2"><label for="pkey">Publishable key</label><input class="tin mono" id="pkey" ' + KAP + ' placeholder="sb_publishable_…" value="' + esc(S.kendi.anahtar) + '"></div>' +
-      '<div id="pkeyuyari">' + (T.pkeyUyari ? '<div class="warn">' + esc(T.pkeyUyari) + '</div>' : '') + '</div>' +
-      '<p class="small">' + t("The publishable key starts with sb_publishable_ (in older projects the anon key starts with eyJ). It is meant to be public: it sits inside our app and anyone can see it. What protects the data is the rule of our table (RLS). The secret key (sb_secret_ or service_role) skips the rules; it never goes into a browser or into code. The page deletes it if we paste it.", "Publishable key sb_publishable_ ile başlar (eski projelerde anon key eyJ ile başlar). Herkese açık olması için yapılmıştır: uygulamamızın içinde durur, herkes görebilir. Veriyi koruyan, tablomuzun kuralıdır (RLS). Gizli anahtar (sb_secret_ ya da service_role) kuralları atlar; tarayıcıya ve koda asla yazılmaz. Yapıştırırsak sayfa onu siler.") + '</p>' +
-      '<p class="small">' + t("These two values are kept only in this browser. They leave the device only inside the requests to our own Supabase project.", "Bu iki değer yalnız bu tarayıcıda saklanır. Cihazdan yalnız kendi Supabase projemize giden isteklerin içinde çıkar.") + '</p>' +
-      '<div class="row"><button class="btn run" data-act="pdene">' + ico("plug", 20) + t("Test the connection", "Bağlantıyı dene") + '</button><span class="small">' + t("Our table: ", "Tablomuz: ") + '<code id="p3tablo">' + esc(tasN().ad) + '</code></span></div><div id="ptestbox" aria-live="polite"></div></div>');
-    return h;
+    return adimListe(3) + '<p class="small">' + t("The publishable key is meant to be public: it sits inside our app and anyone can see it. What protects the data is the rule of our table (RLS). The secret key (sb_secret_ or service_role) skips the rules; it never goes into a browser or into code, and Supabase does not accept it from a browser anyway. The page deletes it if we paste it.", "Publishable key herkese açık olması için yapılmıştır: uygulamamızın içinde durur, herkes görebilir. Veriyi koruyan, tablomuzun kuralıdır (RLS). Gizli anahtar (sb_secret_ ya da service_role) kuralları atlar; tarayıcıya ve koda asla yazılmaz, Supabase onu tarayıcıdan zaten kabul etmez. Yapıştırırsak sayfa onu siler.") + '</p>' +
+      '<p class="small">' + t("These two values are kept only in this browser. They leave the device only inside the requests to our own Supabase project.", "Bu iki değer yalnız bu tarayıcıda saklanır. Cihazdan yalnız kendi Supabase projemize giden isteklerin içinde çıkar.") + '</p>';
   }
-  var h2 = '<p class="note">' + (S.kaynak === "deneme" ? t("Practice: the page keeps the table in this browser and sends nothing over the internet. The steps work, but nobody else sees our rows. We use it only if the cloud cannot be reached.", "Deneme: sayfa tabloyu bu tarayıcıda tutar, internetten hiçbir şey göndermez. Adımlar çalışır ama satırlarımızı başka kimse görmez. Yalnız buluta ulaşılamazsa kullanıyoruz.") : t("Teacher's cloud: our rows go into one shared table in the teacher's project, next to the class code and our nickname. Everyone with the same class code and the same table name sees them. The class code and the address come from our teacher.", "Öğretmen bulutu: satırlarımız öğretmenin projesindeki ortak bir tabloya, sınıf kodu ve takma adımızla birlikte gider. Aynı sınıf kodunu ve aynı tablo adını kullanan herkes görür. Sınıf kodu ve adres öğretmenimizden gelir.")) + '</p>';
-  h2 += tkBox("b1ad", t("Task 1", "Görev 1"), t("Our nickname", "Takma adımız"), '<p>' + t("We do not write our real name. We choose a nickname; it appears next to every row we add.", "Gerçek adımızı yazmıyoruz. Bir takma ad seçiyoruz; eklediğimiz her satırın yanında o görünecek.") + '</p><div class="inl"><label class="sr" for="ben">' + t("Nickname", "Takma ad") + '</label><input class="tin" id="ben" maxlength="20" ' + KAP + ' placeholder="' + t("for example Blue Eagle 42", "örneğin Mavi Kartal 42") + '" value="' + esc(S.ben) + '"><button class="btn" data-act="uret">' + ico("dice", 18) + t("Make one up", "Üret") + '</button></div><div id="fb-ben" aria-live="polite">' + benFb() + '</div>');
-  h2 += tkBox("b1bag", t("Task 2", "Görev 2"), t("Let's test the connection", "Bağlantıyı deneyelim"), '<div id="bagkart">' + kartHTML() + '</div>');
+  var h2 = '<p class="note">' + t("Practice: the page keeps the table in this browser and sends nothing over the internet. The steps work, but nobody else sees our rows. We use it only if we cannot open an account today.", "Deneme: sayfa tabloyu bu tarayıcıda tutar, internetten hiçbir şey göndermez. Adımlar çalışır ama satırlarımızı başka kimse görmez. Yalnız bugün hesap açamıyorsak kullanıyoruz.") + '</p>';
+  h2 += tkBox("b1ad", t("Task 1", "Görev 1"), t("Our nickname", "Takma adımız"), '<p>' + t("We do not write our real name. We choose a nickname; in practice it appears next to every row we add, only on this device.", "Gerçek adımızı yazmıyoruz. Bir takma ad seçiyoruz; denemede eklediğimiz her satırın yanında, yalnız bu cihazda görünür.") + '</p><div class="inl"><label class="sr" for="ben">' + t("Nickname", "Takma ad") + '</label><input class="tin" id="ben" maxlength="20" ' + KAP + ' placeholder="' + t("for example Blue Eagle 42", "örneğin Mavi Kartal 42") + '" value="' + esc(S.ben) + '"><button class="btn" data-act="uret">' + ico("dice", 18) + t("Make one up", "Üret") + '</button></div><div id="fb-ben" aria-live="polite">' + benFb() + '</div>');
+  h2 += tkBox("b1bag", t("Task 2", "Görev 2"), t("Let's test the practice table", "Deneme tablosunu deneyelim"), '<div id="bagkart">' + kartHTML() + '</div>');
   return h2;
 }
 function testHTML(x, ad, okMetni){
@@ -1525,13 +1735,13 @@ function drawTest(){
   var box = $("testbox"); if (!box) return;
   var x = T.test;
   if (!x) { box.innerHTML = S.done.b1bag ? '<p class="small">' + t("An earlier test was successful. We can test again at any time.", "Daha önceki deneme başarılıydı. İstediğimiz zaman yeniden deneyebiliriz.") + '</p>' : ""; return; }
-  box.innerHTML = testHTML(x, [["i", t("Internet", "İnternet")], ["a", t("Cloud address and key", "Bulut adresi ve anahtar")], ["tb", t("The shared table sinif_kayit", "Ortak tablo sinif_kayit")], ["w", t("Writing rule (RLS)", "Yazma kuralı (RLS)")]], x.kaynak === "deneme" ? t("The practice table is ready. Only this device sees it. Now Part 4.", "Deneme tablosu hazır. Onu yalnız bu cihaz görür. Şimdi Bölüm 4.") : t("Connected. Now let's build our app in Part 4.", "Bağlandık. Şimdi Bölüm 4'te uygulamamızı kuralım."));
+  box.innerHTML = testHTML(x, [["i", t("Internet", "İnternet")], ["a", t("This browser", "Bu tarayıcı")], ["tb", t("The practice table", "Deneme tablosu")], ["w", t("Writing rule", "Yazma kuralı")]], x.kaynak === "deneme" ? t("The practice table is ready. Only this device sees it. Now Part 4.", "Deneme tablosu hazır. Onu yalnız bu cihaz görür. Şimdi Bölüm 4.") : t("Connected. Now let's build our app in Part 4.", "Bağlandık. Şimdi Bölüm 4'te uygulamamızı kuralım."));
   var ts = box.querySelector("[data-son]"); if (ts) ts.id = "testson";
 }
 function drawPTest(){
   var box = $("ptestbox"); if (!box) return;
   var x = T.ptest, n = tasN();
-  if (!x) { box.innerHTML = S.done.pbag ? '<p class="small">' + t("An earlier test was successful. We can test again at any time.", "Daha önceki deneme başarılıydı. İstediğimiz zaman yeniden deneyebiliriz.") + '</p>' : ""; return; }
+  if (!x) { box.innerHTML = S.done.ptestok ? '<p class="small">' + t("An earlier test was successful. We can test again at any time.", "Daha önceki deneme başarılıydı. İstediğimiz zaman yeniden deneyebiliriz.") + '</p>' : ""; return; }
   box.innerHTML = testHTML(x, [["i", t("Internet", "İnternet")], ["a", t("Project address and key", "Proje adresi ve anahtar")], ["tb", t("Our table " + n.ad + " and its columns", n.ad + " tablomuz ve sütunları")], ["w", t("Adding rule (RLS)", "Ekleme kuralı (RLS)")]], t("Connected to our own table. Now let's build our app in Part 4.", "Kendi tablomuza bağlandık. Şimdi Bölüm 4'te uygulamamızı kuralım."));
   var ts = box.querySelector("[data-son]"); if (ts) ts.id = "ptestson";
 }
@@ -1542,9 +1752,8 @@ function projeDene(){
     if (T.ptestNo !== my) return;
     ["i", "a", "tb", "w"].forEach(function(k){ if (Lx[k].d === "bekle") Lx[k] = {d:"?"}; });
     T.ptest.son = ok ? "ok" : "no";
-    if (ok) { S.done.pbag = 1; S.done.psql = 1; var cb = document.querySelector('input[data-done="psql"]'); if (cb) cb.checked = true; }
-    save(); drawPTest(); rTabs(); rKick(2); rKick(3);
-    var tk = $("t-pbag"); if (tk) tk.classList.toggle("dn", !!S.done.pbag);
+    if (ok) { S.done.ptestok = 1; ADIM_ID[2].concat(ADIM_ID[3]).forEach(function(id){ S.done[id] = 1; }); }
+    save(); drawPTest(); adimGuncelle();
     r4dur();
   }
   if (!d.ok) { Lx.tb = {d:"no", m:t("First let's finish our design in Part 2.", "Önce Bölüm 2'de tasarımımızı tamamlayalım.")}; bitir(false); return; }
@@ -1578,19 +1787,7 @@ function projeDene(){
 function benFb(){ if (!S.ben) return ""; var k = benKontrol(S.ben); return '<div class="fb ' + (k.ok ? "ok" : "no") + '">' + esc(k.ok ? t("Our nickname: ", "Takma adımız: ") + S.ben.trim() : k.m) + '</div>'; }
 function segBtn(act, v, cur, lab){ return '<button class="btn" data-act="' + act + '" data-v="' + v + '" aria-pressed="' + (String(cur) === String(v)) + '">' + lab + '</button>'; }
 function kartHTML(){
-  var a = aktifSinif(), k = a.kaynak, h = '<div class="bag" id="bag">';
-  h += '<div class="fld2"><label for="oda">' + t("Class code", "Sınıf kodu") + '</label><input class="tin mono" id="oda" maxlength="20" ' + KAP + ' value="' + esc(odaKodu()) + '"></div>';
-  if (k !== "deneme") {
-    var acik = k === "kendi" || !a.url || !a.anahtar || T.ayarAcik, uv = k === "kendi" ? S.kendi.url : (S.ogr.url || AY.url || ""), kv = k === "kendi" ? S.kendi.anahtar : (S.ogr.anahtar || AY.anahtar || "");
-    h += '<details class="ayr" data-k="ayr"' + (acik ? " open" : "") + '><summary>' + (k === "kendi" ? t("Our own Project URL and key", "Kendi Project URL'miz ve anahtarımız") : t("Cloud address and key", "Bulut adresi ve anahtar")) + (a.url ? ' <span class="small">· ' + esc(kisaUrl(a.url)) + '</span>' : '') + '</summary>' +
-      '<div class="fld2"><label for="url">Project URL</label><input class="tin mono" id="url" type="url" inputmode="url" ' + KAP + ' placeholder="https://abcdefghijklmnop.supabase.co" value="' + esc(uv) + '"></div>' +
-      '<div class="fld2"><label for="key">Publishable key</label><input class="tin mono" id="key" ' + KAP + ' placeholder="sb_publishable_…" value="' + esc(kv) + '"></div>' +
-      '<div id="keyuyari">' + (T.keyUyari ? '<div class="warn">' + esc(T.keyUyari) + '</div>' : '') + '</div>' +
-      '<p class="small">' + t("The publishable key starts with sb_publishable_. It is meant to be public: it sits inside the page and anyone can see it. What protects the data is the rule of the table (RLS). The secret key (sb_secret_ or service_role) skips the rules; it never goes into a browser or into code.", "Publishable key sb_publishable_ ile başlar. Herkese açık olması için yapılmıştır: sayfanın içinde durur, herkes görebilir. Veriyi koruyan, tablonun kuralıdır (RLS). Gizli anahtar (sb_secret_ ya da service_role) kuralları atlar; tarayıcıya ve koda asla yazılmaz.") + '</p>' +
-      (k === "ogretmen" && (S.ogr.url || S.ogr.anahtar) && (AY.url || AY.anahtar) ? '<div class="row"><button class="btn sm" data-act="ogrsifirla">' + ico("reset", 16) + t("Back to the teacher's setting", "Öğretmenin ayarına dön") + '</button></div>' : '') + '</details>';
-  }
-  h += '<div class="row"><button class="btn run" data-act="dene">' + ico("plug", 20) + t("Test the connection", "Bağlantıyı dene") + '</button></div><div id="testbox" aria-live="polite"></div></div>';
-  return h;
+  return '<div class="bag" id="bag"><div class="row"><button class="btn run" data-act="dene">' + ico("plug", 20) + t("Test the connection", "Bağlantıyı dene") + '</button></div><div id="testbox" aria-live="polite"></div></div>';
 }
 function baglantiDene(){
   var a = aktifSinif(), Lx = {i:{d:"bekle"}, a:{d:"bekle"}, tb:{d:"bekle"}, w:{d:"bekle"}}, my = {};
@@ -1600,14 +1797,9 @@ function baglantiDene(){
     ["i", "a", "tb", "w"].forEach(function(k){ if (Lx[k].d === "bekle") Lx[k] = {d:"?"}; });
     T.test.son = ok ? "ok" : "no";
     if (ok) S.done.b1bag = 1;
-    save(); drawTest(); rTabs(); rKick(3); rKick(8); var tk = $("t-b1bag"); if (tk) tk.classList.toggle("dn", !!S.done.b1bag);
-    if (ok) { panoSifirla(); if (T.panoGorunur) panoYokla(); }
+    save(); drawTest(); rTabs(); rKick(3); var tk = $("t-b1bag"); if (tk) tk.classList.toggle("dn", !!S.done.b1bag);
   }
-  if (a.kaynak !== "deneme") {
-    if (navigator.onLine === false) { Lx.i = {d:"no", m:t("There is no internet connection. Let's check the Wi-Fi.", "İnternet bağlantısı yok. Wi-Fi'ye bakalım.")}; bitir(false); return; }
-    var uk = urlKontrol(a.url), kt = anahtarTuru(a.anahtar);
-    if (uk || kt === "bos" || kt === "gizli") { Lx.i = {d:"?"}; Lx.a = {d:"no", m:uk || (kt === "gizli" ? t("This is a secret key. It never goes into a browser.", "Bu gizli bir anahtar. Tarayıcıya asla yazılmaz.") : t("The publishable key is missing.", "Publishable key eksik."))}; bitir(false); return; }
-  } else Lx.i = {d:"ok", m:t("Practice: the internet is not used.", "Deneme: internet kullanılmıyor.")};
+  Lx.i = {d:"ok", m:t("Practice: the internet is not used.", "Deneme: internet kullanılmıyor.")};
   gonder({yontem:"GET", tablo:"sinif_kayit", sorgu:"select=id&limit=1", is:"test"}, "test").then(function(s1){
     if (T.testNo !== my) return;
     if (s1.durum === 200 && Array.isArray(s1.govde)) {
@@ -1629,215 +1821,6 @@ function baglantiDene(){
     bitir(false);
   });
 }
-/* ---------- part 2: the class board ---------- */
-var P2 = [["Yes, within a few seconds.", "Evet, birkaç saniye içinde görünür."], ["Only if our friend reloads the page.", "Yalnız arkadaşımız sayfayı yenilerse görünür."], ["No, never: like in Part 6 of page 1.", "Hayır, görünmez: 1. sayfanın Bölüm 6'sındaki gibi."]];
-function rPano(){
-  var h = '<h3 class="alt3">' + t("1. The class board: our first message", "1. Sınıfın panosu: ilk mesajımız") + '</h3>';
-  h += '<p class="lead">' + t("We write a message and send it to the cloud. The message becomes a new row in the table sinif_kayit.", "Bir mesaj yazıp buluta gönderiyoruz. Mesaj, bulut veritabanındaki sinif_kayit tablosuna yeni bir satır olarak eklenir.") + '</p>';
-  var shown = S.pred.b2 != null && S.done.b2gonder;
-  var body = '<p>' + t("Let's write a short message (at most 140 characters). Before we send it, a guess:", "Kısa bir mesaj yazalım (en çok 140 karakter). Göndermeden önce bir tahmin:") + '</p>' +
-    predHTML("b2", t("What will happen, do you think? Will it appear on our friend's screen?", "Ne olacak sence? Arkadaşımızın ekranında görünecek mi?"), P2, 0, shown) +
-    '<p class="small" id="b2ben">' + (benGecerli() ? t("We send as: ", "Gönderen: ") + '<b>' + esc(S.ben.trim()) + '</b>' : t("We have no nickname yet. Let's write one in Part 3 (Teacher's cloud).", "Henüz takma adımız yok. Bölüm 3'te (Öğretmen bulutu) yazalım.")) + '</p>' +
-    '<div class="inl"><label class="sr" for="msg">' + t("Message", "Mesaj") + '</label><input class="tin" id="msg" maxlength="140" autocomplete="off" placeholder="' + t("Hello from 9A!", "9A'dan merhaba!") + '"><button class="btn run" data-act="gonder" id="gonderb">' + ico("send", 18) + t("Send", "Gönder") + '</button></div>' +
-    '<div id="fb-b2" aria-live="polite">' + (T.b2fb ? '<div class="fb ' + T.b2fb.k + '">' + T.b2fb.h + '</div>' : '') + '</div>';
-  h += tkBox("b2gonder", t("Task 1", "Görev 1"), t("Our message in the cloud", "Bulutta mesajımız"), body);
-  h += '<div class="panoh"><h3>' + t("The class board", "Sınıfın panosu") + '</h3><span class="say" id="panosay" aria-live="polite"></span><button class="btn" data-act="yans">' + ico("screen", 18) + t("Big screen", "Büyük ekran") + '</button></div><p class="small" id="panodurum"></p><div class="pano" id="pano"></div>';
-  if (shown) h += '<div class="note" id="b2ders"><b>' + t("What happened?", "Ne oldu?") + '</b> ' + t("We all write to the same table and read from the same table. Our page asks the cloud every 3 seconds: are there new rows? When a new row comes, it goes on the board. Nobody's tablet sends anything to another tablet; everything goes through the cloud.", "Hepimiz aynı tabloya yazıyor ve aynı tablodan okuyoruz. Sayfamız her 3 saniyede bir buluta 'yeni satır var mı?' diye soruyor; yeni satır gelince panoya ekliyor. Hiçbir tablet başka bir tablete bir şey göndermiyor; her şey buluttan geçiyor.") + '</div>';
-  h += '<h3>' + t("Where did our message go?", "Mesajımız nereye gitti?") + '</h3><div id="serit"></div>';
-  $("b8a").innerHTML = h; T.panoSig = ""; drawPano(); gozleKur();
-}
-function metinOf(r){ return r && r.veri && typeof r.veri === "object" && r.veri.metin != null ? String(r.veri.metin) : ""; }
-function bizMi(r){ return !!T.bizim[r.id] || (benGecerli() && r.takma_ad === S.ben.trim()); }
-function kartMsg(r){ var yeni = T.yeniler[r.id] && Date.now() - T.yeniler[r.id] < 2600; return '<div class="msg' + (bizMi(r) ? " biz" : "") + (yeni ? " yeni" : "") + '" data-id="' + r.id + '"><div class="mh"><b>' + esc(r.takma_ad) + '</b><span class="zm">' + saatYaz(r.olusturma) + '</span></div><p>' + esc(metinOf(r)) + '</p></div>'; }
-function drawPano(){
-  var list = T.pano, sig = list.map(function(r){ return r.id + (T.yeniler[r.id] && Date.now() - T.yeniler[r.id] < 2600 ? "y" : ""); }).join(",") + "|" + (T.panoHata ? T.panoHata.m : "") + "|" + S.lang + "|" + (T.panoZaman ? 1 : 0) + "|" + T.yans;
-  var cards = list.length ? list.map(kartMsg).join("") : '<p class="idle">' + (T.panoZaman && !T.panoHata ? t("No messages yet with this class code. Let's send the first one.", "Bu sınıf kodunda henüz mesaj yok. İlkini biz gönderelim.") : T.panoHata ? "" : t("Asking the cloud…", "Buluta soruyoruz…")) + '</p>';
-  var n = list.length, say = n + " " + t(n === 1 ? "message" : "messages", "mesaj");
-  var ps = $("pano"); if (ps && sig !== T.panoSig) ps.innerHTML = cards;
-  var sy = $("panosay"); if (sy) sy.textContent = say;
-  var pd = $("panodurum");
-  if (pd) pd.innerHTML = T.panoHata ? '<span class="fb no" style="display:block">' + t("The board could not be read: ", "Pano okunamadı: ") + hataHTML(T.panoHata) + '</span>' : esc(t("Class code: ", "Sınıf kodu: ") + odaKodu() + (T.panoZaman ? t(" · last asked at ", " · buluta son soru ") + saatYaz(new Date(T.panoZaman).toISOString(), true) : "") + t(" · we ask every 3 seconds", " · 3 saniyede bir soruyoruz") + (aktifSinif().kaynak === "deneme" ? t(" · practice: only this device", " · deneme: yalnız bu cihaz") : ""));
-  var yb = $("yansbox");
-  if (T.yans) { if (sig !== T.panoSig || !yb.firstChild) yb.innerHTML = '<div class="yans" role="dialog" aria-modal="true" aria-label="' + t("Class board, big screen", "Sınıfın panosu, büyük ekran") + '"><div class="yh"><b>' + t("Class board", "Sınıfın panosu") + '</b><span>' + esc(t("class code ", "sınıf kodu ") + odaKodu() + " · " + say) + '</span><span class="sp"></span><button class="btn" data-act="yanskapat">' + ico("x", 18) + t("Close", "Kapat") + '</button></div><div class="pano">' + cards + '</div></div>'; }
-  else if (yb.firstChild) yb.innerHTML = "";
-  document.body.classList.toggle("kilit", !!T.yans);
-  T.panoSig = sig; drawSerit();
-}
-function drawSerit(){
-  var box = $("serit"); if (!box) return;
-  var biz = T.pano.filter(bizMi)[0], dig = T.pano.filter(function(r){ return !bizMi(r); })[0];
-  var h = '<div class="devs"><div class="dev"><div class="scr"><b>' + t("Our screen", "Bizim ekran") + '</b><div>' + esc(biz ? metinOf(biz) : "–") + '</div></div><div class="cap">' + esc(benGecerli() ? S.ben.trim() : "?") + '</div></div>' +
-    '<div class="wire" id="w1"><span class="pkt"></span></div><div class="srv wood"><b>' + t("Cloud", "Bulut") + '</b><div class="scr"><div>sinif_kayit</div><div>' + T.pano.length + ' ' + t("rows", "satır") + '</div></div></div><div class="wire" id="w2"><span class="pkt"></span></div>' +
-    '<div class="dev"><div class="scr"><b>' + t("Our friends' screens", "Arkadaşlarımızın ekranı") + '</b><div>' + esc(dig ? dig.takma_ad + ": " + metinOf(dig) : "–") + '</div></div><div class="cap">' + t("the same table", "aynı tablo") + '</div></div></div>';
-  if (box.innerHTML !== h) box.innerHTML = h;
-}
-function pkt(id){ var w = $(id); if (!w || !moving()) return; var p = w.querySelector(".pkt"); p.classList.remove("go"); void p.offsetWidth; p.classList.add("go"); }
-function panoSifirla(){ T.pano = []; T.sonId = 0; T.panoAnahtar = ""; T.panoHata = null; T.panoZaman = 0; T.yeniler = {}; T.hataSay = 0; drawPano(); }
-function panoEkle(rows, yeniIsaretle){
-  var var0 = {}, gelen = 0; T.pano.forEach(function(r){ var0[r.id] = 1; });
-  rows.forEach(function(r){ if (!r || var0[r.id] || r.tablo !== "mesaj") return; var0[r.id] = 1; T.pano.push(r); if (yeniIsaretle && !bizMi(r)) { T.yeniler[r.id] = Date.now(); gelen++; } if (r.id > T.sonId && !T.bizim[r.id]) {} });
-  T.pano.sort(function(a, b){ return b.id - a.id; });
-  if (T.pano.length > 60) T.pano.length = 60;
-  return gelen;
-}
-function panoYokla(){
-  if (T.panoMesgul) return;
-  var a = aktifSinif(), oda = odaKodu();
-  if (a.kaynak !== "deneme" && (!a.url || !a.anahtar)) { T.panoHata = hataAcikla({ayarYok:true}, S.lang); drawPano(); return; }
-  if (oda.length < 3) { T.panoHata = {m:t("The class code must have at least 3 characters.", "Sınıf kodu en az 3 karakter olmalı."), ipucu:"", orijinal:""}; drawPano(); return; }
-  var anahtar = a.kaynak + "|" + a.url + "|" + oda;
-  if (T.panoAnahtar !== anahtar) { T.pano = []; T.sonId = 0; T.yeniler = {}; T.panoAnahtar = anahtar; T.panoZaman = 0; }
-  var q = ["select=*", "oda=eq." + encodeURIComponent(oda), "tablo=eq.mesaj"], ilk = !T.sonId && !T.panoZaman;
-  if (T.sonId) q.push("id=gt." + T.sonId, "order=id.asc", "limit=50"); else q.push("order=id.desc", "limit=50");
-  T.panoMesgul = true;
-  gonder({yontem:"GET", tablo:"sinif_kayit", sorgu:q.join("&"), is:"pano"}, "pano").then(function(s){
-    T.panoMesgul = false;
-    if (T.panoAnahtar !== anahtar) return;
-    T.panoZaman = Date.now();
-    if (s.durum === 200 && Array.isArray(s.govde)) {
-      T.panoHata = null; T.hataSay = 0;
-      var gelen = panoEkle(s.govde, !ilk);
-      s.govde.forEach(function(r){ if (r.id > T.sonId) T.sonId = r.id; });
-      if (gelen) pkt("w2");
-    } else { T.panoHata = hataAcikla(s, S.lang, navigator.onLine); T.hataSay++; }
-    drawPano();
-  });
-}
-function mesajGonder(){
-  var fbx = function(k, html){ T.b2fb = {k:k, h:html}; var b = $("fb-b2"); if (b) b.innerHTML = '<div class="fb ' + k + '">' + html + '</div>'; };
-  if (S.pred.b2 == null) { fbx("info", esc(t("First our guess: what will happen?", "Önce tahminimiz: ne olacak?"))); var pe = $("pred-b2"); if (pe) { pe.classList.remove("shake"); void pe.offsetWidth; pe.classList.add("shake"); pe.scrollIntoView({block:"nearest"}); } return; }
-  var bk = benKontrol(S.ben); if (!bk.ok) { fbx("no", esc(t("First a nickname in Part 3 (Teacher's cloud): ", "Önce Bölüm 3'te (Öğretmen bulutu) takma ad: ") + bk.m)); return; }
-  var el = $("msg"), m = el ? el.value.trim() : "";
-  if (!m) { fbx("info", esc(t("Let's write a message first.", "Önce bir mesaj yazalım."))); if (el) el.focus(); return; }
-  if (m.length > 140) { fbx("no", esc(t("At most 140 characters.", "En çok 140 karakter."))); return; }
-  var u = uygunMu(m, S.lang); if (!u.ok) { fbx("no", esc(u.m)); return; }
-  if (Date.now() - T.sonGonder < 2000) { fbx("info", esc(t("Too fast: one message every 2 seconds.", "Çok hızlı: iki saniyede bir mesaj."))); return; }
-  if (aktifSinif().kaynak !== "deneme" && odaKodu().length < 3) { fbx("no", esc(t("The class code must have at least 3 characters.", "Sınıf kodu en az 3 karakter olmalı."))); return; }
-  T.sonGonder = Date.now();
-  var b = $("gonderb"); if (b) b.disabled = true;
-  var istek = {yontem:"POST", tablo:"sinif_kayit", govde:{oda:odaKodu(), takma_ad:S.ben.trim(), tablo:"mesaj", veri:{metin:m}}, tercih:"return=representation", is:"mesaj"};
-  var a = aktifSinif();
-  gonder(istek, "mesaj").then(function(s){
-    if (b) b.disabled = false;
-    if (s.durum === 201 && Array.isArray(s.govde) && s.govde[0]) {
-      var row = s.govde[0]; T.bizim[row.id] = 1; panoEkle([row], false);
-      var first = !S.done.b2gonder;
-      S.done.b2gonder = 1; S.sonEkle = {istek:istek, sonuc:{durum:s.durum, govde:s.govde, deneme:s.deneme}, ayar:{url:a.url, anahtar:a.anahtar, kaynak:a.kaynak}};
-      T.b2fb = {k:"ok", h:esc(t("Sent. It is now a row in the cloud table. Let's look at the board: whose messages are arriving?", "Gönderildi. Artık bulut tablosunda bir satır. Panoya bakalım: kimlerin mesajları geliyor?"))};
-      save(); rPano(); rTabs(); rKick(8); rPerde();
-      pkt("w1");
-      if (first) { var d2 = $("pano"); if (d2) d2.scrollIntoView({block:"nearest", behavior:moving() ? "smooth" : "auto"}); }
-    } else { var x = hataAcikla(s, S.lang, navigator.onLine); fbx("no", hataHTML(x)); }
-  });
-}
-/* ---------- part 3 ---------- */
-var P33 = [["It is deleted.", "Silinir."], ["The database does not allow it.", "Veritabanı izin vermez."], ["The whole table is deleted.", "Bütün tablo silinir."]];
-function rPerde(){
-  var h = '<h3 class="alt3">' + t("2. Under the hood: the request and the SQL", "2. Perde arkası: istek ve SQL") + '</h3>';
-  h += '<p class="lead">' + (S.lang === "tr" ? "Gönder'e basınca sayfamız buluta bir " + term("request", "istek") + " gönderdi. Supabase bu isteği bir SQL komutuna çevirip veritabanında çalıştırdı. Bu adres düzenine REST API denir: her tablonun bir adresi vardır, örneğin <code>/rest/v1/sinif_kayit</code>. İsteğin türü ne yapılacağını söyler: POST ekler, GET okur, DELETE siler." : "When we pressed Send, our page sent a " + term("request", "istek") + " to the cloud. Supabase turned it into an SQL command and ran it in the database. This way of using addresses is called a REST API: every table has an address, for example <code>/rest/v1/sinif_kayit</code>. The kind of request says what to do: POST adds, GET reads, DELETE deletes.") + '</p>';
-  h += '<h3>' + t("1. When we sent our message", "1. Mesajımızı gönderirken") + '</h3>' + istekPanel(S.sonEkle, t("First let's send a message to the board above. Then our request appears here.", "Önce yukarıdaki panoya bir mesaj gönderelim. Sonra isteğimiz burada görünür."));
-  h += '<dl class="parts"><dt>apikey</dt><dd>' + t("the publishable key of the project. It is public; we shorten it on the screen. The secret key (sb_secret_ or service_role) is different: it skips the rules, so it never goes into a browser or into code.", "projenin herkese açık anahtarı (publishable key). Gizli değil; ekranda kısaltıyoruz. Gizli anahtar (sb_secret_ ya da service_role) başkadır: kuralları atlar, bu yüzden tarayıcıya ve koda asla yazılmaz.") + '</dd><dt>Content-Type</dt><dd>' + t("the body is JSON: data written as name: value pairs inside { }.", "gövde JSON biçiminde: veriyi { } içinde ad: değer çiftleriyle yazma biçimi.") + '</dd><dt>Prefer</dt><dd>' + t("return=representation: send the new row back to us, with its id and time.", "return=representation: eklenen satırı, id'si ve saatiyle bize geri gönder.") + '</dd><dt>veri</dt><dd>' + t("a jsonb column. Every app keeps its own fields here: metin, puan, secim…", "bir jsonb sütunu. Her uygulama kendi alanlarını burada tutar: metin, puan, secim…") + '</dd></dl>';
-  h += '<h3>' + t("2. When the board reads", "2. Pano okurken") + '</h3>' + istekPanel(T.sonPanoTam, t("The board has not read yet. Let's look at the board above once.", "Pano henüz okumadı. Yukarıdaki panoya bir kez bakalım."));
-  if (T.sonPanoTam) h += anatomi(T.sonPanoTam.istek.sorgu) + '<p class="small">' + t("eq means equal, gt means greater than, desc means from big to small. After the first read, the board asks only for the new rows every 3 seconds: ", "eq eşittir, gt büyüktür, desc büyükten küçüğe demek. Pano ilk okumadan sonra her 3 saniyede bir yalnız yeni satırları soruyor: ") + '<code>id=gt.' + esc(String(T.sonId || "57")) + '</code> → <code>WHERE id &gt; ' + esc(String(T.sonId || "57")) + '</code></p>';
-  h += '<h3>' + t("3. Our own query", "3. Kendi sorgumuz") + '</h3><p>' + t("We choose with the buttons; the page builds the address after the question mark and the matching SQL.", "Düğmelerle seçiyoruz; sayfa soru işaretinden sonraki adresi ve ona denk gelen SQL'i kuruyor.") + '</p>';
-  h += tkBox("g31", t("Task 1", "Görev 1"), t("Only our messages, newest first", "Yalnız bizim mesajlarımız, en yeni üstte"), '<p>' + t("Who: Only me. Order: Newest first. Then Send the query.", "Kim: Yalnız ben. Sıra: En yeni üstte. Sonra Sorguyu gönder.") + '</p>');
-  h += tkBox("g32", t("Task 2", "Görev 2"), t("The 3 oldest messages", "En eski 3 mesaj"), '<p>' + t("Who: Everyone. Order: Oldest first. How many: 3.", "Kim: Herkes. Sıra: En eski üstte. Kaç satır: 3.") + '</p>');
-  h += '<div id="f3"></div>';
-  var p33 = S.pred.g33, sh = p33 != null && S.done.g33;
-  h += tkBox("g33", t("Task 3", "Görev 3"), t("Can we delete someone else's message?", "Başkasının mesajını silebilir miyiz?"), '<p>' + t("The key is in our page; anyone can see it. Let's try: in the result table above, we press Delete next to a message of someone else.", "Anahtar sayfamızın içinde; herkes görebilir. Deneyelim: yukarıdaki sonuç tablosunda başkasına ait bir mesajın yanındaki Sil düğmesine basıyoruz.") + '</p>' + predHTML("g33", t("What will happen, do you think?", "Ne olacak sence?"), P33, 1, sh) + '<div id="silsonuc"></div>');
-  h += '<details class="ek" data-k="el"' + (T.elAcik ? " open" : "") + '><summary>' + t("Extra task", "Ek görev") + ' · ' + t("we write the address ourselves", "adresi kendimiz yazıyoruz") + '</summary><p>' + t("We write the part after the question mark by hand. Examples: ", "Soru işaretinden sonraki kısmı elle yazıyoruz. Örnekler: ") + '<code>select=takma_ad,olusturma&amp;order=takma_ad.asc</code> · <code>select=*&amp;takma_ad=eq.' + esc(benGecerli() ? S.ben.trim() : "Mavi Kartal 42") + '</code></p><div class="inl"><label class="sr" for="f3el">' + t("Query", "Sorgu") + '</label><input class="tin mono" id="f3el" ' + KAP + ' value="' + esc(T.elDeger != null ? T.elDeger : "select=takma_ad,olusturma&order=takma_ad.asc&limit=5") + '"><button class="btn go" data-act="elgonder">' + ico("send", 18) + t("Send", "Gönder") + '</button></div><div id="elsonuc"></div></details>';
-  $("b8b").innerHTML = h; drawF3(); drawSil(); drawEl();
-}
-function f3Sorgu(){
-  var f = S.f3, q = ["select=*", "oda=eq." + encodeURIComponent(odaKodu()), "tablo=eq.mesaj"];
-  if (f.kim === "ben") q.push("takma_ad=eq." + encodeURIComponent(benGecerli() ? S.ben.trim() : ""));
-  if (f.bugun) { var g = new Date(); g.setHours(0, 0, 0, 0); q.push("olusturma=gte." + encodeURIComponent(g.toISOString())); }
-  q.push("order=" + ({yeni:"id.desc", eski:"id.asc", ad:"takma_ad.asc"})[f.sira], "limit=" + f.sinir);
-  return q.join("&");
-}
-function sonucTablo(rows, silBtn){
-  var h = '<div class="icard"><div class="ic-h"><span class="tn">sinif_kayit</span><span class="cnt">' + rows.length + " " + t("rows", "satır") + '</span></div><div class="tw"><table class="dt"><thead><tr><th>id</th><th>takma_ad</th><th>veri</th><th>olusturma</th>' + (silBtn ? '<th></th>' : '') + '</tr></thead><tbody>';
-  if (!rows.length) h += '<tr><td class="empty" colspan="' + (silBtn ? 5 : 4) + '">' + t("No rows came. The condition matched no row.", "Hiç satır gelmedi. Koşula uyan satır yok.") + '</td></tr>';
-  rows.forEach(function(r){ var biz = r.takma_ad != null && bizMi(r); h += '<tr' + (biz ? ' class="biz"' : '') + '><td class="n">' + esc(r.id == null ? "" : r.id) + '</td><td>' + esc(r.takma_ad == null ? "" : r.takma_ad) + '</td><td class="vj">' + esc(r.veri == null ? "" : JSON.stringify(r.veri)) + '</td><td>' + esc(r.olusturma ? saatYaz(r.olusturma, true) : "") + '</td>' + (silBtn ? '<td><button class="btn" data-act="sil" data-id="' + esc(r.id) + '">' + ico("trash", 16) + t("Delete", "Sil") + '</button></td>' : '') + '</tr>'; });
-  return h + '</tbody></table></div></div>';
-}
-function drawF3(){
-  var box = $("f3"); if (!box) return;
-  var f = S.f3, q = f3Sorgu(), istek = {yontem:"GET", tablo:"sinif_kayit", sorgu:q};
-  var h = '<div class="frm"><div class="fld2"><span class="flab">' + t("Who?", "Kim?") + '</span><div class="seg">' + segBtn("f3kim", "herkes", f.kim, t("Everyone", "Herkes")) + segBtn("f3kim", "ben", f.kim, t("Only me", "Yalnız ben")) + '</div></div>' +
-    '<div class="fld2"><span class="flab">' + t("Order", "Sıra") + '</span><div class="seg">' + segBtn("f3sira", "yeni", f.sira, t("Newest first", "En yeni üstte")) + segBtn("f3sira", "eski", f.sira, t("Oldest first", "En eski üstte")) + segBtn("f3sira", "ad", f.sira, t("By nickname, A→Z", "Takma ada göre A→Z")) + '</div></div>' +
-    '<div class="fld2"><span class="flab">' + t("How many?", "Kaç satır?") + '</span><div class="seg">' + [3, 5, 10, 20].map(function(n){ return segBtn("f3sinir", n, f.sinir, String(n)); }).join("") + '</div></div>' +
-    '<div class="fld2"><span class="flab">' + t("Day", "Gün") + '</span><label class="cb"><input type="checkbox" id="f3bugun"' + (f.bugun ? " checked" : "") + '>' + t("Only today", "Yalnız bugün") + '</label></div></div>';
-  h += '<div class="lab">' + t("The address after /rest/v1/sinif_kayit", "/rest/v1/sinif_kayit adresinden sonrası") + '</div>' + anatomi(q);
-  h += '<div class="lab">SQL</div><pre class="code sql">' + esc(sqlKarsiligi(istek)) + '</pre>';
-  if (f.kim === "ben" && !benGecerli()) h += '<p class="fb info">' + t("We have no nickname yet: Part 3 (Teacher's cloud).", "Henüz takma adımız yok: Bölüm 3 (Öğretmen bulutu).") + '</p>';
-  h += '<div class="row"><button class="btn run" data-act="f3gonder"' + (T.f3bekle ? " disabled" : "") + '>' + ico("send", 18) + t("Send the query", "Sorguyu gönder") + '</button></div><div id="f3sonuc" aria-live="polite">';
-  var r = T.f3sonuc;
-  if (r) {
-    if (r.sonuc.durum === 200 && Array.isArray(r.sonuc.govde)) h += '<p class="small">' + t("Answer: ", "Cevap: ") + r.sonuc.durum + ' OK · ' + r.sonuc.govde.length + ' ' + t("rows", "satır") + '</p>' + sonucTablo(r.sonuc.govde, S.pred.g33 != null);
-    else h += '<div class="fb no">' + hataHTML(hataAcikla(r.sonuc, S.lang, navigator.onLine)) + '</div>';
-  }
-  h += '</div>';
-  box.innerHTML = h;
-}
-function f3Gonder(){
-  var q = f3Sorgu(), istek = {yontem:"GET", tablo:"sinif_kayit", sorgu:q, is:"f3"}, f = JSON.parse(JSON.stringify(S.f3));
-  T.f3bekle = true; drawF3();
-  gonder(istek, "f3").then(function(s){
-    T.f3bekle = false; T.f3sonuc = {istek:istek, sonuc:s};
-    if (s.durum === 200) {
-      if (f.kim === "ben" && f.sira === "yeni" && benGecerli()) S.done.g31 = 1;
-      if (f.kim === "herkes" && f.sira === "eski" && Number(f.sinir) === 3) S.done.g32 = 1;
-      save(); rTabs(); rKick(8);
-      ["g31", "g32"].forEach(function(id){ var el = $("t-" + id); if (el && S.done[id] && !el.classList.contains("dn")) { el.classList.add("dn"); el.querySelector(".tk-h").insertAdjacentHTML("beforeend", '<span class="ic">' + ico("check", 22) + '</span>'); } });
-    }
-    drawF3();
-  });
-}
-function silDene(id){
-  if (S.pred.g33 == null) { var pe = $("pred-g33"); if (pe) { pe.classList.remove("shake"); void pe.offsetWidth; pe.classList.add("shake"); pe.scrollIntoView({block:"nearest"}); } return; }
-  var a = aktifSinif(), istek = {yontem:"DELETE", tablo:"sinif_kayit", sorgu:"id=eq." + id + "&oda=eq." + encodeURIComponent(odaKodu()), tercih:"return=representation", is:"sil"};
-  T.silSonuc = {bekle:true}; drawSil();
-  gonder(istek, "sil").then(function(s){
-    T.silSonuc = {istek:istek, sonuc:s, ayar:{url:a.url, anahtar:a.anahtar, kaynak:a.kaynak}, id:id};
-    var silindi = s.durum >= 200 && s.durum < 300 && Array.isArray(s.govde) && s.govde.length;
-    if (silindi) { T.pano = T.pano.filter(function(r){ return String(r.id) !== String(id); }); if (T.f3sonuc && Array.isArray(T.f3sonuc.sonuc.govde)) T.f3sonuc.sonuc.govde = T.f3sonuc.sonuc.govde.filter(function(r){ return String(r.id) !== String(id); }); }
-    var ilk = !S.done.g33; S.done.g33 = 1; save(); rTabs(); rKick(8);
-    var el = $("t-g33"); if (el && ilk) { el.outerHTML = tkBox("g33", t("Task 3", "Görev 3"), t("Can we delete someone else's message?", "Başkasının mesajını silebilir miyiz?"), '<p>' + t("The key is in our page; anyone can see it. Let's try: in the result table above, we press Delete next to a message of someone else.", "Anahtar sayfamızın içinde; herkes görebilir. Deneyelim: yukarıdaki sonuç tablosunda başkasına ait bir mesajın yanındaki Sil düğmesine basıyoruz.") + '</p>' + predHTML("g33", t("What will happen, do you think?", "Ne olacak sence?"), P33, 1, true) + '<div id="silsonuc"></div>'); }
-    drawF3(); drawSil(); drawPano();
-    var ss = $("silsonuc"); if (ss) ss.scrollIntoView({block:"nearest", behavior:moving() ? "smooth" : "auto"});
-  });
-}
-function drawSil(){
-  var box = $("silsonuc"); if (!box) return;
-  var r = T.silSonuc; if (!r) { box.innerHTML = ""; return; }
-  if (r.bekle) { box.innerHTML = '<p class="idle">' + t("Sending…", "Gönderiliyor…") + '</p>'; return; }
-  var s = r.sonuc, ok = s.durum >= 200 && s.durum < 300, n = ok && Array.isArray(s.govde) ? s.govde.length : 0, h = istekPanel(r, "");
-  if (ok && n) h += '<p class="fb ok">' + t("Deleted: in this project the table has a delete rule. The owner of the table decides the rules.", "Silindi: bu projede tablonun bir silme kuralı var. Kuralları tablonun sahibi koyar.") + '</p>';
-  else if (ok) h += '<p class="fb info">' + t("Nothing was deleted: the request was accepted, but the rule matched no row.", "Hiçbir şey silinmedi: istek kabul edildi ama kural hiçbir satıra uymadı.") + '</p>';
-  else { var x = hataAcikla(s, S.lang, navigator.onLine); h += '<div class="stamp red' + (moving() ? " thump" : "") + '">' + t("NOT ALLOWED", "İZİN YOK") + '</div><div class="fb no">' + hataHTML(x) + '</div>'; }
-  h += '<p class="note"><b>' + t("What did we learn?", "Ne öğrendik?") + '</b> ' + t("Our key is public: it is inside the page and anyone can see it. What protects the data is the rule at the door of the table: anyone who comes with this key may only read and add (RLS and permissions). Nobody can delete or change someone else's row.", "Anahtarımız herkese açık: sayfanın içinde duruyor, herkes görebilir. Veriyi koruyan, tablonun kapısındaki kural: bu anahtarla gelen herkes yalnız okuyabilir ve ekleyebilir (RLS ve izinler). Kimse başkasının satırını silemez, değiştiremez.") + '</p>';
-  box.innerHTML = h;
-}
-function drawEl(){
-  var box = $("elsonuc"); if (!box) return;
-  var r = T.elSonuc; if (!r) { box.innerHTML = ""; return; }
-  if (r.bekle) { box.innerHTML = '<p class="idle">' + t("Sending…", "Gönderiliyor…") + '</p>'; return; }
-  var s = r.sonuc, h = '<div class="lab">SQL</div><pre class="code sql">' + esc(sqlKarsiligi(r.istek)) + '</pre>';
-  if (s.durum === 200 && Array.isArray(s.govde)) h += sonucTablo(s.govde, false);
-  else h += '<div class="fb no">' + hataHTML(hataAcikla(s, S.lang, navigator.onLine)) + '</div>';
-  box.innerHTML = h;
-}
-function elGonder(){
-  var el = $("f3el"), v = el ? el.value.trim().replace(/^\?/, "") : "";
-  T.elDeger = el ? el.value : "";
-  if (!v) return;
-  if (v.length > 400 || /[#\s]/.test(v)) { T.elSonuc = {istek:{yontem:"GET", tablo:"sinif_kayit", sorgu:v}, sonuc:{yerel:t("Let's write it without spaces and without #. For a space we write %20.", "Boşluksuz ve # olmadan yazalım. Boşluk yerine %20 yazarız.")}}; drawEl(); return; }
-  var istek = {yontem:"GET", tablo:"sinif_kayit", sorgu:v, is:"el"};
-  T.elSonuc = {bekle:true}; drawEl();
-  gonder(istek, "el").then(function(s){ T.elSonuc = {istek:istek, sonuc:s}; if (s.durum === 200) { S.done.g3el = 1; save(); } drawEl(); });
-}
-
 /* ---------- part 4: our app ---------- */
 function uygVarsayilan(){ var d = TD(); return d.ok ? uygulamaUret(d.n, S.lang) : null; }
 function kod(){ return S.uyg.kod || uygVarsayilan() || {html:"", css:"", js:""}; }
@@ -1874,8 +1857,7 @@ var P41 = [["Only into this tablet", "Yalnız bu tablete"], ["Into our table in 
 function baglantiSatiri(){
   var a = aktifUyg(), n = tasN();
   if (a.kaynak === "kendi") return (a.url ? t("Our project: ", "Projemiz: ") + kisaUrl(a.url) : t("Our project: no Project URL yet (Part 3)", "Projemiz: henüz Project URL yok (Bölüm 3)")) + " · " + t("table ", "tablo ") + n.ad;
-  if (a.kaynak === "deneme") return t("Practice: only this device · table ", "Deneme: yalnız bu cihaz · tablo ") + n.ad;
-  return t("Teacher's cloud · class code ", "Öğretmen bulutu · sınıf kodu ") + odaKodu() + " · " + t("table ", "tablo ") + n.ad + (benGecerli() ? " · " + S.ben.trim() : t(" · no nickname yet (Part 3)", " · henüz takma ad yok (Bölüm 3)"));
+  return t("Practice: only this device · table ", "Deneme: yalnız bu cihaz · tablo ") + n.ad;
 }
 function u4durumHTML(){
   var h = '<p class="baglanti">' + ico("cloud", 18) + '<span>' + esc(baglantiSatiri()) + '</span></p>';
@@ -1932,8 +1914,7 @@ function drawU4(){
 function ahaMetni(){
   var n = tasN(), a = aktifUyg();
   if (a.kaynak === "deneme") return esc(t("We are in practice mode: the row stays only in this browser.", "Deneme modundayız: satır yalnız bu tarayıcıda kalıyor."));
-  if (a.kaynak === "ogretmen") return esc(t("Our row is now in the shared table sinif_kayit in the teacher's cloud, with tablo = " + n.ad + ". Friends with the same class code and the same table name see it too.", "Satırımız artık öğretmenin bulutundaki ortak sinif_kayit tablosunda, tablo = " + n.ad + " olarak duruyor. Aynı sınıf kodunda aynı tablo adını kullanan arkadaşlarımız da görür."));
-  return esc(t("Our row is now in our table " + n.ad + " in the cloud. In Supabase, Table Editor › " + n.ad + " shows it. Every app that opens with the same Project URL and key sees this row: also a friend who opens the page we publish in Part 5.", "Satırımız artık buluttaki " + n.ad + " tablomuzda. Supabase'de Table Editor › " + n.ad + " onu gösteriyor. Aynı Project URL ve anahtarla açılan her uygulama bu satırı görür: Bölüm 5'te yayınladığımız sayfayı açan arkadaşımız da."));
+  return esc(t("Our row is now in our table " + n.ad + " in the cloud. In Supabase, Table Editor › " + n.ad + " shows it. Every app that opens with the same Project URL and key sees this row: also our own second device, when we open the page we publish in Part 5.", "Satırımız artık buluttaki " + n.ad + " tablomuzda. Supabase'de Table Editor › " + n.ad + " onu gösteriyor. Aynı Project URL ve anahtarla açılan her uygulama bu satırı görür: Bölüm 5'te yayınladığımız sayfayı kendi ikinci cihazımızda açınca orada da."));
 }
 function uygulamaBelgesi(mod){
   var k = kod(), a = aktifUyg(), n = tasN(), proje = a.kaynak === "kendi";
@@ -2016,7 +1997,7 @@ window.addEventListener("message", function(e){
 /* ---------- part 5: publish (extra task) ---------- */
 function r5(){
   var h = head(5, t("Extra task: we publish our app", "Ek görev: uygulamamızı yayınlıyoruz"));
-  h += '<p class="lead">' + t("We download our app as one file named index.html and publish it for free with GitHub Pages. Then everyone who opens the link can add rows to our table.", "Uygulamamızı index.html adlı tek bir dosya olarak indiriyor ve GitHub Pages ile ücretsiz yayınlıyoruz. Sonra bağlantıyı açan herkes tablomuza satır ekleyebilir.") + '</p>';
+  h += '<p class="lead">' + t("We download our app as one file named index.html and publish it for free with GitHub Pages. Then we open the link on our own phone or a second device.", "Uygulamamızı index.html adlı tek bir dosya olarak indiriyor ve GitHub Pages ile ücretsiz yayınlıyoruz. Sonra bağlantıyı kendi telefonumuzda ya da ikinci bir cihazda açıyoruz.") + '</p>';
   if (!S.uyg.kod) h += '<p class="fb info">' + t("First let's make our app in Part 4.", "Önce Bölüm 4'te uygulamamızı üretelim.") + '</p>';
   h += job(t("We download index.html. If downloading does not work, we copy the code.", "index.html'i indiriyoruz. İndirme olmazsa kodu kopyalıyoruz."));
   h += '<div class="row"><button class="btn brass" data-act="indir"' + (S.uyg.kod ? "" : " disabled") + '>' + ico("down", 18) + t("Download index.html", "index.html'i indir") + '</button><button class="btn" data-act="kopyala"' + (S.uyg.kod ? "" : " disabled") + '>' + ico("copy", 18) + t("Copy the code", "Kodu kopyala") + '</button></div><div id="fb-b5" aria-live="polite">' + (T.pmsg ? '<p class="fb ' + T.pmsg.k + '">' + esc(T.pmsg.m) + '</p>' : '') + '</div>';
@@ -2030,7 +2011,7 @@ function r5(){
   h += adim("gh4", 5, "4", t("We switch on Pages", "Pages'i açıyoruz"), '<ul class="steps"><li>' + t("Settings › Pages.", "Settings › Pages.") + '</li><li>' + t("Source: Deploy from a branch. Branch: main, folder: / (root). Save.", "Source: Deploy from a branch. Branch: main, klasör: / (root). Save.") + '</li></ul>');
   h += adim("gh5", 5, "5", t("We open our link", "Bağlantımızı açıyoruz"), '<ul class="steps"><li>' + t("After 1–2 minutes our page is at the address below. Until then it may say 404: we wait and reload.", "1–2 dakika sonra sayfamız aşağıdaki adrestedir. O zamana kadar 404 diyebilir: bekleyip yeniliyoruz.") + '</li></ul>' +
     '<div class="ghrow"><label>' + t("GitHub user name", "GitHub kullanıcı adı") + '<input class="tin mono" id="ghkul" maxlength="39" ' + KAP + ' value="' + esc(S.gh.kul) + '"></label><label>' + t("Repository name", "Depo adı") + '<input class="tin mono" id="ghdepo" maxlength="60" ' + KAP + ' placeholder="' + esc(tasN().ad) + '" value="' + esc(S.gh.depo) + '"></label></div><p class="ghlink" id="ghlink">' + ghLinkHTML() + '</p>');
-  h += '</div><p class="note">' + t("The real moment: a friend opens our link on their own tablet and adds a row. It appears in our app and in our Table Editor, because everyone writes to the same table in the cloud.", "Asıl an: arkadaşımız bağlantımızı kendi tabletinde açıp bir satır ekliyor. Satır bizim uygulamamızda ve Table Editor'ümüzde görünüyor; çünkü herkes buluttaki aynı tabloya yazıyor.") + '</p>';
+  h += '</div><p class="note">' + t("The real moment: we open our link on our own phone or a second device and add a row there. It appears in the app on our tablet and in our Table Editor, because both devices write to the same table in the cloud. We keep the link for ourselves: anyone with it could read and add rows.", "Asıl an: bağlantımızı kendi telefonumuzda ya da ikinci bir cihazda açıp orada bir satır ekliyoruz. Satır tabletimizdeki uygulamada ve Table Editor'ümüzde görünüyor; çünkü iki cihaz da buluttaki aynı tabloya yazıyor. Bağlantıyı kendimize saklıyoruz: onu bilen herkes satırları okuyabilir ve ekleyebilir.") + '</p>';
   h += '<details class="ek" data-k="sorun5"' + (T.sorun5 ? " open" : "") + '><summary>' + ico("warn", 18) + t("The page does not open or does not work?", "Sayfa açılmıyor ya da çalışmıyor mu?") + '</summary><dl class="sorun">' +
     '<dt>404</dt><dd>' + t("Pages needs 1–2 minutes. Is the file name exactly index.html? Is the repository Public? Is Pages set to main and / (root)?", "Pages'in 1–2 dakikaya ihtiyacı var. Dosyanın adı tam olarak index.html mi? Depo Public mi? Pages main ve / (root) olarak mı ayarlı?") + '</dd>' +
     '<dt>' + t("The page opens, but there is a red cloud error at the bottom", "Sayfa açılıyor ama altta kırmızı bir bulut hatası var") + '</dt><dd>' + t("The same messages as in Part 3: for example our project is paused (Restore), or the table was built again with other columns. Then we download index.html again and upload it again.", "Bölüm 3'teki mesajların aynısı: örneğin projemiz duraklatılmış (Restore) ya da tablo başka sütunlarla yeniden kuruldu. O zaman index.html'i yeniden indirip yeniden yüklüyoruz.") + '</dd></dl></details>';
@@ -2060,61 +2041,13 @@ function kopyala(){
 /* ---------- part 6: safety and cleaning up ---------- */
 function r6(){
   var n = tasN(), h = head(6, t("Safety and cleaning up", "Güvenlik ve temizlik"));
-  h += '<p class="lead">' + t("Our table can be read by everyone who has our link. Three rules keep us safe.", "Tablomuzu bağlantımıza sahip olan herkes okuyabilir. Üç kural bizi güvende tutar.") + '</p><div class="adimlar">';
+  h += '<p class="lead">' + t("Our table can be read by everyone who has our link, so we keep the link for ourselves. Three rules keep us safe.", "Tablomuzu bağlantımıza sahip olan herkes okuyabilir; bu yüzden bağlantıyı kendimize saklıyoruz. Üç kural bizi güvende tutar.") + '</p><div class="adimlar">';
   h += adim("g1", 6, "1", t("No personal data", "Kişisel veri yok"), '<p>' + t("We write no real names, phone numbers, addresses, school numbers or photos into our table. We use made-up names and data.", "Tablomuza gerçek ad, telefon, adres, okul numarası ya da fotoğraf yazmıyoruz. Uydurma adlar ve bilgiler kullanıyoruz.") + '</p>');
   h += adim("g2", 6, "2", t("The password and the secret key stay closed", "Parola ve gizli anahtar kapalı kalır"), '<p>' + t("We share the database password and our account password with nobody. We never use the secret key (sb_secret_ or service_role): it skips the rules. In our app there is only the publishable key.", "Veritabanı parolasını ve hesap parolamızı kimseyle paylaşmıyoruz. Gizli anahtarı (sb_secret_ ya da service_role) hiç kullanmıyoruz: kuralları atlar. Uygulamamızda yalnız publishable key var.") + '</p>');
   h += adim("g3", 6, "3", t("We know how to clean up", "Temizlemeyi biliyoruz"), '<p>' + t("In SQL Editor, when we want:", "SQL Editor'de, istediğimiz zaman:") + '</p><pre class="code sql">' + esc("-- " + t("delete all our rows, keep the table", "bütün satırlarımızı siler, tablo kalır") + "\nDELETE FROM public." + n.ad + ";\n\n-- " + t("delete the table itself", "tablonun kendisini siler") + "\nDROP TABLE public." + n.ad + ";") + '</pre><ul class="steps"><li>' + t("A few rows: Table Editor › " + n.ad + ", we tick the rows and delete them.", "Birkaç satır: Table Editor › " + n.ad + ", satırları seçip siliyoruz.") + '</li><li>' + t("The whole project: Project Settings › General › Delete project.", "Projenin tamamı: Project Settings › General › Delete project.") + '</li><li>' + t("The published page: on GitHub, Settings of the repository › Delete this repository (at the bottom).", "Yayınladığımız sayfa: GitHub'da deponun Settings › en alttaki Delete this repository.") + '</li><li>' + t("Menu names can change over time.", "Menü adları zamanla değişebilir.") + '</li></ul>');
   h += '</div>';
   $("b6").innerHTML = h;
 }
-var KURULUM_SQL = [
-"-- Bulut atölyesi: ortak sınıf tablosu (Supabase / PostgreSQL)",
-"-- SQL Editor > New query: hepsini yapıştırıp Run. Bir kez çalıştırmak yeter;",
-"-- yeniden çalıştırmak da zarar vermez.",
-"",
-"create table if not exists public.sinif_kayit (",
-"  id bigint generated always as identity primary key,",
-"  oda text not null,",
-"  takma_ad text not null,",
-"  tablo text not null,",
-"  veri jsonb not null,",
-"  olusturma timestamptz not null default now(),",
-"  constraint oda_bicimi check (oda ~ '^[a-z0-9-]{3,20}$'),",
-"  constraint takma_ad_uzunlugu check (char_length(takma_ad) <= 20 and char_length(btrim(takma_ad)) >= 1),",
-"  constraint tablo_bicimi check (tablo ~ '^[a-z0-9_]{1,30}$'),",
-"  constraint veri_boyutu check (jsonb_typeof(veri) = 'object' and octet_length(veri::text) <= 1000)",
-");",
-"",
-"-- Kapıdaki kural: RLS açık. Anahtarla gelen herkes (anon) yalnız okur ve ekler.",
-"alter table public.sinif_kayit enable row level security;",
-"revoke all on table public.sinif_kayit from anon, authenticated;",
-"grant select, insert on table public.sinif_kayit to anon, authenticated;",
-"",
-"drop policy if exists \"herkes okur\" on public.sinif_kayit;",
-"create policy \"herkes okur\" on public.sinif_kayit",
-"  for select to anon, authenticated using (true);",
-"",
-"drop policy if exists \"herkes ekler\" on public.sinif_kayit;",
-"create policy \"herkes ekler\" on public.sinif_kayit",
-"  for insert to anon, authenticated with check (true);",
-"",
-"-- Güncelleme ve silme için ne izin ne kural var:",
-"-- öğrenciler başkasının kaydını değiştiremez, silemez.",
-"",
-"-- Ders bitince öğretmen verileri SQL Editor'de siler (sınıf kodunu yazın):",
-"--   delete from public.sinif_kayit where oda = 'secmeli';",
-"-- Bir günden eski bütün kayıtlar:",
-"--   delete from public.sinif_kayit where olusturma < now() - interval '1 day';"
-].join("\n");
-
-/* ---------- part 8: class board and under the hood (teacher's cloud) ---------- */
-function rB8(){
-  var h = head(8, t("Extra: the class board and under the hood", "Ek: sınıfın panosu ve perde arkası"));
-  h += '<p class="lead">' + t("This part uses the teacher's cloud: the whole class writes to one shared table and sees each other's messages arrive. Then we look at the request behind it.", "Bu bölüm öğretmenin bulutunu kullanır: bütün sınıf ortak bir tabloya yazar ve birbirinin mesajlarının gelişini görür. Sonra arkasındaki isteğe bakarız.") + '</p>';
-  h += '<p class="note small">' + t("We need a nickname and the class code: Part 3, Teacher's cloud. Our own project is not affected; after that we can switch back to My own project.", "Takma ad ve sınıf kodu gerekir: Bölüm 3, Öğretmen bulutu. Kendi projemiz etkilenmez; sonra Kendi projem'e geri dönebiliriz.") + '</p><div class="row"><button class="btn" data-act="b8bag">' + ico("cloud", 18) + t("Part 3: teacher's cloud", "Bölüm 3: öğretmen bulutu") + '</button></div>';
-  $("b8h").innerHTML = h; rPano(); rPerde();
-}
-
 /* ---------- part 7: quiz ---------- */
 var QUIZ = [
   {q:["What is a table in a database?", "Veritabanında tablo nedir?"], o:[["A list of the files on a computer", "Bilgisayardaki dosyaların listesi"], ["Rows and columns that keep records of the same kind", "Aynı türden kayıtları tutan satırlar ve sütunlar"], ["A picture of the data", "Verinin bir resmi"], ["A password", "Bir parola"]], a:1, w:["Every row is one record, every column one piece of information.", "Her satır bir kayıt, her sütun bir bilgi."]},
@@ -2125,13 +2058,13 @@ var QUIZ = [
   {q:["Which key may be inside our app, where everyone can see it?", "Hangi anahtar, herkesin görebileceği şekilde uygulamamızın içinde olabilir?"], o:[["The publishable key (sb_publishable_…)", "Publishable key (sb_publishable_…)"], ["The secret key (sb_secret_…)", "Secret key (sb_secret_…)"], ["The database password", "Veritabanı parolası"], ["Our account password", "Hesap parolamız"]], a:0, w:["It is public by design; the rules (RLS) protect the data.", "Herkese açık olması için yapılmıştır; veriyi kurallar (RLS) korur."]},
   {q:["Why do we never paste the database password into this page or into code?", "Veritabanı parolasını neden bu sayfaya ya da koda asla yapıştırmıyoruz?"], o:[["It is too long", "Çok uzun"], ["It changes every day", "Her gün değişir"], ["It opens the whole database; the rules do not stop it", "Bütün veritabanını açar; kurallar onu durdurmaz"], ["The page does not accept letters", "Sayfa harf kabul etmez"]], a:2, w:["Whoever has it can do everything. We write it nowhere.", "Kimde olursa her şeyi yapabilir. Hiçbir yere yazmıyoruz."]},
   {q:["We press Add in our app. Which request goes, and which SQL does it match?", "Uygulamamızda Ekle'ye basıyoruz. Hangi istek gider, hangi SQL'e denk gelir?"], code:true, o:[["GET · SELECT", "GET · SELECT"], ["POST · INSERT", "POST · INSERT"], ["DELETE · DELETE", "DELETE · DELETE"], ["POST · DROP TABLE", "POST · DROP TABLE"]], a:1, w:["POST adds a new row: INSERT. Reading the list is GET: SELECT.", "POST yeni bir satır ekler: INSERT. Listeyi okumak GET'tir: SELECT."]},
-  {q:["We added a row from the tablet. Where else does it appear?", "Tabletten bir satır ekledik. Başka nerede görünür?"], o:[["Nowhere: it stays on the tablet", "Hiçbir yerde: tablette kalır"], ["Only on the teacher's computer", "Yalnız öğretmenin bilgisayarında"], ["Only after we restart the tablet", "Yalnız tableti yeniden başlatınca"], ["In Table Editor and in every app connected to the same project", "Table Editor'de ve aynı projeye bağlı her uygulamada"]], a:3, w:["The row is in the cloud; everyone reads the same table.", "Satır bulutta; herkes aynı tabloyu okuyor."]},
+  {q:["We added a row from the tablet. Where else does it appear?", "Tabletten bir satır ekledik. Başka nerede görünür?"], o:[["Nowhere: it stays on the tablet", "Hiçbir yerde: tablette kalır"], ["Only on the teacher's computer", "Yalnız öğretmenin bilgisayarında"], ["Only after we restart the tablet", "Yalnız tableti yeniden başlatınca"], ["In Table Editor and in every app connected to the same project", "Table Editor'de ve aynı projeye bağlı her uygulamada"]], a:3, w:["The row is in the cloud; all our devices read the same table.", "Satır bulutta; bütün cihazlarımız aynı tabloyu okuyor."]},
   {q:["Our free project was not used for a week and paused. What do we do?", "Ücretsiz projemiz bir hafta kullanılmadı ve duraklatıldı. Ne yaparız?"], o:[["We open a new account", "Yeni hesap açarız"], ["We pay", "Ücret öderiz"], ["We open the project in the dashboard and press Restore", "Panelde projeyi açıp Restore'a basarız"], ["Nothing: the data is gone", "Hiçbir şey: veri gitti"]], a:2, w:["After Restore the project works again in a few minutes.", "Restore'dan birkaç dakika sonra proje yeniden çalışır."]}
 ];
 function score(){ return QUIZ.filter(function(x, j){ return S.quiz[j] === x.a; }).length; }
 function doneCount(){ var n = 0; [1, 2, 3, 4, 6, 7].forEach(function(i){ if (partDone(i)) n++; }); return n; }
-function ekler(){ var e = []; if (partDone(5)) e.push(t("published", "yayın")); if (partDone(8)) e.push(t("board", "pano")); return e; }
-function resultLine(){ var nm = S.name.trim() || "–", cl = S.cls.trim() || "–", e = ekler(); return t("Cloud workshop", "Bulut atölyesi") + " | " + t("name", "ad") + ": " + nm + " | " + t("class", "sınıf") + ": " + cl + " | " + t("quiz", "test") + ": " + (S.quizSent ? score() + "/" + QUIZ.length : "–") + " | " + t("date", "tarih") + ": " + (S.sentAt ? when(S.sentAt) : "–") + " | " + t("time spent", "geçen süre") + ": " + (S.start ? mmss(elapsed()) : "–") + " | " + t("parts", "bölüm") + ": " + doneCount() + "/6" + (e.length ? " + " + e.join(", ") : "") + " | " + t("cloud", "bulut") + ": " + ({kendi:t("own project", "kendi projesi"), ogretmen:t("teacher", "öğretmen"), deneme:t("practice", "deneme")})[S.kaynak] + " | " + t("table", "tablo") + ": " + tasN().ad; }
+function ekler(){ var e = []; if (partDone(5)) e.push(t("published", "yayın")); return e; }
+function resultLine(){ var nm = S.name.trim() || "–", cl = S.cls.trim() || "–", e = ekler(); return t("Cloud workshop", "Bulut atölyesi") + " | " + t("name", "ad") + ": " + nm + " | " + t("class", "sınıf") + ": " + cl + " | " + t("quiz", "test") + ": " + (S.quizSent ? score() + "/" + QUIZ.length : "–") + " | " + t("date", "tarih") + ": " + (S.sentAt ? when(S.sentAt) : "–") + " | " + t("time spent", "geçen süre") + ": " + (S.start ? mmss(elapsed()) : "–") + " | " + t("parts", "bölüm") + ": " + doneCount() + "/6" + (e.length ? " + " + e.join(", ") : "") + " | " + t("cloud", "bulut") + ": " + ({kendi:t("own project", "kendi projesi"), deneme:t("practice", "deneme")})[S.kaynak] + " | " + t("table", "tablo") + ": " + tasN().ad; }
 function passCard(){
   var nm = S.name.trim() || "–", cl = S.cls.trim() || "–", e = ekler();
   return '<div class="pm"><div class="pt">' + t("Lesson report · Cloud workshop", "Ders raporu · Bulut atölyesi") + '</div><div class="pn" id="pname">' + esc(nm) + '</div><dl><dt>' + t("Class", "Sınıf") + '</dt><dd id="pcls">' + esc(cl) + '</dd><dt>' + t("Date and time", "Tarih ve saat") + '</dt><dd id="pdate">' + (S.sentAt ? when(S.sentAt) : "–") + '</dd><dt>' + t("Time spent", "Geçen süre") + '</dt><dd id="ptime">' + (S.quizSent && S.start ? mmss(elapsed()) : "–") + '</dd><dt>' + t("Our table", "Tablomuz") + '</dt><dd>' + esc(tasN().ad) + '</dd><dt>' + t("Parts", "Bölümler") + '</dt><dd>' + doneCount() + ' / 6' + (e.length ? " + " + esc(e.join(", ")) : "") + '</dd></dl></div><div class="ps"><div><b id="pscore">' + (S.quizSent ? score() + "/" + QUIZ.length : "–") + '</b><span>' + t("quiz score", "test puanı") + '</span></div></div>';
@@ -2158,7 +2091,7 @@ function r7(){
 /* ---------- teacher notes ---------- */
 function rNotes(){
   var F40 = [
-    ["0–10", "Part 1. Do the steps on the projector with your own account while the students follow in a second tab. Read the password warning aloud. Students who cannot open an account go to Part 2, then choose Teacher's cloud in Part 3.", "Bölüm 1. Adımları yansıda kendi hesabınızla yapın; öğrenciler ikinci sekmede takip eder. Parola uyarısını yüksek sesle okuyun. Hesap açamayanlar Bölüm 2'ye geçer, Bölüm 3'te Öğretmen bulutu'nu seçer."],
+    ["0–10", "Part 1. Do the steps on the projector with your own account while the students follow in a second tab. Read the password warning aloud. Students who cannot open an account go to Part 2, then choose Practice (offline) in Part 3.", "Bölüm 1. Adımları yansıda kendi hesabınızla yapın; öğrenciler ikinci sekmede takip eder. Parola uyarısını yüksek sesle okuyun. Hesap açamayanlar Bölüm 2'ye geçer, Bölüm 3'te Deneme (internetsiz) seçer."],
     ["10–18", "Part 2. While the projects are being set up: topic, table name, columns, rules. Read the SQL together (every line has its explanation). Copy, SQL Editor, New query, Run: Success. No rows returned.", "Bölüm 2. Projeler hazırlanırken: konu, tablo adı, sütunlar, kurallar. SQL'i birlikte okuyun (her satırın açıklaması yanında). Kopyala, SQL Editor, New query, Run: Success. No rows returned."],
     ["18–22", "Part 3. Project URL and publishable key; Test the connection: four green lines. A red line explains itself; see Troubleshooting.", "Bölüm 3. Project URL ve publishable key; Bağlantıyı dene: dört yeşil satır. Kırmızı satır kendini açıklar; Sorun giderme'ye bakın."],
     ["22–34", "Part 4. Make our app. Stop the class at Task 1: everyone chooses a guess, then presses Add; reload your own Table Editor on the projector. Then tasks 2–5.", "Bölüm 4. Uygulamamızı üret. Görev 1'de sınıfı durdurun: herkes tahminini seçer, sonra Ekle'ye basar; yansıda kendi Table Editor'ünüzü yenileyin. Sonra görev 2–5."],
@@ -2170,18 +2103,27 @@ function rNotes(){
     ["12–22", "Part 2: a second design, or one more rule (CHECK) and Build the table again.", "Bölüm 2: ikinci bir tasarım ya da bir kural (CHECK) daha ve Tabloyu baştan kur."],
     ["22–27", "Part 3.", "Bölüm 3."],
     ["27–45", "Part 4: all five tasks and Under the hood (the request and its SQL).", "Bölüm 4: beş görevin hepsi ve Perde arkası (istek ve SQL karşılığı)."],
-    ["45–57", "Part 5 (extra task): GitHub Pages. A friend opens the link and adds a row; it appears in the owner's Table Editor.", "Bölüm 5 (ek görev): GitHub Pages. Arkadaş bağlantıyı açıp bir satır ekler; satır sahibinin Table Editor'ünde görünür."],
-    ["57–60", "Part 6.", "Bölüm 6."],
-    ["60–72", "Part 8 (extra): the class board on the teacher's cloud, Big screen on the projector, then trying to delete someone else's message.", "Bölüm 8 (ek): öğretmen bulutunda sınıfın panosu, yansıda Büyük ekran, sonra başkasının mesajını silmeyi deneme."],
+    ["45–57", "Part 5 (extra task): GitHub Pages. The student opens the link on their own phone or a second device and adds a row; it appears in their own Table Editor. The link is not shared.", "Bölüm 5 (ek görev): GitHub Pages. Öğrenci bağlantıyı kendi telefonunda ya da ikinci bir cihazda açıp bir satır ekler; satır kendi Table Editor'ünde görünür. Bağlantı paylaşılmaz."],
+    ["57–62", "Part 6.", "Bölüm 6."],
+    ["62–72", "Spare time: a second table design in Part 2 (another topic), Run, and the same app tasks.", "Boş zaman: Bölüm 2'de ikinci bir tablo tasarımı (başka konu), Run ve aynı uygulama görevleri."],
     ["72–80", "Part 7: the quiz.", "Bölüm 7: test."]
   ];
   var h = '<div class="tag">' + t("For the teacher", "Öğretmen için") + '</div>';
+  h += '<details open class="deneme"><summary>' + t("15-minute trial before the lesson", "Dersten önce 15 dakikalık deneme") + '</summary><ol>' +
+    '<li><b>2 ' + t("min", "dk") + '</b> ' + t("Print the step card (button in Part 1). Open this page on the device the students use.", "Adım kartını yazdırın (düğme Bölüm 1'de). Bu sayfayı öğrencilerin kullanacağı cihazda açın.") + ' <button class="btn sm" data-act="yazdir">' + ico("print", 16) + t("Print the step card", "Adım kartını yazdır") + '</button></li>' +
+    '<li><b>4 ' + t("min", "dk") + '</b> ' + t("Part 1 with a test account, step by step: Sign up, the confirm e-mail, New project, Generate a password, Central EU (Frankfurt), Create new project. If a name on the screen differs from the page, note it.", "Bölüm 1'i bir deneme hesabıyla adım adım yapın: Sign up, doğrulama e-postası, New project, Generate a password, Central EU (Frankfurt), Create new project. Ekrandaki bir ad sayfadakinden farklıysa not alın.") + '</li>' +
+    '<li><b>3 ' + t("min", "dk") + '</b> ' + t("Part 2: the ready design, Copy the SQL › SQL Editor › New query › paste › Run: Success.", "Bölüm 2: hazır tasarım, SQL'i kopyala › SQL Editor › New query › yapıştır › Run: Success.") + '</li>' +
+    '<li><b>2 ' + t("min", "dk") + '</b> ' + t("Part 3: Connect › Project URL and the sb_publishable_ key › Test the connection: four green lines.", "Bölüm 3: Connect › Project URL ve sb_publishable_ anahtarı › Bağlantıyı dene: dört yeşil satır.") + '</li>' +
+    '<li><b>2 ' + t("min", "dk") + '</b> ' + t("Part 4: Make our app, add one row, reload Table Editor: the row is there.", "Bölüm 4: Uygulamamızı üret, bir satır ekle, Table Editor'ü yenile: satır orada.") + '</li>' +
+    '<li><b>2 ' + t("min", "dk") + '</b> ' + t("On the school network: do supabase.com, *.supabase.co, github.com and *.github.io open?", "Okul ağında supabase.com, *.supabase.co, github.com ve *.github.io açılıyor mu?") + '</li></ol>' +
+    '<p class="small">' + t("Communication between students was removed by the founder's decision (1 Dec): there is no class board and no teacher's cloud with a shared table any more. Every student sees only their own table; the aha moment uses their own second device or Table Editor.", "Öğrenciler arası iletişim kurucu kararıyla kaldırıldı (1 Ara). Sınıf panosu ve ortak tablolu öğretmen bulutu yok; her öğrenci yalnız kendi tablosunu görür. Aha anı öğrencinin kendi ikinci cihazı ya da Table Editor ile yaşanır.") + '</p>' +
+    '<p class="small">' + t("Checked in the Supabase docs (1 Dec): the Connect button is at the top of the project page; keys are also in Settings › API Keys; publishable keys start with sb_publishable_, secret keys with sb_secret_, and a secret key does not work in a browser (Supabase answers 401). Region Central EU (Frankfurt). A free account may have 2 active free projects; a free project may pause after low activity in 7 days and is restored from the dashboard. The dashboard does not show the database password again after the project is made.", "Supabase belgelerinde kontrol edildi (1 Ara): Connect düğmesi proje sayfasının üstünde; anahtarlar Settings › API Keys'te de var; publishable key sb_publishable_, gizli anahtar sb_secret_ ile başlar ve gizli anahtar tarayıcıda çalışmaz (Supabase 401 döner). Bölge Central EU (Frankfurt). Bir hesapta en çok 2 etkin ücretsiz proje olur; ücretsiz proje 7 günde düşük kullanımdan sonra duraklayabilir, panelden geri açılır. Panel veritabanı parolasını proje açıldıktan sonra bir daha göstermez.") + '</p></details>';
   h += '<details><summary>' + t("40-minute flow", "40 dakikalık akış") + '</summary><ul>' + F40.map(function(x){ return '<li><b>' + x[0] + ' ' + t("min", "dk") + '</b> ' + t(x[1], x[2]) + '</li>'; }).join("") + '</ul></details>';
   h += '<details><summary>' + t("80-minute flow (with the extra tasks)", "80 dakikalık akış (ek görevlerle)") + '</summary><ul>' + F80.map(function(x){ return '<li><b>' + x[0] + ' ' + t("min", "dk") + '</b> ' + t(x[1], x[2]) + '</li>'; }).join("") + '</ul></details>';
   h += '<details><summary>' + t("Before the lesson", "Dersten önce") + '</summary><ol>' +
     '<li>' + t("Do the whole flow once on your own Supabase account (Parts 1–5). You will use this project on the projector, and you will see whether the menu names on this page are still right.", "Bütün akışı kendi Supabase hesabınızla bir kez yapın (Bölüm 1–5). Bu projeyi yansıda kullanacaksınız; bu sayfadaki menü adlarının hâlâ doğru olup olmadığını da görürsünüz.") + '</li>' +
     '<li>' + t("Press Test the connection on the school network: the school network may block *.supabase.co or github.io.", "Okul ağında Bağlantıyı dene'ye basın: okul ağı *.supabase.co'yu ya da github.io'yu engelliyor olabilir.") + '</li>' +
-    '<li>' + t("Backup for students who cannot open an account: one teacher project with the shared table (BULUT-KURULUM.md, BULUT_AYARI at the top of this file). Without it, those students use Practice (offline).", "Hesap açamayan öğrenciler için yedek: ortak tablolu tek bir öğretmen projesi (BULUT-KURULUM.md, bu dosyanın başındaki BULUT_AYARI). Kurulmazsa bu öğrenciler Deneme (internetsiz) kullanır.") + '</li></ol></details>';
+    '<li>' + t("Students who cannot open an account use Practice (offline) in Part 3: the same steps, the table stays in their browser.", "Hesap açamayan öğrenciler Bölüm 3'te Deneme (internetsiz) kullanır: aynı adımlar, tablo kendi tarayıcılarında kalır.") + '</li></ol></details>';
   h += '<details><summary>' + t("Free plan and age (checked on 30 Nov)", "Ücretsiz plan ve yaş (30 Kas'ta kontrol edildi)") + '</summary><ul>' +
     '<li>' + t("Supabase privacy policy: the service is not intended for children under 13; the terms state no age. GitHub: you must be 13 or older, and it defers to local law. So students aged 14–15 meet the services' own rules.", "Supabase gizlilik politikası: hizmet 13 yaşından küçük çocuklar için değil; kullanım şartlarında yaş yazmıyor. GitHub: 13 yaş ve üstü şartı var ve yerel yasaya bakıyor. Yani 14–15 yaşındaki öğrenciler hizmetlerin kendi kurallarına uyuyor.") + '</li>' +
     '<li>' + t("School policy and parental consent are your decision, not the services'.", "Okul politikası ve veli izni hizmetlerin değil, sizin kararınızdır.") + '</li>' +
@@ -2198,41 +2140,28 @@ function rNotes(){
     '<li><b>' + t("The key is wrong.", "Anahtar yanlış.") + '</b> ' + t("Copy the publishable key again. An older anon key (eyJ…) works too.", "Publishable key'i yeniden kopyalayın. Eski anon key (eyJ…) de çalışır.") + '</li>' +
     '<li><b>' + t("We could not reach the server.", "Sunucuya ulaşamadık.") + '</b> ' + t("A typo in the Project URL; the school network blocks *.supabase.co; or the project is paused or still starting.", "Project URL'de yazım hatası; okul ağı *.supabase.co'yu engelliyor; ya da proje duraklatılmış ya da hâlâ hazırlanıyor.") + '</li>' +
     '<li><b>RLS / GRANT</b> ' + t("A part of the SQL did not run: run the whole SQL again (with Build the table again if the table exists).", "SQL'in bir kısmı çalışmamış: SQL'in tamamını yeniden çalıştırın (tablo varsa Tabloyu baştan kur ile).") + '</li>' +
-    '<li><b>' + t("The table never appears", "Tablo hiç görünmüyor") + '</b> ' + t("If the project was created without the Data API, the app cannot reach the tables: Project Settings › Data API (we have not checked this setting on a new project).", "Proje Data API kapalı kurulduysa uygulama tablolara ulaşamaz: Project Settings › Data API (bu ayarı yeni bir projede denemedik).") + '</li></ul></details>';
-  h += '<details><summary>' + t("Setup of the teacher's cloud (backup and Part 8)", "Öğretmen bulutunun kurulumu (yedek ve Bölüm 8)") + '</summary><ol>' +
-    '<li>' + t("supabase.com: a new free project; region Central EU (Frankfurt).", "supabase.com: yeni, ücretsiz bir proje; bölge Central EU (Frankfurt).") + '</li>' +
-    '<li>' + t("SQL Editor › New query: the SQL below › Run.", "SQL Editor › New query: aşağıdaki SQL › Run.") + '</li>' +
-    '<li>' + t("Copy the Project URL and the publishable key into BULUT_AYARI at the top of bulut.html.", "Project URL ve publishable key'i bulut.html'in başındaki BULUT_AYARI'na yazın.") + '</li>' +
-    '<li>' + t("After the lesson, delete the class data (the last lines of the SQL).", "Ders bitince sınıfın verisini silin (SQL'in son satırları).") + '</li></ol><p>' + t("Step by step: BULUT-KURULUM.md next to this page. The old page, where the teacher's cloud was the main route, is kept as .yedek-bulut-ogretmen-yolu.html next to it.", "Adım adım: bu sayfanın yanındaki BULUT-KURULUM.md. Öğretmen bulutunun ana yol olduğu eski sayfa yanında .yedek-bulut-ogretmen-yolu.html olarak duruyor.") + '</p><pre>' + esc(KURULUM_SQL) + '</pre></details>';
+    '<li><b>' + t("The table never appears", "Tablo hiç görünmüyor") + '</b> ' + t("If the project was created without the Data API, the app cannot reach the tables: Integrations › Data API (Supabase docs, 1 Dec).", "Proje Data API kapalı kurulduysa uygulama tablolara ulaşamaz: Integrations › Data API (Supabase belgeleri, 1 Ara).") + '</li></ul></details>';
   var key = '<li><b>' + t("Part 4", "Bölüm 4") + '</b> ' + t("Guess: into our table in the cloud; Table Editor shows it.", "Tahmin: buluttaki tablomuza; Table Editor'de görünür.") + '</li>' +
-    '<li><b>' + t("Part 4 · tasks", "Bölüm 4 · görevler") + '</b><pre>' + U4().filter(function(g){ return g.h; }).map(function(g){ return L(g.t) + "\n" + L(g.h); }).map(esc).join("\n\n") + '</pre></li>' +
-    '<li><b>' + t("Part 8", "Bölüm 8") + '</b> ' + t("Board guess: yes, within a few seconds. Delete guess: the database does not allow it (401, 42501).", "Pano tahmini: evet, birkaç saniye içinde. Silme tahmini: veritabanı izin vermez (401, 42501).") + '</li>';
+    '<li><b>' + t("Part 4 · tasks", "Bölüm 4 · görevler") + '</b><pre>' + U4().filter(function(g){ return g.h; }).map(function(g){ return L(g.t) + "\n" + L(g.h); }).map(esc).join("\n\n") + '</pre></li>';
   key += '<li><b>' + t("Quiz", "Test") + '</b> ' + QUIZ.map(function(x, j){ return (j + 1) + " " + "ABCD".charAt(x.a); }).join(" · ") + '</li>';
   h += '<details><summary>' + t("Answer key", "Cevap anahtarı") + '</summary><ul>' + key + '</ul></details>';
   h += '<details><summary>' + t("About this page", "Bu sayfa hakkında") + '</summary><p>' + t("One file, no CDN, no SDK, no outside fonts. At run time it contacts only the Supabase address written in Part 3, through the REST API (PostgREST) with plain fetch: GET with select, order, limit; POST with Prefer: return=representation. The connection test reads one row and sends one empty row that the database refuses (NOT NULL), so it writes nothing. The SQL is generated in the browser from the design; table and column names may use only a-z, 0-9 and _ and no SQL keyword, so nothing needs quoting. The app preview runs in a closed frame; its requests go through this page.", "Tek dosya; CDN, SDK ve dış font yok. Çalışırken yalnız Bölüm 3'te yazılan Supabase adresine REST API (PostgREST) üzerinden düz fetch ile bağlanır: select, order, limit ile GET; Prefer: return=representation ile POST. Bağlantı testi bir satır okur ve veritabanının reddettiği (NOT NULL) boş bir satır gönderir; tabloya bir şey yazmaz. SQL tarayıcıda tasarımdan üretilir; tablo ve sütun adlarında yalnız a-z, 0-9 ve _ olur ve SQL kelimesi olmaz, bu yüzden hiçbir şey tırnak gerektirmez. Uygulama önizlemesi kapalı bir çerçevede çalışır; istekleri bu sayfadan geçer.") + '</p><div class="row"><button class="btn" data-act="resetall">' + t("Clear everything and start over", "Her şeyi sil ve baştan başla") + '</button></div></details>';
   $("notes").innerHTML = h;
 }
 
-function renderAll(){ rTop(); rTabs(); rIntro(); r1(); r2(); r3(); r4(); r5(); r6(); r7(); rB8(); rNotes(); }
+function renderAll(){ rTop(); rTabs(); rIntro(); r1(); r2(); r3(); r4(); r5(); r6(); r7(); rNotes(); rKart(); }
 
-/* ---------- visibility: ask the cloud only while the board or the preview is on the screen ---------- */
+/* ---------- visibility: the preview runs only while it is on the screen ---------- */
 var IO = window.IntersectionObserver ? new IntersectionObserver(function(es){
   es.forEach(function(e){
     if (!document.contains(e.target)) { IO.unobserve(e.target); return; }
-    if (e.target.id === "b8a") { var once = T.panoGorunur; T.panoGorunur = e.isIntersecting; if (!once && T.panoGorunur && (!T.panoZaman || Date.now() - T.panoZaman > 2500)) panoYokla(); }
     if (e.target.id === "b4") T.onzGorunur = e.isIntersecting;
   });
 }) : null;
-function gozleKur(){ ["b8a", "b4"].forEach(function(id){ var el = $(id); if (!el) return; if (IO) IO.observe(el); else { if (id === "b8a") T.panoGorunur = true; else T.onzGorunur = true; } }); }
-setInterval(function(){
-  if (document.visibilityState === "hidden") return;
-  T.tik++;
-  if (T.hataSay >= 3 && T.tik % 4) return;
-  if (T.yans || T.panoGorunur) panoYokla();
-}, 3000);
+function gozleKur(){ var el = $("b4"); if (!el) return; if (IO) IO.observe(el); else T.onzGorunur = true; }
 
 /* ---------- events ---------- */
-function ayarDegisti(){ T.test = null; drawTest(); panoSifirla(); if (T.panoGorunur) panoYokla(); r4dur(); }
+function ayarDegisti(){ T.test = null; drawTest(); r4dur(); }
 function kaynakSec(v){
   if (S.kaynak === v) return;
   S.kaynak = v; T.keyUyari = ""; T.pkeyUyari = ""; save();
@@ -2257,17 +2186,16 @@ document.addEventListener("click", function(e){
   }
   if (act === "start") { if (S.start) return; S.start = Date.now(); T.startMsg = true; save(); rTop(); r1(); var f1 = $("a-p1") || $("b1"); window.scrollBy(0, f1.getBoundingClientRect().top - 70); return; }
   if (act === "go") { var sec = $("b" + d.n); if (sec) sec.scrollIntoView(); return; }
+  if (act === "yazdir") { rKart(); window.print(); return; }
   if (act === "resetall") { if (confirm(t("Clear all answers, settings, the design and the app code, and start over?", "Bütün cevaplar, ayarlar, tasarım ve uygulama kodu silinip baştan başlansın mı?"))) { try { localStorage.setItem(KEY, JSON.stringify({v:2, lang:S.lang})); localStorage.removeItem(DKEY); } catch (er) {} location.reload(); } return; }
   if (act === "pred") {
     var id = d.id;
     if (id === "u1") { if (S.u4.u1) return; S.pred.u1 = +d.o; save(); var pu = $("pred-u1"); if (pu) pu.outerHTML = predHTML("u1", t("What will happen, do you think? We press Add: where does our row go?", "Ne olacak sence? Ekle'ye basıyoruz: satırımız nereye gidecek?"), P41, 1, false); return; }
     if (S.done[id]) return; S.pred[id] = +d.o; save();
-    if (id === "b2") { var p2 = $("pred-b2"); if (p2) p2.outerHTML = predHTML("b2", t("What will happen, do you think? Will it appear on our friend's screen?", "Ne olacak sence? Arkadaşımızın ekranında görünecek mi?"), P2, 0, false); T.b2fb = null; var fb2 = $("fb-b2"); if (fb2) fb2.innerHTML = ""; }
-    else if (id === "g33") { var p3 = $("pred-g33"); if (p3) p3.outerHTML = predHTML("g33", t("What will happen, do you think?", "Ne olacak sence?"), P33, 1, false); drawF3(); }
     return;
   }
   /* part 1 */
-  if (act === "yedege") { kaynakSec("ogretmen"); var b2s = $("b2"); if (b2s) b2s.scrollIntoView({block:"start", behavior:moving() ? "smooth" : "auto"}); return; }
+  if (act === "yedege") { kaynakSec("deneme"); var b3s0 = $("b3"); if (b3s0) b3s0.scrollIntoView({block:"start", behavior:moving() ? "smooth" : "auto"}); return; }
   /* part 2 */
   if (act === "konu") {
     if (S.tas.konu === d.v && tasVarsayilanMi()) return;
@@ -2282,7 +2210,6 @@ document.addEventListener("click", function(e){
   /* part 3 */
   if (act === "kaynak") { kaynakSec(d.v); return; }
   if (act === "uret") { S.ben = adUret(); S.done.b1ad = benGecerli() ? 1 : 0; save(); var bi = $("ben"); if (bi) bi.value = S.ben; var fb = $("fb-ben"); if (fb) fb.innerHTML = benFb(); rTabs(); rKick(3); benDegisti(); return; }
-  if (act === "ogrsifirla") { S.ogr = {url:"", anahtar:""}; save(); $("bagkart").innerHTML = kartHTML(); ayarDegisti(); return; }
   if (act === "dene") { baglantiDene(); return; }
   if (act === "pdene") { projeDene(); return; }
   /* part 4 */
@@ -2296,15 +2223,6 @@ document.addEventListener("click", function(e){
   /* part 5 */
   if (act === "indir") { indir(); return; }
   if (act === "kopyala") { kopyala(); return; }
-  /* part 8 */
-  if (act === "b8bag") { if (S.kaynak === "kendi") T.b8donus = true; kaynakSec("ogretmen"); var b3s = $("b3"); if (b3s) b3s.scrollIntoView({block:"start", behavior:moving() ? "smooth" : "auto"}); return; }
-  if (act === "gonder") { mesajGonder(); return; }
-  if (act === "yans") { T.yans = true; drawPano(); panoYokla(); var cb = document.querySelector('[data-act="yanskapat"]'); if (cb) cb.focus(); return; }
-  if (act === "yanskapat") { T.yans = false; drawPano(); var yb = document.querySelector('[data-act="yans"]'); if (yb) yb.focus(); return; }
-  if (act === "f3kim" || act === "f3sira" || act === "f3sinir") { var kk = act.slice(2); S.f3[kk] = kk === "sinir" ? +d.v : d.v; save(); drawF3(); return; }
-  if (act === "f3gonder") { f3Gonder(); return; }
-  if (act === "sil") { silDene(d.id); return; }
-  if (act === "elgonder") { elGonder(); return; }
   /* part 7 */
   if (act === "qa") {
     if (S.quizSent) return;
@@ -2319,17 +2237,14 @@ document.addEventListener("click", function(e){
   }
   if (act === "copy") { var lb = $("rline"); if (!lb) return; lb.select(); try { navigator.clipboard.writeText(lb.value).then(function(){ T.copied = true; r7(); }, function(){ try { document.execCommand("copy"); } catch (er2) {} T.copied = true; r7(); }); } catch (er) { try { document.execCommand("copy"); } catch (er2) {} T.copied = true; r7(); } return; }
 });
-function benDegisti(){ var b2 = $("b2ben"); if (b2) b2.innerHTML = benGecerli() ? t("We send as: ", "Gönderen: ") + '<b>' + esc(S.ben.trim()) + '</b>' : t("We have no nickname yet. Let's write one in Part 3 (Teacher's cloud).", "Henüz takma adımız yok. Bölüm 3'te (Öğretmen bulutu) yazalım."); drawSerit(); r4dur(); }
+function benDegisti(){ r4dur(); }
 document.addEventListener("keydown", function(e){
   var el = e.target;
-  if (e.key === "Escape" && T.yans) { T.yans = false; drawPano(); return; }
-  if (el && el.id === "msg" && e.key === "Enter") { e.preventDefault(); mesajGonder(); return; }
-  if (el && el.id === "f3el" && e.key === "Enter") { e.preventDefault(); elGonder(); return; }
   if (el && el.id === "ed4" && (e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); kodYaz(S.uyg.sekme, el.value); save(); calistir(); }
 });
 document.addEventListener("toggle", function(e){
   var el = e.target; if (!el || !el.getAttribute) return; var k = el.getAttribute("data-k");
-  if (k === "ayr") T.ayarAcik = el.open; if (k === "el") T.elAcik = el.open; if (k === "sorun1") T.sorun1 = el.open; if (k === "sorun2") T.sorun2 = el.open; if (k === "sorun5") T.sorun5 = el.open; if (k === "sqlduz") T.sqlDuz = el.open;
+  if (k === "sorun1") T.sorun1 = el.open; if (k === "sorun2") T.sorun2 = el.open; if (k === "sorun5") T.sorun5 = el.open; if (k === "sqlduz") T.sqlDuz = el.open;
   if (k === "perde4") { T.perdeAcik = el.open; if (el.open) { T.perdeHTML = ""; drawPerde4(true); } }
 }, true);
 var edTimer = null, ayTimer = null;
@@ -2341,31 +2256,18 @@ document.addEventListener("input", function(e){
   var f = el.getAttribute("data-f"), i = el.getAttribute("data-i");
   if (f && i != null && S.tas.sut[+i] && (f === "ham" || f === "min" || f === "max" || f === "uzun")) { S.tas.sut[+i][f] = el.value; save(); tasGuncelle(); return; }
   if (id === "ben") { S.ben = el.value; var ok = benGecerli(); S.done.b1ad = ok ? 1 : 0; if (ok) S.ben = S.ben.replace(/^\s+/, ""); save(); var fb = $("fb-ben"); if (fb) fb.innerHTML = benFb(); rTabs(); rKick(3); benDegisti(); return; }
-  if (id === "oda") { var n = normOda(el.value); if (n !== el.value) { el.value = n; } S.oda = n; save(); clearTimeout(ayTimer); ayTimer = setTimeout(ayarDegisti, 500); return; }
-  if (id === "url" || id === "key") {
-    var v = el.value;
-    if (id === "key") {
-      var kt = anahtarTuru(v);
-      if (kt === "gizli") { el.value = ""; v = ""; T.keyUyari = t("This is a secret key (sb_secret_ or service_role)! It never goes into a browser or into code, because it skips the rules. We deleted it from the box and did not save it. Let's tell our teacher.", "Bu gizli bir anahtar (sb_secret_ ya da service_role)! Kuralları atladığı için tarayıcıya ve koda asla yazılmaz. Kutudan sildik, kaydetmedik. Öğretmenimize haber verelim."); }
-      else T.keyUyari = v && kt === "belirsiz" ? t("This does not look like a publishable key (sb_publishable_…). Let's check it.", "Bu bir publishable key'e (sb_publishable_…) benzemiyor. Kontrol edelim.") : "";
-      var ku = $("keyuyari"); if (ku) ku.innerHTML = T.keyUyari ? '<div class="warn">' + esc(T.keyUyari) + '</div>' : "";
-      S.ogr.anahtar = v;
-    } else S.ogr.url = v;
-    save(); clearTimeout(ayTimer); ayTimer = setTimeout(ayarDegisti, 500); return;
-  }
   if (id === "purl" || id === "pkey") {
     var pv = el.value;
     if (id === "pkey") {
       var pk = anahtarTuru(pv);
-      if (pk === "gizli") { el.value = ""; pv = ""; T.pkeyUyari = t("This is a secret key (sb_secret_ or service_role)! It skips the rules of our table, so it never goes into a browser or into code. We deleted it from the box and did not save it. We need the publishable key.", "Bu gizli bir anahtar (sb_secret_ ya da service_role)! Tablomuzun kurallarını atladığı için tarayıcıya ve koda asla yazılmaz. Kutudan sildik, kaydetmedik. Bize publishable key gerekiyor."); }
-      else T.pkeyUyari = pv && pk === "belirsiz" ? t("This does not look like a publishable key (sb_publishable_…). Let's check it.", "Bu bir publishable key'e (sb_publishable_…) benzemiyor. Kontrol edelim.") : "";
+      if (pk === "gizli") { el.value = ""; pv = ""; T.pkeyUyari = t("Stop! This is a secret key (it starts with sb_secret_, or it is service_role). It skips the rules of our table, so it never goes into a browser or into code. We deleted it from the box and saved nothing. Let's go back to Supabase and copy the key that starts with sb_publishable_. We show the secret key to nobody.", "Dur! Bu gizli bir anahtar (sb_secret_ ile başlıyor ya da service_role). Tablomuzun kurallarını atlar; bu yüzden tarayıcıya ve koda asla yazılmaz. Kutudan sildik, hiçbir yere kaydetmedik. Supabase'e dönüp sb_publishable_ ile başlayan anahtarı kopyalayalım. Gizli anahtarı kimseye göstermiyoruz."); }
+      else T.pkeyUyari = pv && pk === "belirsiz" ? t("This does not look like a publishable key: it should start with sb_publishable_. Let's copy it again.", "Bu bir publishable key'e benzemiyor: sb_publishable_ ile başlamalı. Yeniden kopyalayalım.") : "";
       var pu = $("pkeyuyari"); if (pu) pu.innerHTML = T.pkeyUyari ? '<div class="warn">' + esc(T.pkeyUyari) + '</div>' : "";
       S.kendi.anahtar = pv;
     } else S.kendi.url = pv;
     save(); T.ptest = null; drawPTest(); clearTimeout(ayTimer); ayTimer = setTimeout(r4dur, 500); return;
   }
   if (id === "ghkul" || id === "ghdepo") { if (id === "ghkul") S.gh.kul = el.value; else S.gh.depo = el.value; save(); var gl = $("ghlink"); if (gl) gl.innerHTML = ghLinkHTML(); return; }
-  if (id === "f3el") { T.elDeger = el.value; return; }
   if (id === "sname" || id === "scls") {
     if (id === "sname") S.name = el.value; else S.cls = el.value; save();
     var named = !!S.name.trim();
@@ -2377,12 +2279,11 @@ document.addEventListener("input", function(e){
 });
 document.addEventListener("change", function(e){
   var el = e.target;
-  if (el.id === "f3bugun") { S.f3.bugun = el.checked; save(); drawF3(); return; }
   if (el.hasAttribute && el.hasAttribute("data-done")) {
     var dk = el.getAttribute("data-done"), n = +el.getAttribute("data-n");
     S.done[dk] = el.checked ? 1 : 0; save();
     var card = el.closest(".adim"); if (card) card.classList.toggle("dn", el.checked);
-    rTabs(); rKick(n); return;
+    if (el.closest(".ad2")) adimGuncelle(); else { rTabs(); rKick(n); } return;
   }
   var f = el.getAttribute && el.getAttribute("data-f"), i = el.getAttribute && el.getAttribute("data-i");
   if (!f || !el.closest("#tasarim")) return;
@@ -2392,11 +2293,10 @@ document.addEventListener("change", function(e){
 });
 ["keyup", "click", "select"].forEach(function(ev){ document.addEventListener(ev, function(e){ var el = e.target; if (el && el.id === "ed4") T.caret4 = [el.selectionStart, el.selectionEnd]; }); });
 document.addEventListener("focusout", function(e){ var el = e.target; if (el && el.id === "ed4") { T.caret4 = [el.selectionStart, el.selectionEnd]; kodYaz(S.uyg.sekme, el.value); save(); } });
-document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "visible" && (T.panoGorunur || T.yans)) panoYokla(); });
 
 renderAll();
 setInterval(tick, 1000);
-window.__bt = {S:S, T:T, aktifSinif:aktifSinif, aktifProje:aktifProje, aktifUyg:aktifUyg, odaKodu:odaKodu, gonder:gonder, panoYokla:panoYokla, yerelRest:yerelRest, hataAcikla:hataAcikla, uygunMu:uygunMu, sqlKarsiligi:sqlKarsiligi, uygulamaBelgesi:uygulamaBelgesi, KURULUM_SQL:KURULUM_SQL, kod:kod, TD:TD, sqlUret:sqlUret, U4:U4, partDone:partDone, QUIZ:QUIZ};
+window.__bt = {S:S, T:T, aktifSinif:aktifSinif, aktifProje:aktifProje, aktifUyg:aktifUyg, odaKodu:odaKodu, gonder:gonder, yerelRest:yerelRest, hataAcikla:hataAcikla, uygunMu:uygunMu, sqlKarsiligi:sqlKarsiligi, uygulamaBelgesi:uygulamaBelgesi, KUR:KUR, ADIM_ID:ADIM_ID, kod:kod, TD:TD, sqlUret:sqlUret, U4:U4, partDone:partDone, QUIZ:QUIZ};
 })();
 </script>
 </body>
