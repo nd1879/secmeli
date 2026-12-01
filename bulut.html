@@ -1601,7 +1601,7 @@ function rKart(){
     h += '<h2>' + t("Part", "Bölüm") + ' ' + n + ' · ' + esc(L(PARTS[n - 1].s)) + '</h2><ol>' + K[n].map(function(s, i){ return '<li><span class="kutu"></span><span class="kno">' + (i + 1) + '.</span><span><b>' + esc(s.kart) + '</b> <span class="kg">· ' + t("We see: ", "Görüyoruz: ") + esc(s.kgor) + '</span></span></li>'; }).join("") + '</ol>';
   });
   h += '<h2>' + t("Part 4 · The real test", "Bölüm 4 · Asıl deneme") + '</h2><ol><li><span class="kutu"></span><span class="kno">1.</span><span><b>' + t("Make our app, add one row, then reload Table Editor in Supabase.", "Uygulamamızı üret, bir satır ekle, sonra Supabase'de Table Editor'ü yenile.") + '</b> <span class="kg">· ' + t("We see: our row is in our table in the cloud.", "Görüyoruz: satırımız buluttaki tablomuzda.") + '</span></span></li></ol>';
-  h += '<p class="ak-son">' + t("Stuck? Every step on the page has a Stuck? box. The secret key (sb_secret_) and the database password go nowhere. Supabase may change menu names over time.", "Takıldık mı? Sayfadaki her adımın bir Takıldıysak kutusu var. Gizli anahtar (sb_secret_) ve veritabanı parolası hiçbir yere yazılmaz. Supabase menü adlarını zamanla değiştirebilir.") + '</p>';
+  h += '<p class="ak-son">' + t("Stuck? Every step on the page has a Stuck? box. The secret key (sb_secret_) and the database password go nowhere.", "Takıldık mı? Sayfadaki her adımın bir Takıldıysak kutusu var. Gizli anahtar (sb_secret_) ve veritabanı parolası hiçbir yere yazılmaz.") + '</p>';
   el.innerHTML = h;
 }
 
