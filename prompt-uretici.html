@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4. Uygulama fikrinden prompta · ACI Seçmeli Ders</title>
+<!-- 15 Ara 10:57 kurucu: "BUNU HAZIRLIK DEĞİL seçmeli veritabanı dersine ekleyeceğiz" → secmeli/prompt-uretici.html (4. sayfa).
+     15 Ara 10:4x kurucu (10. sınıf dersi): "Uygulama fikrini girecek biz altta ona promptlar üreten bir site yapacağız. Neye ihtiyacı var hangi veritabanını
+     kullanmalı düşünmesini sağlayacağız. hangi platformlarda olsun o zaman ne yazması gerekiyor. Adım adım prompt generator ama çokk fazla detaylı" /
+     "böyle bir ünite" / "bugün yetişmezse fikir üretme için yapalım aynısını" → Adım 0 fikir üretme, Adım 1–6 karar, Adım 7 promptlar.
+     Hiçbir veri dışarı gitmez: yapay zekâ çağrısı yok, sunucu yok; durum yalnız bu tarayıcıda (localStorage "pu17"). -->
+<style>
+:root{--z:#0d0a17;--k:#171226;--k2:#201936;--c:#2e2650;--y:#ece8f7;--s:#a9a1c6;--n:#6ef3ff;--p:#ff5fd2;--g:#7dff9b;--o:#ffd34d;--r:#ff6b6b}
+*{box-sizing:border-box}
+html{font-size:clamp(15px,1.05vw,19px)}
+body{margin:0;background:var(--z);color:var(--y);font:1rem/1.55 "Avenir Next","Segoe UI","Helvetica Neue",Roboto,system-ui,sans-serif}
+main{max-width:62rem;margin:0 auto;padding:0 1.1rem 2rem}
+h1,h2,h3{line-height:1.2;margin:0 0 .6rem}
+h1{font-size:2.1rem;letter-spacing:-.01em}
+h1 .no{display:inline-block;color:var(--n);text-shadow:0 0 .7rem rgba(110,243,255,.6);margin-right:.4rem;font-family:ui-monospace,Menlo,monospace}
+h2{font-size:1.45rem}
+h3{font-size:1.1rem}
+p{margin:.3rem 0 .8rem}
+a{color:var(--n)}
+.giris{padding:1.6rem 0 .6rem}
+.giris .alt{color:var(--s);max-width:46rem}
+.serit{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0 1.2rem;position:sticky;top:0;z-index:5;background:linear-gradient(var(--z) 80%,transparent);padding:.5rem 0 .7rem}
+.serit button{border:2px solid var(--c);background:var(--k);color:var(--s);border-radius:999px;padding:.35rem .8rem;font:inherit;font-size:.86rem;cursor:pointer;min-height:2.4rem}
+.serit button.on{border-color:var(--n);color:var(--y);box-shadow:0 0 .6rem rgba(110,243,255,.35)}
+.serit button.bitti{border-color:var(--g);color:var(--g)}
+.adim{display:none;background:var(--k);border:2px solid var(--c);border-radius:1rem;padding:1.4rem 1.4rem 1.1rem;margin-bottom:1rem}
+.adim.on{display:block}
+.adim>.ust{display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap}
+.adim>.ust .rozet{font:700 .8rem ui-monospace,Menlo,monospace;color:var(--z);background:var(--n);border-radius:.4rem;padding:.15rem .45rem}
+.dusun{border-left:4px solid var(--o);background:rgba(255,211,77,.07);padding:.6rem .9rem;border-radius:0 .6rem .6rem 0;margin:.8rem 0}
+.dusun b{color:var(--o)}
+label.alan{display:block;margin:.9rem 0 .25rem;font-weight:700}
+label.alan small{display:block;font-weight:400;color:var(--s)}
+input[type=text],textarea,select{width:100%;background:var(--k2);color:var(--y);border:2px solid var(--c);border-radius:.6rem;padding:.6rem .75rem;font:inherit}
+textarea{min-height:4.6rem;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--n)}
+.kartlar{display:grid;grid-template-columns:repeat(auto-fill,minmax(15.5rem,1fr));gap:.7rem;margin:.6rem 0}
+.kart{position:relative;display:block;background:var(--k2);border:2px solid var(--c);border-radius:.8rem;padding:.8rem .9rem;cursor:pointer}
+.kart:hover{border-color:#4a3f7a}
+.kart input{position:absolute;opacity:0;pointer-events:none}
+.kart:has(input:checked){border-color:var(--n);box-shadow:0 0 .7rem rgba(110,243,255,.3)}
+.kart:has(input:focus-visible){outline:3px solid var(--o)}
+.kart b{display:block;margin-bottom:.2rem}
+.kart span{display:block;color:var(--s);font-size:.88rem}
+.kart .ek{color:var(--g);font-size:.8rem;margin-top:.35rem}
+.kart .ek.uyar{color:var(--o)}
+.dugmeler{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+button.d{border:2px solid var(--n);background:transparent;color:var(--y);border-radius:.7rem;padding:.6rem 1.1rem;font:inherit;font-weight:700;cursor:pointer;min-height:2.8rem}
+button.d.ana{background:var(--n);color:var(--z)}
+button.d.pembe{border-color:var(--p)}
+button.d:hover{filter:brightness(1.15)}
+.fikirler{display:grid;gap:.6rem;margin:.8rem 0}
+.fikir{background:var(--k2);border:2px solid var(--c);border-radius:.8rem;padding:.8rem .9rem;display:flex;gap:.8rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.fikir p{margin:0;flex:1 1 20rem}
+.ikili{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}
+@media(max-width:700px){.ikili{grid-template-columns:1fr}}
+.varlik{display:grid;grid-template-columns:12rem 1fr auto;gap:.5rem;margin:.4rem 0;align-items:center}
+@media(max-width:700px){.varlik{grid-template-columns:1fr}}
+.varlik button{border:2px solid var(--c);background:transparent;color:var(--s);border-radius:.5rem;padding:.4rem .7rem;cursor:pointer;font:inherit}
+table{border-collapse:collapse;width:100%;font-size:.88rem;margin:.6rem 0}
+th,td{border:1px solid var(--c);padding:.4rem .5rem;text-align:left;vertical-align:top}
+th{background:var(--k2)}
+tr.secili td{background:rgba(110,243,255,.09)}
+tr.secili td:first-child{box-shadow:inset 4px 0 0 var(--n)}
+.tablo-kap{overflow-x:auto}
+.oneri{border:2px solid var(--g);border-radius:.8rem;padding:.9rem 1rem;margin:.8rem 0;background:rgba(125,255,155,.05)}
+.oneri h3{color:var(--g)}
+.oneri ul{margin:.3rem 0 .4rem 1.1rem;padding:0}
+.tahmin-sonuc{font-weight:700;margin:.4rem 0}
+.ihtiyac{display:grid;grid-template-columns:12rem 1fr;gap:.35rem 1rem;background:var(--k2);border-radius:.8rem;padding:1rem;margin:.6rem 0}
+.ihtiyac dt{color:var(--s);font-weight:700}
+.ihtiyac dd{margin:0}
+@media(max-width:700px){.ihtiyac{grid-template-columns:1fr}.ihtiyac dd{margin-bottom:.5rem}}
+.uyari{border-left:4px solid var(--r);background:rgba(255,107,107,.07);padding:.5rem .8rem;border-radius:0 .5rem .5rem 0;margin:.5rem 0}
+.prompt{background:var(--k2);border:2px solid var(--c);border-radius:.8rem;margin:.8rem 0;overflow:hidden}
+.prompt>.bas{display:flex;gap:.6rem;align-items:center;justify-content:space-between;padding:.7rem .9rem;flex-wrap:wrap;border-bottom:1px solid var(--c)}
+.prompt>.bas h3{margin:0}
+.prompt>.bas .ne{color:var(--s);font-size:.85rem;flex-basis:100%}
+.prompt pre{margin:0;padding:.9rem;white-space:pre-wrap;word-wrap:break-word;font:.84rem/1.5 ui-monospace,Menlo,Consolas,monospace;color:#d9f7ff;max-height:24rem;overflow:auto}
+.prompt .kopya{border:2px solid var(--n);background:transparent;color:var(--n);border-radius:.5rem;padding:.35rem .8rem;font:inherit;font-weight:700;cursor:pointer;min-height:2.4rem}
+.prompt .kopya.oldu{border-color:var(--g);color:var(--g)}
+.nasil{counter-reset:n;list-style:none;padding:0;margin:.6rem 0}
+.nasil li{counter-increment:n;position:relative;padding-left:2.2rem;margin:.45rem 0}
+.nasil li::before{content:counter(n);position:absolute;left:0;top:.05rem;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--c);color:var(--n);font-weight:700;display:grid;place-items:center;font-size:.85rem}
+.gizlilik{color:var(--s);font-size:.85rem}
+#notes{background:#1b1430;border:2px dashed var(--p);border-radius:1rem;padding:1.2rem 1.3rem;margin-top:1.5rem}
+#notes h2{color:var(--p)}
+</style>
+<style>#foot,#notes{display:none}.ogretmen #foot,.ogretmen #notes{display:block}</style><script>if(/[?&]ogretmen\b/.test(location.search))document.documentElement.classList.add("ogretmen")</script></head>
+<body>
+<main>
+<section class="giris">
+  <p style="margin:0 0 .6rem"><a href="index.html">← Seçmeli ders</a></p><h1><span class="no">4.</span>Uygulama fikrinden prompta</h1>
+  <p class="alt">Aklındaki uygulamayı adım adım netleştiriyoruz: kim kullanacak, hangi platformda çalışacak, neye ihtiyacı var, hangi veritabanını kullanmalı. Sonunda yapay zekâya sırayla vereceğin, çok ayrıntılı promptlar hazır olacak.</p>
+  <p class="gizlilik">Yazdıkların hiçbir yere gönderilmez; yalnız bu tarayıcıda saklanır. Bu sayfa yapay zekâya bağlanmaz: promptları sen kopyalayıp kullanacağın yapay zekâ aracına yapıştırırsın.</p>
+</section>
+
+<nav class="serit" id="serit" aria-label="Adımlar"></nav>
+
+<!-- ADIM 0: FİKİR -->
+<section class="adim" data-adim="0" data-ad="0 · Fikir bul">
+  <div class="ust"><span class="rozet">ADIM 0</span><h2>Fikrin yok mu? Birlikte bulalım</h2></div>
+  <p>Fikrin varsa bu adımı geç. Yoksa önce bir alan, bir kullanıcı ve bir uygulama türü seç; site bunları birleştirip fikir tohumları üretsin. İyi bir fikir genelde <b>senin her gün gördüğün bir sorundan</b> çıkar.</p>
+  <div class="dusun"><b>Düşün:</b> Bugün okulda ya da evde seni sinirlendiren, zaman kaybettiren ya da unuttuğun bir şey oldu mu? Onu yaz; fikir oradan çıkabilir.</div>
+  <label class="alan" for="ilgi">Sevdiğin şeyler ve gördüğün sorunlar<small>Örnek: basketbol oynuyorum, takım antrenman saatlerini hep unutuyoruz; kütüphanede boş masa bulamıyorum.</small></label>
+  <textarea id="ilgi" data-k="ilgi" placeholder="Hobilerim, kulüplerim, sinir olduğum şeyler…"></textarea>
+  <div class="ikili">
+    <div><label class="alan" for="alan">Alan</label><select id="alan" data-k="alan"></select></div>
+    <div><label class="alan" for="kimIcin">Kimin için?</label><select id="kimIcin" data-k="kimIcin"></select></div>
+  </div>
+  <label class="alan" for="tur">Uygulama türü</label><select id="tur" data-k="tur"></select>
+  <div class="dugmeler"><button class="d ana" type="button" id="fikirUret">Fikir tohumu üret</button></div>
+  <div class="fikirler" id="fikirler" aria-live="polite"></div>
+  <h3 style="margin-top:1.2rem">Yapay zekâyla fikir üretme promptları</h3>
+  <p>Fikir tohumları yetmezse bu promptları kopyala, yapay zekâ aracına yapıştır. Promptlar yukarıda yazdıklarınla dolar.</p>
+  <div id="fikirPromptlari"></div>
+  <div class="dugmeler"><button class="d ana" type="button" data-git="1">Fikrim hazır → Adım 1</button></div>
+</section>
+
+<!-- ADIM 1: FİKRİ YAZ -->
+<section class="adim" data-adim="1" data-ad="1 · Fikir">
+  <div class="ust"><span class="rozet">ADIM 1</span><h2>Fikrini yaz</h2></div>
+  <div class="dusun"><b>Düşün:</b> "Herkes için" bir uygulama kimse için değildir. Tek bir kullanıcıyı gözünün önüne getir: kaç yaşında, gününü nasıl geçiriyor, uygulamanı ne zaman açıyor?</div>
+  <label class="alan" for="ad">Uygulamanın adı<small>Henüz yoksa geçici bir ad yaz.</small></label>
+  <input type="text" id="ad" data-k="ad" placeholder="Örnek: Antrenman Saati">
+  <label class="alan" for="fikir">Fikir (tek cümle)<small>"[Kimin] için [neyi] yapan bir uygulama"</small></label>
+  <textarea id="fikir" data-k="fikir" placeholder="Örnek: Okul takımlarındaki oyuncular için antrenman saatlerini ve değişiklikleri tek yerde gösteren bir uygulama."></textarea>
+  <label class="alan" for="sorun">Hangi sorunu çözüyor?<small>Bugün bu iş nasıl yapılıyor, neden kötü?</small></label>
+  <textarea id="sorun" data-k="sorun" placeholder="Örnek: Saatler WhatsApp grubunda kayboluyor, değişiklik olunca yarısı görmüyor."></textarea>
+  <div class="ikili">
+    <div><label class="alan" for="kim">Kim kullanacak?<small>Yaş, rol, nerede kullanır</small></label>
+    <textarea id="kim" data-k="kim" placeholder="Örnek: 14–18 yaş okul takımı oyuncuları ve antrenörleri; telefonda, okulda ve evde."></textarea></div>
+    <div><label class="alan" for="neden">Neden her hafta açsınlar?<small>Asıl sebep</small></label>
+    <textarea id="neden" data-k="neden" placeholder="Örnek: Antrenman değişince bildirim gelir; kim geliyor görülür."></textarea></div>
+  </div>
+  <label class="alan" for="benzer">Benzer uygulamalar ve senin farkın<small>Bilmiyorsan "bilmiyorum" yaz; Adım 7'deki ilk prompt araştırmana yardım eder.</small></label>
+  <textarea id="benzer" data-k="benzer" placeholder="Örnek: TeamSnap var ama İngilizce ve okul takımına göre karışık; bizimki tek ekran ve Türkçe."></textarea>
+  <div class="dugmeler"><button class="d" type="button" data-git="0">← Geri</button><button class="d ana" type="button" data-git="2">Devam → Platform</button></div>
+</section>
+
+<!-- ADIM 2: PLATFORM -->
+<section class="adim" data-adim="2" data-ad="2 · Platform">
+  <div class="ust"><span class="rozet">ADIM 2</span><h2>Hangi platformda çalışsın?</h2></div>
+  <div class="dusun"><b>Düşün:</b> Kullanıcın uygulamanı nerede açıyor: yolda telefonda mı, derste bilgisayarda mı? Telefon kamerası, konum ya da bildirim gerekiyor mu? Senin bilgisayarın ne (Windows, Mac, Chromebook)? iPhone uygulaması yazmak için Mac gerekir.</div>
+  <div class="kartlar" id="platformlar"></div>
+  <h3 style="margin-top:1rem">Kod yazma deneyimin</h3>
+  <p>Seçtiğin seviye, önerilen teknolojiyi ve promptların ne kadar açıklayıcı olacağını değiştirir.</p>
+  <div class="kartlar" id="seviyeler"></div>
+  <div class="oneri" id="platformOzet"></div>
+  <div class="dugmeler"><button class="d" type="button" data-git="1">← Geri</button><button class="d ana" type="button" data-git="3">Devam → Özellikler</button></div>
+</section>
+
+<!-- ADIM 3: ÖZELLİKLER -->
+<section class="adim" data-adim="3" data-ad="3 · Özellikler">
+  <div class="ust"><span class="rozet">ADIM 3</span><h2>Uygulaman neler yapacak?</h2></div>
+  <div class="dusun"><b>Düşün:</b> Her özellik iş demek. İlk sürüm için en önemli 3–5 özelliği seç; gerisini "sonraki sürüm" diye bırakabilirsin. Kartların altındaki yeşil yazı, o özelliğin neye ihtiyacı olduğunu söyler.</div>
+  <div class="kartlar" id="ozellikler"></div>
+  <p id="ozSayac" class="gizlilik"></p>
+  <div class="dugmeler"><button class="d" type="button" data-git="2">← Geri</button><button class="d ana" type="button" data-git="4">Devam → Veri ve veritabanı</button></div>
+</section>
+
+<!-- ADIM 4: VERİ -->
+<section class="adim" data-adim="4" data-ad="4 · Veritabanı">
+  <div class="ust"><span class="rozet">ADIM 4</span><h2>Ne saklıyorsun, nerede saklamalısın?</h2></div>
+  <p>Veritabanı, uygulama kapanınca kaybolmaması gereken bilgilerin durduğu yerdir. Doğru seçim üç soruya bağlı: veri <b>kimin</b>, <b>nerede</b> görülecek ve veriler <b>birbirine bağlı mı</b>?</p>
+  <h3>1. Uygulaman hangi bilgileri saklıyor?</h3>
+  <p>Her satıra bir "şey" ve onun özelliklerini yaz. Örnek: <i>Antrenman → tarih, saat, yer, takım</i></p>
+  <div id="varliklar"></div>
+  <div class="dugmeler" style="margin-top:.4rem"><button class="d" type="button" id="varlikEkle">+ Satır ekle</button><button class="d pembe" type="button" id="varlikOner">Özelliklerime göre öner</button></div>
+  <h3 style="margin-top:1.2rem">2. Veri kimin ve nerede görülecek?</h3>
+  <div class="kartlar" id="sahiplik"></div>
+  <h3 style="margin-top:1rem">3. Veriler birbirine bağlı mı?</h3>
+  <p class="gizlilik">Örnek: bir öğrencinin birçok notu var, her not bir derse ait. Bu tür bağlar "ilişkili veri"dir.</p>
+  <div class="kartlar" id="iliskiler"></div>
+  <h3 style="margin-top:1rem">4. Senin tahminin hangi veritabanı?</h3>
+  <p>Önce kendin tahmin et, sonra öneriyi aç ve karşılaştır.</p>
+  <div class="kartlar" id="tahminler"></div>
+  <div class="dugmeler"><button class="d ana" type="button" id="dbGoster">Öneriyi göster</button></div>
+  <div id="dbSonuc" aria-live="polite"></div>
+  <div class="dugmeler"><button class="d" type="button" data-git="3">← Geri</button><button class="d ana" type="button" data-git="5">Devam → Ekranlar</button></div>
+</section>
+
+<!-- ADIM 5: EKRANLAR -->
+<section class="adim" data-adim="5" data-ad="5 · Ekranlar">
+  <div class="ust"><span class="rozet">ADIM 5</span><h2>Hangi ekranlar olacak?</h2></div>
+  <div class="dusun"><b>Düşün:</b> Uygulamanı ilk kez açan biri sırayla hangi ekranları görür? Bir düğmeye basınca nereye gider? Önerilen ekranlar seçtiğin özelliklerden geliyor; çıkarabilir ya da ekleyebilirsin.</div>
+  <div class="kartlar" id="ekranlar"></div>
+  <label class="alan" for="ekEkran">Başka ekranlar<small>Virgülle ayır</small></label>
+  <input type="text" id="ekEkran" data-k="ekEkran" placeholder="Örnek: Takım seçme, Antrenör notları">
+  <div class="dugmeler"><button class="d" type="button" data-git="4">← Geri</button><button class="d ana" type="button" data-git="6">Devam → Plan</button></div>
+</section>
+
+<!-- ADIM 6: PLAN -->
+<section class="adim" data-adim="6" data-ad="6 · Plan">
+  <div class="ust"><span class="rozet">ADIM 6</span><h2>Süre, ekip ve çalışma biçimi</h2></div>
+  <div class="ikili">
+    <div><label class="alan" for="hafta">Kaç haftada bitireceksin?</label>
+    <select id="hafta" data-k="hafta"><option value="2">2 hafta</option><option value="4">4 hafta</option><option value="6">6 hafta</option><option value="8">8 hafta</option></select></div>
+    <div><label class="alan" for="ekip">Ekip</label>
+    <select id="ekip" data-k="ekip"><option value="tek">Tek başıma</option><option value="iki">2 kişi</option><option value="dort">3–4 kişilik ekip</option></select></div>
+  </div>
+  <div class="ikili">
+    <div><label class="alan" for="bilgisayar">Bilgisayarın</label>
+    <select id="bilgisayar" data-k="bilgisayar"><option value="Windows">Windows</option><option value="Mac">Mac</option><option value="Chromebook">Chromebook</option><option value="Linux">Linux</option></select></div>
+    <div><label class="alan" for="promptDil">Promptların dili</label>
+    <select id="promptDil" data-k="promptDil"><option value="tr">Türkçe</option><option value="trkod">Türkçe, koddaki adlar İngilizce</option></select></div>
+  </div>
+  <div class="dusun"><b>İpucu:</b> Yapay zekâ en iyi, işi küçük parçalara böldüğünde çalışır. Adım 7'deki promptları sırayla kullan; birini bitirmeden ötekine geçme.</div>
+  <div class="dugmeler"><button class="d" type="button" data-git="5">← Geri</button><button class="d ana" type="button" data-git="7">Promptlarımı üret →</button></div>
+</section>
+
+<!-- ADIM 7: ÇIKTI -->
+<section class="adim" data-adim="7" data-ad="7 · Promptlar">
+  <div class="ust"><span class="rozet">ADIM 7</span><h2>İhtiyaç listen ve promptların</h2></div>
+  <div id="eksikler"></div>
+  <h3>Neye ihtiyacın var?</h3>
+  <dl class="ihtiyac" id="ihtiyac"></dl>
+  <div id="uyarilar"></div>
+  <h3 style="margin-top:1.2rem">Nasıl kullanacaksın?</h3>
+  <ol class="nasil">
+    <li>Promptları <b>sırayla</b> kullan. Her prompt tek başına çalışır, çünkü içinde projenin özeti var.</li>
+    <li>Bir prompttan sonra yapay zekânın sorularını cevapla, verdiği adımı uygula, sonra "bitti" ya da aldığın hatayı yaz.</li>
+    <li>Yapay zekânın cevabını körü körüne kopyalama: anlamadığın her satırı "bu satır ne yapıyor?" diye sor.</li>
+    <li>Köşeli parantezli <b>[ ]</b> yerleri kendin doldur.</li>
+  </ol>
+  <div class="dugmeler"><button class="d" type="button" id="hepsiKopya">Hepsini kopyala</button><button class="d" type="button" id="indir">Metin dosyası olarak indir</button><button class="d" type="button" data-git="0">Baştan bak</button></div>
+  <div id="promptlar"></div>
+  <div class="dugmeler"><button class="d pembe" type="button" id="sifirla">Her şeyi sil ve yeni proje başlat</button></div>
+</section>
+
+<section id="notes" aria-label="Öğretmen notları">
+  <h2>Öğretmen notları (yalnız öğretmen görür)</h2>
+  <p><b>Hedef:</b> Öğrenci bir uygulama fikrini kullanıcı, platform, özellik, veri ve ekran olarak parçalara ayırır; veritabanı seçimini gerekçesiyle yapar; yapay zekâya küçük, bağlamlı ve sıralı istek vermeyi öğrenir.</p>
+  <p><b>40 dakikalık akış:</b> 5 dk: iyi prompt ile kötü prompt örneği ("bana uygulama yap" ve Adım 7'deki 1. prompt). 8 dk: Adım 0–1 (fikri olmayan Adım 0'dan başlar). 10 dk: Adım 2–4; Adım 4'te herkes önce tahmin eder, sonra öneriyi açar. Tahmini tutmayan 2–3 öğrenciye "neden farklı düşündün?" diye sorun. 7 dk: Adım 5–6. 10 dk: Adım 7; ilk promptu yapay zekâ aracında deneyen gönüllüler cevabı sınıfla paylaşır.</p>
+  <p><b>Tartışma soruları:</b> Aynı fikir neden bir öğrencide localStorage, ötekinde Supabase çıktı? Hangi özellik veritabanı ihtiyacını değiştirdi? Hesap ve giriş eklemek neden bulut gerektirir? Kişisel veri toplamak ne sorumluluk getirir?</p>
+  <p><b>Ödev önerisi:</b> 1. ve 2. promptu yapay zekâ aracında çalıştırıp çıktıyı (fikir eleştirisi ve MVP tablosu) teslim etmek; bir sonraki derste 3–4. prompt.</p>
+  <p><b>Not:</b> Sayfa hiçbir yapay zekâya ya da sunucuya bağlanmaz; öğrencinin yazdıkları yalnız kendi tarayıcısında kalır. Yapay zekâ araçlarının yaş koşulu ve okulun kullanım kuralı öğretmenin kararıdır.</p>
+</section>
+</main>
+<script>
+(function(){
+'use strict';
+var KEY = "pu17"; var ANAHTAR = KEY;
+var VARSAYILAN = {ilgi:'',alan:'',kimIcin:'',tur:'',ad:'',fikir:'',sorun:'',kim:'',neden:'',benzer:'',platform:'',seviye:'',ozellik:[],
+  varliklar:[{ad:'',alanlar:''}],sahip:'',iliski:'',tahmin:'',dbAcik:false,ekranlar:null,ekEkran:'',hafta:'4',ekip:'tek',bilgisayar:'Windows',promptDil:'tr',adim:0};
+var S;
+try { S = Object.assign({}, VARSAYILAN, JSON.parse(localStorage.getItem(ANAHTAR) || '{}')); } catch (e) { S = Object.assign({}, VARSAYILAN); }
+function kaydet(){ try { localStorage.setItem(ANAHTAR, JSON.stringify(S)); } catch (e) {} }
+function $(s, k){ return (k || document).querySelector(s); }
+function $$(s, k){ return Array.prototype.slice.call((k || document).querySelectorAll(s)); }
+function e(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function bos(v, yer){ v = (v || '').trim(); return v ? v : '[' + yer + ']'; }
+
+/* ---------- VERİ ---------- */
+var ALANLAR = ['Okul ve dersler','Spor ve antrenman','Müzik ve sanat','Çevre ve geri dönüşüm','Hayvanlar','Yemek ve mutfak','Ulaşım ve şehir','Para ve birikim','Gönüllülük ve yardımlaşma','Oyun ve eğlence','Kitap ve okuma','Zaman ve verimlilik','Kulüpler ve etkinlikler','Gezi ve keşif','İkinci el ve takas','Dil öğrenme'];
+var KIMLER = ['lise öğrencileri','öğretmenler','aileler','ilkokuldaki küçük kardeşler','yalnız yaşayan yaşlı komşular','mahalledeki küçük esnaf','okul kulüpleri','okul takımları ve sporcular','evcil hayvan sahipleri','şehre yeni taşınanlar','üniversiteye hazırlananlar'];
+var TURLER = [
+  {ad:'Takip ve ilerleme', c:'{kim} için, {alan} konusunda yaptıklarını kaydedip ilerlemesini grafikle gösteren bir uygulama'},
+  {ad:'Eşleştirme', c:'{kim} için, {alan} konusunda birbirini bulmasını sağlayan (ortak, arkadaş, gönüllü eşleştiren) bir uygulama'},
+  {ad:'Harita', c:'{kim} için, {alan} konusunda yakındaki yerleri ve etkinlikleri haritada gösteren bir uygulama'},
+  {ad:'Hatırlatıcı', c:'{kim} için, {alan} konusunda unutulan işleri doğru zamanda hatırlatan bir uygulama'},
+  {ad:'Oyunlaştırma', c:'{kim} için, {alan} konusundaki sıkıcı bir işi puan, rozet ve seriyle oyuna çeviren bir uygulama'},
+  {ad:'Topluluk ve soru-cevap', c:'{kim} için, {alan} konusunda soru sorup birbirine yardım ettiği bir topluluk uygulaması'},
+  {ad:'Takas ve ödünç', c:'{kim} için, {alan} konusunda kullanmadıkları şeyleri takas ettiği ya da ödünç verdiği bir uygulama'},
+  {ad:'Quiz ve öğrenme', c:'{kim} için, {alan} konusunu kısa testler ve kartlarla öğreten bir uygulama'},
+  {ad:'Birlikte planlama', c:'{kim} için, {alan} konusunda birlikte plan yapıp oylamayla karar verdiği bir uygulama'},
+  {ad:'Yapay zekâ yardımcısı', c:'{kim} için, {alan} konusunda sorularına yapay zekâyla öneri veren bir yardımcı uygulama'},
+  {ad:'Bilgi panosu', c:'{kim} için, {alan} konusundaki duyuruları ve değişiklikleri tek ekranda toplayan bir uygulama'}
+];
+var PLATFORM = {
+  web:{ad:'Web uygulaması', kisa:'Tarayıcıda açılır; telefon, tablet ve bilgisayarda çalışır. Mağaza onayı gerekmez, bir bağlantıyla paylaşılır.',
+    ek:'En kolay başlangıç', arti:['Her cihazda çalışır','Kurulum ve mağaza onayı yok','Bağlantıyla anında paylaşılır'], eksi:['Telefon özelliklerine (bildirim, arka plan) erişim sınırlı','İnternetsiz çalışması için ek iş gerekir'],
+    stack:{yeni:'HTML + CSS + JavaScript (kurulum gerektirmez)', python:'Python + Streamlit (Python ile web uygulaması)', orta:'HTML + CSS + JavaScript', iyi:'React (Vite) + JavaScript'},
+    araclar:{yeni:['VS Code','VS Code "Live Server" eklentisi','Chrome, Edge ya da Firefox'], python:['Python 3','VS Code','Streamlit kütüphanesi (pip install streamlit)'], orta:['VS Code','VS Code "Live Server" eklentisi','Chrome, Edge ya da Firefox'], iyi:['Node.js','VS Code','Chrome, Edge ya da Firefox']},
+    yayin:{yeni:'GitHub Pages, Netlify ya da Vercel: ücretsiz statik site', python:'Streamlit Community Cloud (GitHub deposundan yayın)', orta:'GitHub Pages, Netlify ya da Vercel', iyi:'Vercel ya da Netlify'}},
+  mobil:{ad:'Telefon uygulaması (iPhone + Android)', kisa:'Tek kodla iki telefonda çalışır. Kamera, bildirim ve konuma tam erişim.',
+    ek:'Node.js kurulumu gerekir', arti:['Telefon özelliklerine tam erişim','Tek kod, iki platform','Expo Go ile kendi telefonunda hemen denenir'], eksi:['Kurulum web uygulamasından zor','Mağazaya koymak ücretli hesap ister'],
+    stack:{yeni:'React Native + Expo (JavaScript)', python:'React Native + Expo (JavaScript; Python\'daki if, for ve fonksiyon mantığı aynıdır)', orta:'React Native + Expo (JavaScript)', iyi:'React Native + Expo (TypeScript) ya da Flutter (Dart)'},
+    araclar:{yeni:['Node.js','VS Code','Telefona Expo Go uygulaması'], python:['Node.js','VS Code','Telefona Expo Go uygulaması'], orta:['Node.js','VS Code','Telefona Expo Go uygulaması'], iyi:['Node.js','VS Code','Expo Go ya da emülatör']},
+    yayin:{_:'Önce Expo Go ile kendi telefonunda dene. Mağaza için App Store\'da Apple Developer Program (yıllık ücretli), Google Play\'de Google Play Console (tek seferlik kayıt ücreti) hesabı gerekir.'}},
+  ios:{ad:'Yalnız iPhone', kisa:'Apple\'ın kendi diliyle en akıcı iPhone uygulaması.',
+    ek:'Mac bilgisayar zorunlu', uyar:true, arti:['En iyi iPhone deneyimi','Apple\'ın hazır tasarım parçaları'], eksi:['Mac olmadan yapılamaz','Android kullanıcıları dışarıda kalır','App Store için yıllık ücretli hesap'],
+    stack:{_:'Swift + SwiftUI'}, araclar:{_:['Mac bilgisayar','Xcode (Mac App Store\'dan)','iPhone ya da Xcode simülatörü']},
+    yayin:{_:'Kendi iPhone\'unda Xcode ile dene; TestFlight ve App Store için Apple Developer Program (yıllık ücretli).'}},
+  android:{ad:'Yalnız Android', kisa:'Google\'ın resmî diliyle Android uygulaması.',
+    ek:'Windows, Mac ya da Linux olur', arti:['Her bilgisayarda geliştirilir','Kendi telefonuna APK ile kurulur'], eksi:['iPhone kullanıcıları dışarıda kalır','Android Studio ağır bir programdır'],
+    stack:{_:'Kotlin + Jetpack Compose'}, araclar:{_:['Android Studio','Android telefon ya da emülatör']},
+    yayin:{_:'APK ile kendi telefonuna kur; Google Play için Google Play Console (tek seferlik kayıt ücreti).'}},
+  masaustu:{ad:'Bilgisayar programı', kisa:'Windows ya da Mac\'te açılan pencereli program. Python derslerinde öğrendiklerinle başlayabilirsin.',
+    ek:'Python biliyorsan kolay', arti:['Python bilgin doğrudan işe yarar','İnternet gerekmez'], eksi:['Telefonda çalışmaz','Paylaşmak için dosya göndermek gerekir'],
+    stack:{_:'Python + Tkinter (pencere, düğme, liste)', iyi:'Python + Tkinter ya da Electron (JavaScript)'}, araclar:{_:['Python 3','VS Code ya da Thonny']},
+    yayin:{_:'.py dosyasını paylaş ya da PyInstaller ile tek dosyalık program yap.'}},
+  bilmiyorum:{ad:'Henüz bilmiyorum', kisa:'Web uygulamasıyla başlarız: telefonda da açılır, sonra telefon uygulamasına geçebilirsin.', ek:'Öneri: web', arti:[], eksi:[], yonlen:'web'}
+};
+var SEVIYE = {
+  yeni:{ad:'Hiç kod yazmadım', kisa:'Yapay zekâ her adımı tek tek ve açıklayarak versin.'},
+  python:{ad:'Python derslerindeki kadar', kisa:'print, input, if, for, while, liste ve fonksiyon biliyorum.'},
+  orta:{ad:'Biraz HTML/CSS/JavaScript', kisa:'Basit bir web sayfası yaptım.'},
+  iyi:{ad:'Proje yaptım', kisa:'Kendi başıma çalışan bir program yazdım.'}
+};
+var OZELLIK = [
+  {k:'hesap', ad:'Kullanıcı hesabı ve giriş', kisa:'Kayıt ol, giriş yap, çıkış yap.', ek:'Bulut veritabanı ve giriş sistemi gerekir',
+    detay:['E-posta ve şifreyle kayıt olma, giriş, çıkış','Şifremi unuttum (sıfırlama e-postası)','Şifre ASLA düz metin saklanmaz: veritabanı hizmetinin kendi giriş sistemi ({auth}) kullanılır','Giriş yapmamış kullanıcı korumalı ekranları göremez','Her kullanıcı yalnız kendi verisini değiştirebilir'],
+    kabul:['Yeni kullanıcı kayıt olur, çıkar, tekrar girer ve verilerini görür','Yanlış şifrede anlaşılır bir hata mesajı çıkar (teknik hata kodu değil)','Giriş yapmadan korumalı bir ekranın adresine gidince giriş ekranına yönlenir']},
+  {k:'kayit', ad:'Bilgileri kaydetme', kisa:'Ekle, listele, düzenle, sil. Uygulama kapanınca kaybolmaz.', ek:'Veritabanı gerekir',
+    detay:['Ekleme formu: zorunlu alanlar boş geçilemez','Liste: en yeni üstte; boşken "henüz bir şey yok, ilkini ekle" mesajı','Düzenleme ve silme (silmeden önce "emin misin?" sorusu)','Uygulama kapanıp açılınca veriler yerinde'],
+    kabul:['Bir kayıt ekleyip uygulamayı kapatıp açınca kayıt duruyor','Boş formla kaydet deyince hangi alanın eksik olduğu yazıyor','Silinen kayıt listeden ve veritabanından gidiyor']},
+  {k:'paylas', ad:'Kullanıcılar birbirini görür', kisa:'Bir kullanıcının eklediğini öteki kullanıcılar da görür.', ek:'Bulut veritabanı + erişim kuralları gerekir',
+    detay:['Herkese açık ve yalnız bana ait veriyi ayır','Kim neyi görebilir, kim neyi değiştirebilir kuralları ({kural})','Başkasının gönderisini silememe, yalnız kendi gönderisini düzenleme','Uygunsuz içerik için "bildir" düğmesi'],
+    kabul:['A kullanıcısının eklediğini B kullanıcısı kendi cihazında görüyor','B, A\'nın kaydını silemiyor (denedim, engellendi)','"Bildir" düğmesi kaydı yöneticinin görebileceği bir listeye ekliyor']},
+  {k:'canli', ad:'Anlık güncelleme / sohbet', kisa:'Sayfayı yenilemeden yeni mesaj ya da değişiklik görünür.', ek:'Gerçek zamanlı veritabanı gerekir',
+    detay:['Yeni kayıt ya da mesaj, sayfa yenilenmeden ekrana düşer ({canli})','Mesaj: gönderen, metin, saat','Okunmamış sayısı','İnternet kopunca kullanıcıya "bağlantı yok" göstergesi'],
+    kabul:['İki cihazda aynı ekran açıkken birinden yazılan mesaj ötekinde 2 saniye içinde görünüyor','İnternet kapatılınca uyarı çıkıyor, açılınca kendiliğinden düzeliyor']},
+  {k:'foto', ad:'Fotoğraf ya da dosya yükleme', kisa:'Kullanıcı resim ya da dosya ekler.', ek:'Dosya depolama gerekir',
+    detay:['Galeriden ya da kameradan resim seçme','Yüklemeden önce küçültme (ör. en uzun kenar 1280 piksel)','Dosyalar dosya deposunda ({depo}), veritabanında yalnız adresi','İzin verilen dosya türleri ve en büyük boyut sınırı'],
+    kabul:['Seçilen resim yükleniyor ve listede küçük resmi görünüyor','Çok büyük ya da yanlış türde dosyada anlaşılır uyarı çıkıyor']},
+  {k:'konum', ad:'Harita ve konum', kisa:'Yerleri haritada gösterir, kullanıcının konumunu kullanır.', ek:'Harita kütüphanesi + konum izni', uyar:true,
+    detay:['Harita: web için Leaflet + OpenStreetMap (ücretsiz ve açık)','Konum izni yalnız gerektiğinde ve nedeni açıklanarak istenir','İzin verilmezse uygulama yine çalışır (ör. il seçtirerek)','Kullanıcının tam konumu başkalarına gösterilmez'],
+    kabul:['Harita açılıyor ve kayıtlı yerler işaretli','Konum izni reddedilince uygulama çökmüyor, başka yol sunuyor']},
+  {k:'bildirim', ad:'Bildirim ve hatırlatma', kisa:'Belirli bir zamanda ya da bir şey değişince haber verir.', ek:'Platforma göre bildirim servisi',
+    detay:['Hangi olayda bildirim gideceği (ör. saat değişti, yeni mesaj)','Kullanıcı bildirimleri ayarlardan kapatabilir','Telefon uygulamasında Expo Notifications; web\'de tarayıcı bildirimi (Notification API) ya da e-posta','Gece saatlerinde bildirim göndermeme'],
+    kabul:['Hatırlatma saati gelince bildirim geliyor','Bildirimler kapatılınca gelmiyor']},
+  {k:'cevrimdisi', ad:'İnternetsiz çalışma', kisa:'İnternet yokken de açılır, bağlantı gelince eşitler.', ek:'Cihazda önbellek gerekir',
+    detay:['Son görülen veri cihazda saklanır','İnternetsiz eklenen kayıt "bekliyor" diye işaretlenir, bağlantı gelince gönderilir','Çakışma kuralı: aynı kayıt iki yerde değişirse hangisi kazanır'],
+    kabul:['Uçak modunda uygulama açılıyor ve son veriler görünüyor','Uçak modunda eklenen kayıt internet gelince buluta gidiyor']},
+  {k:'yz', ad:'Yapay zekâ özelliği', kisa:'Öneri, özet, sohbet ya da sınıflandırma.', ek:'Yapay zekâ API\'si + sunucu tarafı gerekir', uyar:true,
+    detay:['Yapay zekâ API anahtarı ASLA uygulamanın içinde (tarayıcıda ya da telefonda) durmaz; sunucu tarafında ({sunucu}) durur','Her istek para tutabilir: günlük istek sınırı','Kullanıcının kişisel bilgisi yapay zekâya gönderilmez ya da gönderilmeden önce açıkça söylenir','Yapay zekâ yanlış cevap verebilir: ekranda bunu belirten kısa not'],
+    kabul:['Yapay zekâ cevabı 10 saniye içinde geliyor; gelmezse anlaşılır hata','API anahtarı kaynak kodda ve GitHub\'da yok (aradım, bulamadım)']},
+  {k:'odeme', ad:'Ödeme ya da satın alma', kisa:'Ürün, abonelik ya da bağış.', ek:'Okul projesinde yalnız test modu', uyar:true,
+    detay:['Gerçek ödeme ALINMAZ: ödeme hizmetinin test modu ya da sahte "satın al" düğmesi','Gerçek ödeme almak genellikle 18 yaş, resmî kayıt ve vergi işlemi gerektirir','Kart bilgisi asla kendi veritabanımızda saklanmaz'],
+    kabul:['"Satın al" akışı test modunda baştan sona çalışıyor','Hiçbir yerde gerçek kart bilgisi istenmiyor']},
+  {k:'puan', ad:'Puan, rozet, sıralama', kisa:'Kullanıcıyı ödüllendirir, liderlik tablosu.', ek:'Veritabanı gerekir',
+    detay:['Puan kazanma kuralları (hangi eylem kaç puan)','Rozetler ve kazanma koşulları','Haftalık liderlik tablosu (isteyen adını gizleyebilir)','Hile önleme: puan sunucu tarafında hesaplanır'],
+    kabul:['Bir eylemden sonra puan artıyor ve tabloda sıra değişiyor','Kullanıcı tabloda adını gizleyebiliyor']},
+  {k:'takvim', ad:'Takvim ve tarih-saat', kisa:'Etkinlik, randevu, son tarih.', ek:'Tarih/saat dilimi dikkati',
+    detay:['Takvim görünümü (gün, hafta)','Tarihler veritabanında tek biçimde (ISO 8601) saklanır, ekranda Türkiye saatiyle gösterilir','Geçmiş tarihli kayıt uyarısı'],
+    kabul:['Eklenen etkinlik doğru gün ve saatte görünüyor','Gece yarısını geçen etkinlik doğru güne düşüyor']},
+  {k:'arama', ad:'Arama ve filtre', kisa:'Listede arama, kategoriye göre süzme.', ek:'Veritabanında sorgu',
+    detay:['Arama kutusu: yazdıkça sonuç (büyük-küçük harf ve Türkçe karakter duyarsız: "ı/i", "ş/s")','Kategori ve tarih filtresi','Sonuç yoksa "bulunamadı" ve öneri'],
+    kabul:['"istanbul" araması "İstanbul" kaydını buluyor','Filtre ve arama birlikte çalışıyor']},
+  {k:'yonetici', ad:'Yönetici paneli', kisa:'Bildirilen içerikleri inceleme, kullanıcı yönetme.', ek:'Rol ve yetki gerekir',
+    detay:['Kullanıcı rolleri: normal kullanıcı ve yönetici','Yönetici bildirilen içeriği gizler ya da siler','Yönetici yetkisi veritabanı kuralıyla korunur (yalnız arayüzde gizlemek yetmez)'],
+    kabul:['Normal kullanıcı yönetici ekranına adres yazarak giremiyor','Yöneticinin gizlediği içerik kimsede görünmüyor']},
+  {k:'cokdil', ad:'Türkçe ve İngilizce', kisa:'Kullanıcı dili seçer.', ek:'Metinler ayrı dosyada',
+    detay:['Ekrandaki tüm yazılar bir dil dosyasında (tr.json, en.json)','Dil seçimi ayarlarda ve hatırlanır','Tarih ve sayı biçimi dile göre'],
+    kabul:['Dil değişince bütün ekranlar değişiyor, kodun içinde unutulmuş yazı yok']},
+  {k:'kamera', ad:'Kamera ya da QR kod', kisa:'Kamerayla tarama ya da fotoğraf çekme.', ek:'Kamera izni', uyar:true,
+    detay:['Kamera izni yalnız gerektiğinde ve nedeni açıklanarak','QR kod okuma kütüphanesi','İzin verilmezse elle kod yazma yolu'],
+    kabul:['QR kod okutulunca doğru ekran açılıyor','Kamera izni reddedilince elle giriş yolu var']}
+];
+var SAHIP = {
+  cihaz:{ad:'Yalnız benim, yalnız bu cihazda', kisa:'Not defteri gibi. Başka cihazdan görmem gerekmiyor.'},
+  herYer:{ad:'Yalnız benim, ama her cihazdan', kisa:'Telefondan ekleyip bilgisayardan görmek istiyorum.'},
+  paylasim:{ad:'Birçok kişi paylaşıyor', kisa:'Kullanıcılar birbirinin verisini görüyor ya da birlikte düzenliyor.'}
+};
+var ILISKI = {
+  evet:{ad:'Evet, bağlı', kisa:'Örnek: öğrenci → notlar → dersler; kullanıcı → gönderiler → yorumlar.'},
+  hayir:{ad:'Hayır, çoğu ayrı', kisa:'Örnek: her kayıt kendi başına bir not, mesaj ya da ölçüm.'},
+  bilmiyorum:{ad:'Emin değilim', kisa:'Yapay zekâ 4. promptta birlikte bakacak.'}
+};
+var DB = {
+  yok:{ad:'Veritabanı gerekmiyor', yer:'—', hesap:'—', canli:'—', zorluk:'—', cevrimdisi:'—', model:'Veri yalnız uygulama açıkken bellekte'},
+  local:{ad:'Tarayıcı depolaması (localStorage / IndexedDB)', yer:'Yalnız bu cihazın tarayıcısı', hesap:'Yok', canli:'Yok', zorluk:'Çok kolay', cevrimdisi:'Evet', model:'Anahtar → JSON metni'},
+  sqlite:{ad:'SQLite', yer:'Cihazdaki tek bir dosya', hesap:'Yok', canli:'Yok', zorluk:'Kolay (SQL öğrenirsin)', cevrimdisi:'Evet', model:'Tablolar (SQL)'},
+  supabase:{ad:'Supabase (PostgreSQL)', yer:'Bulut (internet)', hesap:'Var (Supabase Auth)', canli:'Var (Realtime)', zorluk:'Orta', cevrimdisi:'Kendin yapmalısın', model:'Tablolar (SQL); ilişkiler güçlü'},
+  firebase:{ad:'Firebase Cloud Firestore', yer:'Bulut (internet)', hesap:'Var (Firebase Authentication)', canli:'Var, çok güçlü', zorluk:'Orta', cevrimdisi:'Var (yerleşik önbellek)', model:'Dokümanlar (NoSQL); ilişkiler zayıf'}
+};
+var VARLIK_ONER = {
+  hesap:['Kullanıcı','ad, e-posta, profil fotoğrafı, kayıt tarihi'],
+  paylas:['Gönderi','başlık, metin, yazan kullanıcı, tarih, herkese açık mı'],
+  canli:['Mesaj','gönderen, alan ya da grup, metin, saat, okundu mu'],
+  foto:['Dosya','dosya adresi, ekleyen kullanıcı, tür, boyut, tarih'],
+  konum:['Yer','ad, enlem, boylam, açıklama, ekleyen'],
+  puan:['Puan','kullanıcı, eylem, puan, tarih'],
+  takvim:['Etkinlik','başlık, tarih, başlangıç saati, bitiş saati, yer'],
+  yonetici:['Bildirim (şikâyet)','bildirilen içerik, bildiren, neden, durum'],
+  kayit:['Kayıt','başlık, açıklama, kategori, oluşturma tarihi']
+};
+
+/* ---------- ADIMLAR ---------- */
+var ADIMLAR = $$('.adim');
+function serit(){
+  var n = $('#serit'); n.innerHTML = '';
+  ADIMLAR.forEach(function(a, i){
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = a.getAttribute('data-ad');
+    if (i === S.adim) { b.className = 'on'; b.setAttribute('aria-current', 'step'); } else if (dolu(i)) b.className = 'bitti';
+    b.onclick = function(){ git(i); }; n.appendChild(b);
+  });
+}
+function dolu(i){
+  if (i === 0) return !!(S.fikir || '').trim();
+  if (i === 1) return !!((S.fikir || '').trim() && (S.kim || '').trim());
+  if (i === 2) return !!(S.platform && S.seviye);
+  if (i === 3) return S.ozellik.length > 0;
+  if (i === 4) return !!(S.sahip && S.dbAcik);
+  if (i === 5) return ekranListesi().length > 0;
+  if (i === 6) return true;
+  return false;
+}
+function git(i){
+  S.adim = i; kaydet();
+  ADIMLAR.forEach(function(a, j){ a.classList.toggle('on', j === i); });
+  serit();
+  if (i === 2) platformOzet();
+  if (i === 4) { varliklar(); if (S.dbAcik) dbGoster(); }
+  if (i === 5) ekranlar();
+  if (i === 7) cikti();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+$$('[data-git]').forEach(function(b){ b.addEventListener('click', function(){ git(+b.getAttribute('data-git')); }); });
+
+/* basit alanlar */
+function secenekDoldur(id, liste, ilk){
+  var s = $('#' + id); s.innerHTML = '<option value="">' + ilk + '</option>' + liste.map(function(x){ return '<option>' + e(x) + '</option>'; }).join('');
+}
+secenekDoldur('alan', ALANLAR, 'Rastgele');
+secenekDoldur('kimIcin', KIMLER, 'Rastgele');
+secenekDoldur('tur', TURLER.map(function(t){ return t.ad; }), 'Rastgele');
+$$('[data-k]').forEach(function(el){
+  var k = el.getAttribute('data-k'); if (S[k] != null) el.value = S[k];
+  el.addEventListener('input', function(){ S[k] = el.value; kaydet(); if (k === 'ilgi' || k === 'alan' || k === 'kimIcin' || k === 'tur') fikirPromptlari(); });
+});
+
+/* kartlı seçimler */
+function kartlar(kapId, ad, nesne, tip, secili, degisti){
+  var kap = $('#' + kapId); kap.innerHTML = '';
+  Object.keys(nesne).forEach(function(k){
+    var o = nesne[k], l = document.createElement('label'); l.className = 'kart';
+    var sec = tip === 'checkbox' ? secili().indexOf(k) >= 0 : secili() === k;
+    l.innerHTML = '<input type="' + tip + '" name="' + ad + '" value="' + k + '"' + (sec ? ' checked' : '') + '><b>' + e(o.ad) + '</b><span>' + e(o.kisa || '') + '</span>' + (o.ek ? '<span class="ek' + (o.uyar ? ' uyar' : '') + '">' + e(o.ek) + '</span>' : '');
+    $('input', l).addEventListener('change', function(ev){ degisti(k, ev.target.checked); kaydet(); serit(); });
+    kap.appendChild(l);
+  });
+}
+kartlar('platformlar', 'platform', PLATFORM, 'radio', function(){ return S.platform; }, function(k){ S.platform = k; platformOzet(); });
+kartlar('seviyeler', 'seviye', SEVIYE, 'radio', function(){ return S.seviye; }, function(k){ S.seviye = k; platformOzet(); });
+var OZ = {}; OZELLIK.forEach(function(o){ OZ[o.k] = o; });
+kartlar('ozellikler', 'ozellik', OZ, 'checkbox', function(){ return S.ozellik; }, function(k, on){
+  S.ozellik = S.ozellik.filter(function(x){ return x !== k; }); if (on) S.ozellik.push(k); S.dbAcik = false; ozSayac();
+});
+kartlar('sahiplik', 'sahip', SAHIP, 'radio', function(){ return S.sahip; }, function(k){ S.sahip = k; S.dbAcik = false; $('#dbSonuc').innerHTML = ''; });
+kartlar('iliskiler', 'iliski', ILISKI, 'radio', function(){ return S.iliski; }, function(k){ S.iliski = k; S.dbAcik = false; $('#dbSonuc').innerHTML = ''; });
+var TAHMIN = {local:{ad:DB.local.ad, kisa:'Yalnız bu cihaz, en basit'}, sqlite:{ad:'SQLite', kisa:'Cihazda dosya, SQL tabloları'}, supabase:{ad:DB.supabase.ad, kisa:'Bulut, SQL tabloları, giriş sistemi'}, firebase:{ad:DB.firebase.ad, kisa:'Bulut, dokümanlar, anlık güncelleme'}, yok:{ad:'Hiç gerekmez', kisa:'Kaydedilecek bir şey yok'}};
+kartlar('tahminler', 'tahmin', TAHMIN, 'radio', function(){ return S.tahmin; }, function(k){ S.tahmin = k; });
+function ozSayac(){
+  var n = S.ozellik.length;
+  $('#ozSayac').textContent = n === 0 ? 'Henüz özellik seçmedin.' : n + ' özellik seçtin.' + (n > 6 ? ' İlk sürüm için çok fazla olabilir: hangileri gerçekten şart?' : '');
+}
+ozSayac();
+
+/* ---------- PLATFORM ---------- */
+function platKey(){ return S.platform === 'bilmiyorum' || !S.platform ? 'web' : S.platform; }
+function sec(o, sev){ return o[sev] || o._ || o.yeni; }
+function stack(){ var p = PLATFORM[platKey()]; return sec(p.stack, S.seviye || 'yeni'); }
+function araclar(){ var p = PLATFORM[platKey()]; return sec(p.araclar, S.seviye || 'yeni'); }
+function yayin(){ var p = PLATFORM[platKey()]; return sec(p.yayin, S.seviye || 'yeni'); }
+function platformOzet(){
+  var k = $('#platformOzet');
+  if (!S.platform) { k.innerHTML = '<p>Bir platform seç; burada artıları, eksileri ve kullanacağın teknoloji görünecek.</p>'; return; }
+  var p = PLATFORM[S.platform], gp = PLATFORM[platKey()];
+  var h = '<h3>' + e(p.ad) + (S.platform === 'bilmiyorum' ? ' → öneri: ' + e(gp.ad) : '') + '</h3>';
+  h += '<p>' + e(p.kisa) + '</p>';
+  if (gp.arti.length) h += '<p><b>Artıları:</b></p><ul>' + gp.arti.map(function(x){ return '<li>' + e(x) + '</li>'; }).join('') + '</ul><p><b>Eksileri:</b></p><ul>' + gp.eksi.map(function(x){ return '<li>' + e(x) + '</li>'; }).join('') + '</ul>';
+  h += '<p><b>Teknoloji' + (S.seviye ? '' : ' (seviyeni seçince netleşir)') + ':</b> ' + e(stack()) + '</p><p><b>Kuracakların:</b> ' + e(araclar().join(', ')) + '</p>';
+  if (S.platform === 'ios') h += '<div class="uyari">iPhone uygulaması yalnız Mac bilgisayarda Xcode ile yazılır. Mac\'in yoksa "Telefon uygulaması (iPhone + Android)" ya da "Web uygulaması" seç.</div>';
+  k.innerHTML = h;
+}
+
+/* ---------- FİKİR ---------- */
+function rast(l){ return l[Math.floor(Math.random() * l.length)]; }
+function kucuk(s){ return s.replace(/İ/g, 'i').replace(/I/g, 'ı').toLowerCase(); }
+$('#fikirUret').addEventListener('click', function(){
+  var kap = $('#fikirler'); kap.innerHTML = '';
+  for (var i = 0; i < 3; i++) {
+    var alan = S.alan || rast(ALANLAR), kim = S.kimIcin || rast(KIMLER), tur = S.tur ? TURLER.filter(function(t){ return t.ad === S.tur; })[0] : rast(TURLER);
+    var cumle = tur.c.replace('{kim}', kim.charAt(0).toUpperCase() + kim.slice(1)).replace('{alan}', kucuk(alan));
+    var d = document.createElement('div'); d.className = 'fikir';
+    d.innerHTML = '<p>' + e(cumle) + '.<br><span class="gizlilik">' + e(tur.ad) + ' · ' + e(alan) + '</span></p><button class="d" type="button">Bu fikri seç</button>';
+    (function(c, k){ $('button', d).onclick = function(){ S.fikir = c + '.'; if (!(S.kim || '').trim()) S.kim = k; $('#fikir').value = S.fikir; $('#kim').value = S.kim; kaydet(); git(1); }; })(cumle, kim);
+    kap.appendChild(d);
+  }
+});
+function fikirPromptlari(){
+  var ilgi = bos(S.ilgi, 'hobilerin, kulüplerin, gördüğün sorunlar'), alan = S.alan || '[istediğin alan ya da "fark etmez"]', kim = S.kimIcin || '[kimin için ya da "fark etmez"]';
+  var p1 = 'Sen yaratıcı bir ürün tasarımcısı ve sabırlı bir öğretmensin. Ben 10. sınıf öğrencisiyim ve okulda yapay zekâ yardımıyla bir uygulama yapacağım.\n\n'
+    + 'BENİM HAKKIMDA\n- İlgi alanlarım ve gördüğüm sorunlar: ' + ilgi + '\n- Düşündüğüm alan: ' + alan + '\n- Düşündüğüm kullanıcılar: ' + kim + '\n- Kod deneyimim: ' + (S.seviye ? SEVIYE[S.seviye].ad : '[hiç / Python derslerindeki kadar / biraz web / proje yaptım]') + '\n- Süre: ' + (S.hafta || 4) + ' hafta\n\n'
+    + 'GÖREV\n1. Önce benim günümü anlamak için bana 5 kısa soru sor (okul, ev, hobiler, beni zorlayan şeyler). Cevaplarımı bekle.\n'
+    + '2. Cevaplarımdan sonra 10 uygulama fikri öner. Her fikir için:\n   a) Tek cümlelik fikir: "[Kimin] için [neyi] yapan bir uygulama"\n   b) Çözdüğü gerçek sorun ve bu sorunu bugün insanların nasıl çözdüğü\n   c) Kullanıcı bu uygulamayı neden her hafta açar?\n   d) Ana 3 özellik\n   e) Benzer bir uygulama varsa adı ve bizim farkımız (emin değilsen "emin değilim" yaz, uydurma)\n   f) Zorluk (1–5) ve ' + (S.hafta || 4) + ' haftada yapılabilir mi?\n   g) Kullanıcı hesabı ve bulut veritabanı gerekir mi?\n'
+    + '3. Sonra 10 fikri şu ölçütlerle 1–5 puanlayan bir tablo yap: sorunun gerçekliği, benim ilgime uygunluğu, yapılabilirlik, özgünlük, sınıfta gösterilince etkisi.\n'
+    + '4. En iyi 3 fikri seç ve her biri için ilk sürümde (MVP) olması gereken en küçük özellik listesini yaz.\n\n'
+    + 'KURALLAR\n- Gerçek ödeme almayı, sağlık teşhisi koymayı ya da çocukların hassas kişisel verisini toplamayı gerektiren fikir önerme.\n- Basit ama gerçekten işe yarayan fikirler, "dünyayı değiştirecek" ama yapılamayacak fikirlerden iyidir.\n- Türkçe ve kısa yaz; tabloyu tablo olarak ver.';
+  var p2 = 'Sen sert ama adil bir yatırımcısın. Aşağıdaki uygulama fikrimi zorla ki zayıf yanlarını şimdiden göreyim.\n\nFİKRİM: ' + bos(S.fikir, 'tek cümlelik fikrin') + '\nKULLANICILAR: ' + bos(S.kim, 'kim kullanacak') + '\n\n'
+    + 'GÖREV\n1. Bu fikre karşı en güçlü 7 itirazı yaz (ör. "insanlar bunun yerine WhatsApp kullanır", "kimse veri girmeye üşenir").\n2. Her itiraz için fikri nasıl değiştirirsem itirazın zayıflayacağını öner.\n3. Fikri 2 saatte sınayabileceğim 3 küçük deney öner (ör. 10 sınıf arkadaşıma şu soruyu sor, kâğıt üzerinde prototip göster).\n4. Sonunda: "Bu fikirle devam et / değiştir / bırak" önerini gerekçesiyle ver.';
+  var p3 = 'Uygulama fikrimi ilk sürüm (MVP) için küçültmeme yardım et.\n\nFİKRİM: ' + bos(S.fikir, 'tek cümlelik fikrin') + '\nSÜRE: ' + (S.hafta || 4) + ' hafta, ' + ekipYazi() + '\n\n'
+    + 'GÖREV\n1. Fikrin "olmazsa olmaz" tek bir işini bul: kullanıcı uygulamayı yalnız bunun için açsa bile değer mi?\n2. Akla gelebilecek tüm özellikleri listele, sonra her birini "ilk sürüm", "ikinci sürüm", "hiç gerekmez" diye ayır ve nedenini yaz.\n3. İlk sürümün kullanıcı akışını 5 adımda yaz (uygulamayı açtım → ... → işim bitti).\n4. İlk sürümün bir hesap/giriş ve bulut veritabanı olmadan yapılıp yapılamayacağını söyle.';
+  $('#fikirPromptlari').innerHTML = promptKart('A', 'Fikir üret', 'Hiç fikrin yoksa: yapay zekâ önce seni tanır, sonra 10 fikir önerip puanlar.', p1)
+    + promptKart('B', 'Fikrimi zorla', 'Bir fikrin olunca: zayıf yanlarını gör, küçük deneylerle sına.', p2)
+    + promptKart('C', 'Fikri küçült (MVP)', 'Fikir büyük geldiyse: ilk sürüme sığacak en küçük hâli.', p3);
+  kopyaBagla($('#fikirPromptlari'));
+}
+function ekipYazi(){ return {tek:'tek başıma', iki:'2 kişilik ekip', dort:'3–4 kişilik ekip'}[S.ekip] || 'tek başıma'; }
+
+/* ---------- VERİ / VERİTABANI ---------- */
+function varliklar(){
+  var kap = $('#varliklar'); kap.innerHTML = '';
+  if (!S.varliklar.length) S.varliklar.push({ad:'', alanlar:''});
+  S.varliklar.forEach(function(v, i){
+    var d = document.createElement('div'); d.className = 'varlik';
+    d.innerHTML = '<input type="text" aria-label="Şey ' + (i + 1) + '" placeholder="Şey (ör. Antrenman)"><input type="text" aria-label="Özellikleri ' + (i + 1) + '" placeholder="Özellikleri, virgülle (ör. tarih, saat, yer, takım)"><button type="button" aria-label="Satırı sil">Sil</button>';
+    var ins = $$('input', d); ins[0].value = v.ad; ins[1].value = v.alanlar;
+    ins[0].oninput = function(){ v.ad = ins[0].value; kaydet(); };
+    ins[1].oninput = function(){ v.alanlar = ins[1].value; kaydet(); };
+    $('button', d).onclick = function(){ S.varliklar.splice(i, 1); kaydet(); varliklar(); };
+    kap.appendChild(d);
+  });
+}
+$('#varlikEkle').onclick = function(){ S.varliklar.push({ad:'', alanlar:''}); kaydet(); varliklar(); };
+$('#varlikOner').onclick = function(){
+  var var_ = S.varliklar.filter(function(v){ return (v.ad || '').trim(); });
+  var adlar = var_.map(function(v){ return kucuk(v.ad.trim()); });
+  S.ozellik.forEach(function(k){ var o = VARLIK_ONER[k]; if (o && adlar.indexOf(kucuk(o[0])) < 0) { var_.push({ad:o[0], alanlar:o[1]}); adlar.push(kucuk(o[0])); } });
+  if (!var_.length) var_.push({ad:'Kayıt', alanlar:'başlık, açıklama, tarih'});
+  S.varliklar = var_; kaydet(); varliklar();
+};
+function dbSec(){
+  var oz = {}; S.ozellik.forEach(function(k){ oz[k] = 1; });
+  var p = platKey(), neden = [], k, alt, altNeden;
+  var bulut = oz.hesap || oz.paylas || oz.canli || oz.yonetici || oz.yz || S.sahip === 'herYer' || S.sahip === 'paylasim';
+  var veri = bulut || oz.kayit || oz.puan || oz.takvim || oz.foto || S.sahip === 'cihaz' || S.varliklar.some(function(v){ return (v.ad || '').trim(); });
+  if (!veri) {
+    return {k:'yok', neden:['Kaydedilecek bir bilgi seçmedin: uygulama kapanınca sıfırlanması sorun değilse veritabanı gerekmez.','Sonradan "Bilgileri kaydetme" eklersen ' + (p === 'web' ? 'tarayıcı depolamasıyla' : 'SQLite ile') + ' başla.'], alt:(p === 'web' ? 'local' : 'sqlite'), altNeden:'Kullanıcı ayarlarını ya da yüksek skoru hatırlamak istersen.'};
+  }
+  if (!bulut) {
+    k = (p === 'web' && S.seviye !== 'python') ? 'local' : 'sqlite';
+    neden.push(S.sahip === 'cihaz' ? 'Veri yalnız senin ve yalnız bu cihazda: internete ya da hesaba gerek yok.' : 'Hesap, paylaşım ya da anlık güncelleme seçmedin: veri cihazda kalabilir.');
+    if (k === 'local') neden.push('Web uygulamasında tarayıcının kendi deposu kurulum istemez: birkaç satır JavaScript yeter.', 'Az veri (birkaç yüz kayıt) için localStorage, fotoğraf ya da binlerce kayıt için IndexedDB.');
+    else neden.push(p === 'masaustu' || S.seviye === 'python' ? 'Python\'un içinde SQLite hazır gelir (import sqlite3): ayrıca bir şey kurmazsın.' : 'Telefon ve bilgisayar uygulamalarında cihazdaki en yaygın veritabanı SQLite\'tır.', 'SQL tablolarıyla çalışırsın: ileride bulut veritabanına (PostgreSQL) geçmek kolaylaşır.');
+    if (oz.foto) neden.push('Dikkat: fotoğraflar cihazda çok yer kaplar; küçültüp sakla.');
+    alt = 'supabase'; altNeden = 'Verini başka cihazdan da görmek ya da arkadaşlarınla paylaşmak istersen buluta geçersin.';
+    return {k:k, neden:neden, alt:alt, altNeden:altNeden};
+  }
+  k = 'supabase';
+  var firebaseIyi = S.iliski === 'hayir' && (oz.canli || oz.cevrimdisi);
+  if (firebaseIyi) k = 'firebase';
+  if (oz.hesap) neden.push('Kullanıcı hesabı var: şifreleri kendin saklamazsın, ' + (k === 'supabase' ? 'Supabase Auth' : 'Firebase Authentication') + ' güvenli giriş sistemini hazır verir.');
+  if (S.sahip === 'paylasim' || oz.paylas) neden.push('Veri birçok kişi arasında paylaşılıyor: herkesin ulaştığı ortak bir yerde, yani bulutta durmalı.');
+  else if (S.sahip === 'herYer') neden.push('Aynı veriyi farklı cihazlardan görmek istiyorsun: veri bulutta durmalı.');
+  if (k === 'supabase') {
+    if (S.iliski === 'evet') neden.push('Verilerin birbirine bağlı: SQL tabloları ve ilişkiler (ör. öğrenci → not → ders) PostgreSQL\'in en güçlü yanı.');
+    else if (S.iliski === 'bilmiyorum' || !S.iliski) neden.push('İlişkileri henüz bilmiyorsun: SQL tablolarıyla başlamak, sonradan ilişki eklemeyi kolaylaştırır.');
+    if (oz.canli) neden.push('Anlık güncelleme Supabase Realtime ile yapılır.');
+    if (oz.yonetici || oz.paylas) neden.push('"Kim neyi görebilir" kuralları Row Level Security (RLS) ile doğrudan veritabanında yazılır.');
+    if (oz.arama) neden.push('Arama ve filtre SQL sorgularıyla kolay.');
+    alt = 'firebase'; altNeden = 'Verilerin birbirine bağlı değilse ve en çok anlık güncelleme (sohbet gibi) ya da internetsiz çalışma önemliyse.';
+  } else {
+    neden.push('Verilerin çoğu birbirinden bağımsız ve ' + (oz.canli ? 'anlık güncelleme' : 'internetsiz çalışma') + ' önemli: Firestore bu ikisinde çok güçlü.');
+    if (oz.cevrimdisi) neden.push('Firestore internetsizken yazılanı saklar, bağlantı gelince kendisi gönderir.');
+    alt = 'supabase'; altNeden = 'Verilerin arasında çok bağlantı varsa (öğrenci → not → ders) ya da SQL öğrenmek istiyorsan.';
+  }
+  if (oz.foto) neden.push('Fotoğraflar veritabanına değil dosya deposuna (' + (k === 'supabase' ? 'Supabase Storage' : 'Cloud Storage for Firebase') + ') konur; veritabanında yalnız adresi durur.');
+  if (oz.yz) neden.push('Yapay zekâ anahtarı sunucu tarafında durmalı: ' + (k === 'supabase' ? 'Supabase Edge Functions' : 'Cloud Functions for Firebase') + '.');
+  if (p === 'masaustu' || (p === 'web' && S.seviye === 'python')) neden.push('Python\'dan da bağlanılır (Supabase için "supabase" Python kütüphanesi).');
+  neden.push('İki hizmetin de ücretsiz kullanım katmanı var; sınırlar değişebilir, hesabı açarken sağlayıcının fiyat sayfasına bak.');
+  return {k:k, neden:neden, alt:alt, altNeden:altNeden};
+}
+function dbGoster(){
+  if (!S.sahip) { $('#dbSonuc').innerHTML = '<div class="uyari">Önce 2. soruyu cevapla: veri kimin ve nerede görülecek?</div>'; return; }
+  S.dbAcik = true; kaydet(); serit();
+  var r = dbSec(), d = DB[r.k], h = '';
+  if (S.tahmin) h += '<p class="tahmin-sonuc">' + (S.tahmin === r.k ? '✓ Tahminin tuttu: ' + e(DB[r.k].ad) + '.' : 'Senin tahminin: ' + e(TAHMIN[S.tahmin].ad) + '. Öneri farklı çıktı; aşağıdaki gerekçeleri oku ve hangisinin daha doğru olduğunu düşün. Yanlış diye bir şey yok: gerekçen güçlüyse kendi seçimini koruyabilirsin.') + '</p>';
+  h += '<div class="oneri"><h3>Önerilen: ' + e(d.ad) + '</h3><p><b>Neden?</b></p><ul>' + r.neden.map(function(x){ return '<li>' + e(x) + '</li>'; }).join('') + '</ul>';
+  if (r.alt) h += '<p><b>Alternatif: ' + e(DB[r.alt].ad) + '</b>: ' + e(r.altNeden) + '</p>';
+  h += '</div><div class="tablo-kap"><table><thead><tr><th>Seçenek</th><th>Veri nerede?</th><th>Hesap/giriş</th><th>Anlık güncelleme</th><th>İnternetsiz</th><th>Veri biçimi</th><th>Zorluk</th></tr></thead><tbody>';
+  ['local','sqlite','supabase','firebase'].forEach(function(x){ var o = DB[x]; h += '<tr' + (x === r.k ? ' class="secili"' : '') + '><td><b>' + e(o.ad) + '</b></td><td>' + e(o.yer) + '</td><td>' + e(o.hesap) + '</td><td>' + e(o.canli) + '</td><td>' + e(o.cevrimdisi) + '</td><td>' + e(o.model) + '</td><td>' + e(o.zorluk) + '</td></tr>'; });
+  h += '</tbody></table></div>';
+  $('#dbSonuc').innerHTML = h;
+}
+$('#dbGoster').onclick = dbGoster;
+
+/* ---------- EKRANLAR ---------- */
+var EKRAN_OZ = {hesap:['Kayıt ol','Giriş yap','Profil'], konum:['Harita'], canli:['Sohbet'], bildirim:['Bildirimler'], puan:['Liderlik tablosu'], yonetici:['Yönetici paneli'], arama:['Arama sonuçları'], takvim:['Takvim'], kamera:['Kamera / QR tarama'], foto:['Fotoğraf seçme'], odeme:['Satın alma (test modu)']};
+function onerilenEkranlar(){
+  var l = ['Ana sayfa', 'Liste', 'Ayrıntı', 'Ekle / düzenle'];
+  S.ozellik.forEach(function(k){ (EKRAN_OZ[k] || []).forEach(function(x){ if (l.indexOf(x) < 0) l.push(x); }); });
+  l.push('Ayarlar'); return l;
+}
+function ekranListesi(){
+  var sec = S.ekranlar || onerilenEkranlar();
+  var ek = (S.ekEkran || '').split(',').map(function(x){ return x.trim(); }).filter(Boolean);
+  return sec.concat(ek.filter(function(x){ return sec.indexOf(x) < 0; }));
+}
+function ekranlar(){
+  var on = onerilenEkranlar(), sec = S.ekranlar || on.slice();
+  (S.ekranlar || []).forEach(function(x){ if (on.indexOf(x) < 0) on.push(x); });
+  var nes = {}; on.forEach(function(x){ nes[x] = {ad:x, kisa:''}; });
+  kartlar('ekranlar', 'ekran', nes, 'checkbox', function(){ return sec; }, function(k, acik){
+    sec = sec.filter(function(x){ return x !== k; }); if (acik) sec.push(k); S.ekranlar = on.filter(function(x){ return sec.indexOf(x) >= 0; });
+  });
+}
+
+/* ---------- ÇIKTI ---------- */
+function ozetMetni(){
+  var r = dbSec(), oz = S.ozellik.map(function(k){ return OZ[k].ad; });
+  var v = S.varliklar.filter(function(x){ return (x.ad || '').trim(); }).map(function(x){ return '  - ' + x.ad.trim() + ': ' + bos(x.alanlar, 'özellikleri'); });
+  return 'PROJE ÖZETİ\n'
+    + '- Uygulamanın adı: ' + bos(S.ad, 'uygulamanın adı') + '\n'
+    + '- Fikir (tek cümle): ' + bos(S.fikir, 'tek cümlelik fikir') + '\n'
+    + '- Çözdüğü sorun: ' + bos(S.sorun, 'çözdüğü sorun') + '\n'
+    + '- Kullanıcılar: ' + bos(S.kim, 'kim kullanacak') + '\n'
+    + '- Neden her hafta açsınlar: ' + bos(S.neden, 'neden kullanacaklar') + '\n'
+    + '- Benzer uygulamalar ve farkımız: ' + bos(S.benzer, 'benzer uygulamalar') + '\n'
+    + '- Platform: ' + PLATFORM[platKey()].ad + (S.platform === 'bilmiyorum' || !S.platform ? ' (henüz kesin değil; öneri)' : '') + '\n'
+    + '- Teknoloji: ' + stack() + '\n'
+    + '- Özellikler (ilk sürüm): ' + (oz.length ? oz.join(', ') : '[özellikler]') + '\n'
+    + '- Saklanan bilgiler:\n' + (v.length ? v.join('\n') : '  - [saklanan bilgiler]') + '\n'
+    + '- Veri kimin: ' + (S.sahip ? SAHIP[S.sahip].ad : '[veri kimin]') + '; veriler birbirine bağlı mı: ' + (S.iliski ? ILISKI[S.iliski].ad : '[emin değilim]') + '\n'
+    + '- Veritabanı: ' + DB[r.k].ad + '\n'
+    + '- Ekranlar: ' + ekranListesi().join(', ') + '\n'
+    + '- Geliştirici: 10. sınıf öğrencisi; deneyim: ' + (S.seviye ? SEVIYE[S.seviye].ad : '[deneyimin]') + '; bilgisayar: ' + (S.bilgisayar || 'Windows') + '\n'
+    + '- Süre ve ekip: ' + (S.hafta || 4) + ' hafta, ' + ekipYazi();
+}
+function kurallar(){
+  var sev = S.seviye || 'yeni';
+  var acik = {yeni:'Hiç kod yazmadım: her terimi ilk kullandığında bir cümleyle açıkla, her komutun ne yaptığını söyle.', python:'Python derslerinde print, input, if, for, while, liste ve fonksiyon öğrendim; yeni bir şeyi Python\'daki karşılığıyla açıkla.', orta:'Biraz HTML, CSS ve JavaScript biliyorum; yeni kavramları kısaca açıkla.', iyi:'Proje yaptım; temel kavramları açıklama, ama mimari kararlarını gerekçelendir.'}[sev];
+  return 'ÇALIŞMA KURALLARI\n'
+    + '1. ' + acik + '\n'
+    + '2. Her seferinde yalnız BİR adım ver. Adımın sonunda "bitti" ya da aldığım hata mesajını yazmamı bekle.\n'
+    + '3. Kod verirken dosyanın adını ve klasördeki yerini yaz. Ya dosyanın TAMAMINI ver ya da neyi nereye ekleyeceğimi satır satır göster; "geri kalanı aynı" deme.\n'
+    + '4. Emin olmadığın bir şeyi uydurma: "emin değilim" de ve nasıl kontrol edeceğimi söyle.\n'
+    + '5. Şifre, API anahtarı gibi gizli bilgileri koda yazma; nerede durması gerektiğini göster ve .gitignore\'a ekle.\n'
+    + '6. Gereksiz kütüphane ekleme; çalışan en basit yolu seç.\n'
+    + '7. Benden bir karar gerekiyorsa seçenekleri artı ve eksileriyle sun, önerini söyle, kararımı bekle.\n'
+    + (S.promptDil === 'trkod' ? '8. Açıklamalar Türkçe olsun; koddaki değişken, fonksiyon ve dosya adları İngilizce olsun.\n' : '8. Açıklamalar Türkçe olsun; koddaki adlar anlaşılır ve tutarlı olsun.\n');
+}
+function dbOzel(k){
+  return {
+    supabase:'Supabase için: SQL "create table" komutları (Supabase SQL Editor\'a yapıştırılacak biçimde), birincil ve yabancı anahtarlar, ve her tablo için Row Level Security (RLS) kuralları: kim okuyabilir, kim ekleyebilir, kim değiştirebilir, kim silebilir. RLS açık olmadan tabloyu kullanma.',
+    firebase:'Firestore için: koleksiyon ve doküman yapısı (yolu: koleksiyon/doküman/alt koleksiyon), her dokümanın örnek JSON\'u ve Firestore Security Rules: kim okuyabilir, kim yazabilir. Test modunda açık kural bırakma.',
+    local:'Tarayıcı depolaması için: localStorage anahtar adları ve her anahtarın JSON yapısı; veri büyürse IndexedDB\'ye ne zaman geçmem gerektiği.',
+    sqlite:'SQLite için: CREATE TABLE komutları, birincil ve yabancı anahtarlar, ve ' + (platKey() === 'masaustu' || S.seviye === 'python' ? 'Python\'daki sqlite3 modülüyle' : 'seçtiğim teknolojiyle') + ' tabloyu oluşturma kodu.',
+    yok:'Veritabanı yok: veriyi uygulama açıkken hangi değişkende/listede tutacağımı göster ve ileride kaydetmem gerekirse ne seçmem gerektiğini söyle.'
+  }[k];
+}
+function dbKurulum(k){
+  return {
+    supabase:'Supabase\'te proje oluşturma, proje adresi (URL) ve herkese açık "anon" anahtarını uygulamaya bağlama ("service_role" anahtarını ASLA uygulamaya koyma), ilk tabloyu oluşturup bir satır ekleyip uygulamadan okuma.',
+    firebase:'Firebase\'de proje oluşturma, uygulamayı projeye ekleme, Firestore\'u açma, ilk dokümanı ekleyip uygulamadan okuma; güvenlik kurallarını test modunda unutmama.',
+    local:'Tarayıcı depolamasına bir değer yazıp sayfayı yenileyince geri okumayı deneme (localStorage.setItem / getItem).',
+    sqlite:'SQLite veritabanı dosyasını oluşturma, ilk tabloyu kurma, bir satır ekleyip geri okuma.',
+    yok:'Veritabanı kurulmayacak; veriyi bellekte tutan basit bir liste.'
+  }[k];
+}
+function uyarilar(r){
+  var l = [], oz = {}; S.ozellik.forEach(function(k){ oz[k] = 1; });
+  if (S.platform === 'ios' && S.bilgisayar !== 'Mac') l.push('iPhone uygulaması için Mac gerekir; bilgisayarın ' + S.bilgisayar + '. Platformu "Telefon uygulaması (iPhone + Android)" ya da "Web uygulaması" yap.');
+  if (S.bilgisayar === 'Chromebook' && (platKey() === 'android' || platKey() === 'mobil' || platKey() === 'masaustu')) l.push('Chromebook\'ta bu programları kurmak zor olabilir (Linux ortamı gerekir). Okul bilgisayarı ya da web uygulaması düşün.');
+  if (oz.odeme) l.push('Gerçek ödeme alma. Okul projesinde ödeme yalnız test modunda ya da sahte düğmeyle gösterilir.');
+  if (oz.konum || oz.foto || oz.kamera || oz.hesap) l.push('Kişisel veri topluyorsun (' + [oz.hesap ? 'e-posta' : '', oz.konum ? 'konum' : '', oz.foto || oz.kamera ? 'fotoğraf' : ''].filter(Boolean).join(', ') + '). Yalnız gerekeni topla, nedenini kullanıcıya söyle, silme imkânı ver. Türkiye\'de kişisel veriler KVKK ile korunur; 18 yaş altı kullanıcılar varsa daha da dikkatli ol.');
+  if (oz.yz) l.push('Yapay zekâ API\'leri ücretli olabilir ve anahtar gerektirir. Anahtarı asla koda ya da GitHub\'a koyma; öğretmeninle konuş.');
+  if (r.k === 'supabase' || r.k === 'firebase') l.push('Hesap açarken hizmetin yaş koşulunu ve okulun kuralını kontrol et; gerekirse öğretmenin ya da velinle aç.');
+  if (S.ozellik.length > 6) l.push(S.ozellik.length + ' özellik seçtin. ' + (S.hafta || 4) + ' haftada bitmeyebilir: 2. promptun MoSCoW tablosunda hangilerinin ilk sürüme gireceğine karar ver.');
+  return l;
+}
+function promptlar(){
+  var r = dbSec(), OZ_ = ozetMetni(), KUR = kurallar(), k = r.k, l = [];
+  var auth = k === 'firebase' ? 'Firebase Authentication' : 'Supabase Auth';
+  var depo = k === 'firebase' ? 'Cloud Storage for Firebase' : (k === 'supabase' ? 'Supabase Storage' : 'cihazdaki dosya alanı');
+  var kural = k === 'firebase' ? 'Firestore Security Rules' : 'Supabase Row Level Security (RLS)';
+  var canli = k === 'firebase' ? 'Firestore anlık dinleyici (onSnapshot)' : 'Supabase Realtime';
+  var sunucu = k === 'firebase' ? 'Cloud Functions for Firebase' : 'Supabase Edge Functions';
+  function dol(s){ return s.replace('{auth}', auth).replace('{depo}', depo).replace('{kural}', kural).replace('{canli}', canli).replace('{sunucu}', sunucu); }
+
+  l.push({b:'Fikri netleştir ve eleştir', ne:'İlk iş. Yapay zekâ önce sana sorular sorar; fikrin güçlü ve zayıf yanlarını görürsün.',
+    t:'Sen deneyimli bir ürün yöneticisi ve öğretmensin. Aşağıda bir uygulama fikrim var.\n\n' + OZ_ + '\n\nGÖREV\n'
+    + '1. Önce fikrimi anlamak için bana en fazla 8 soru sor (kullanıcı, sorun, benzer uygulamalar, neden şimdi). Soruları numaralı yaz ve cevaplarımı bekle.\n'
+    + '2. Cevaplarımdan sonra:\n   a) Fikrin en güçlü 3 yanı\n   b) En zayıf 3 yanı ve her biri için bir düzeltme önerisi\n   c) "Kullanıcı bunu neden her hafta açsın?" sorusuna tek cümle cevap\n   d) Benzer uygulamalar: bildiklerini yaz, emin olmadıklarını "kontrol et" diye işaretle (uydurma)\n   e) Fikrin tek cümlelik tanıtımı: "[Kullanıcı] için [sorunu] çözen [uygulama türü]; [benzerinden] farkı [fark]."\n'
+    + '3. Fikrimi değiştirmemi gerektiren ciddi bir sorun (yasal, güvenlik, 18 yaş altı kullanıcı verisi, gerçek para) varsa açıkça söyle.\n\nÇIKTI: Başlıklı, maddeli, kısa. Türkçe.'});
+  l.push({b:'Ürün belgesi ve ilk sürüm (MVP)', ne:'Ne yapacağını yazılı hâle getirir: kullanıcı hikâyeleri, öncelikler ve hafta hafta plan.',
+    t:'Sen bir ürün yöneticisisin.\n\n' + OZ_ + '\n\nGÖREV: Bu uygulama için bir "Ürün Gereksinim Belgesi" yaz.\n'
+    + '1. Amaç (2 cümle) ve ölçülebilir 3 başarı ölçütü (ör. "yeni kullanıcı ilk 2 dakikada ilk kaydını oluşturur").\n'
+    + '2. Kullanıcı tipleri (persona): 2–3 kişi; her biri için ad, yaş, hedef, sıkıntı, uygulamayı ne zaman açtığı.\n'
+    + '3. Kullanıcı hikâyeleri: "Bir [kullanıcı] olarak [şunu] yapmak istiyorum, böylece [fayda]." En az 12 tane. Her birinin altına 2–3 kabul ölçütü: "Diyelim ki … / … yaptığımda / … olmalı".\n'
+    + '4. MoSCoW tablosu: Olmazsa olmaz (Must) / Olmalı (Should) / Olsa iyi (Could) / Bu sürümde yok (Won\'t).\n'
+    + '5. İlk sürüm (MVP): ' + (S.hafta || 4) + ' haftada, ' + ekipYazi() + ' bitirebileceğim en küçük sürüm; hafta hafta plan' + (S.ekip !== 'tek' ? ' ve ekipte kim ne yapar' : '') + '.\n'
+    + '6. Riskler ve varsayımlar: her risk için "olursa ne yaparım".\n\nKURALLAR: Tablo kullan. Her hikâyeyi yukarıdaki özellik listesine bağla; listede olmayan bir şey ekliyorsan "öneri" diye işaretle.'});
+  l.push({b:'Teknoloji ve veritabanı kararı', ne:'Seçimlerini bir uzmana denetletir; kuracağın her şeyin listesini ve klasör yapısını alırsın.',
+    t:'Sen bir yazılım mimarısın ve öğrencilere ders veriyorsun.\n\n' + OZ_ + '\n\nBENİM ÖN SEÇİMİM VE GEREKÇELERİM\n- Platform: ' + PLATFORM[platKey()].ad + '\n- Teknoloji: ' + stack() + '\n- Veritabanı: ' + DB[k].ad + '\n- Gerekçeler:\n' + r.neden.map(function(x){ return '  - ' + x; }).join('\n') + '\n\nGÖREV\n'
+    + '1. Bu seçimleri değerlendir: projem için uygun mu? Değilse neden ve ne önerirsin?\n'
+    + '2. Şu veritabanlarını BENİM projem için tabloyla karşılaştır: tarayıcı depolaması (localStorage/IndexedDB), SQLite, Supabase (PostgreSQL), Firebase Cloud Firestore. Ölçütler: verinin durduğu yer, hesap/giriş desteği, anlık güncelleme, internetsiz çalışma, veri biçimi (tablo ya da doküman), öğrenme zorluğu, ücretsiz kullanım sınırı (sayıdan emin değilsen "sağlayıcının fiyat sayfasına bak" yaz, uydurma).\n'
+    + '3. Kurmam ve açmam gereken her şeyin listesi: programlar, eklentiler, hesaplar. Her biri için neden gerekli, resmî sitesinin adı, ' + (S.bilgisayar || 'Windows') + ' bilgisayarda kurulduğunu nasıl kontrol ederim.\n'
+    + '4. Proje klasör yapısı (ağaç şeklinde) ve her dosyanın görevi bir cümleyle.\n'
+    + '5. Bu tür projelerde yeni başlayanların yaptığı 5 hata ve nasıl kaçınacağım.'});
+  l.push({b:'Veri modeli', ne:'Veritabanını tasarlar: tablolar, alanlar, ilişkiler, örnek veri ve güvenlik kuralları.',
+    t:'Sen bir veritabanı tasarımcısısın ve bana öğretiyorsun.\n\n' + OZ_ + '\n\nGÖREV\n'
+    + '1. Saklanan bilgileri ' + (k === 'firebase' ? 'koleksiyonlar' : 'tablolar') + ' olarak tasarla. Her alan için: ad, tür (metin, sayı, tarih-saat, doğru/yanlış, ...), zorunlu mu, örnek değer, neden gerekli.\n'
+    + '2. İlişkileri açıkla (bire bir, bire çok, çoka çok) ve metinle bir şema çiz (ör. Kullanıcı 1 ──< N Gönderi).\n'
+    + '3. Her ' + (k === 'firebase' ? 'koleksiyon' : 'tablo') + ' için 3 satır gerçekçi örnek veri.\n'
+    + '4. ' + dbOzel(k) + '\n'
+    + '5. Kişisel veri olan alanları (ad, e-posta, konum, fotoğraf, doğum tarihi) işaretle ve gerçekten gerekli mi sorgula; gerekmiyorsa çıkarmamı öner.\n'
+    + '6. Listemde unuttuğum bir bilgi varsa ekle ve "eklendi" diye işaretle; gereksiz olanı "çıkarılabilir" diye işaretle.\n'
+    + '7. En sık yapacağım 5 sorguyu yaz (ör. "bir kullanıcının son 10 kaydı") ve her birinin kodunu ver.'});
+  l.push({b:'Ekranlar ve kullanıcı akışı', ne:'Kod yazmadan önce ekranları kâğıt üzerinde tasarlar.',
+    t:'Sen bir kullanıcı deneyimi (UX) tasarımcısısın.\n\n' + OZ_ + '\n\nGÖREV\n'
+    + '1. Kullanıcı akışı: uygulamayı ilk kez açan biri hangi ekranlardan geçer? Oklarla yaz (Açılış → ...). Ayrıca geri dönen kullanıcının akışı.\n'
+    + '2. Her ekran için metinle tel kafes (wireframe): yukarıdan aşağıya hangi öğeler var (başlık, düğme, liste, giriş kutusu), düğmenin üstünde tam olarak ne yazıyor, basınca ne oluyor.\n'
+    + '3. Her ekranın boş hâli (henüz veri yokken), yükleniyor hâli ve hata hâli: kullanıcı ne görür, ne yazar?\n'
+    + '4. Tasarım önerisi: 1 ana renk, 1 vurgu rengi, yazı boyutları; erişilebilirlik (renk kontrastı, en az 44 piksellik dokunma alanı, ekran okuyucu için etiketler).\n'
+    + '5. İlk sürüm için gereksiz olan ekranı söyle ve nedenini yaz.\n'
+    + '6. Kâğıda çizebileceğim en basit hâliyle ana ekranın ASCII çizimi.'});
+  l.push({b:'Proje kurulumu', ne:'Bilgisayarına her şeyi kurar, ilk "Merhaba" ekranını çalıştırırsın.',
+    t:'Sen sabırlı bir yazılım öğretmenisin.\n\n' + OZ_ + '\n\n' + KUR + '\nGÖREV: Projeyi sıfırdan kurmama yardım et. Bilgisayarım: ' + (S.bilgisayar || 'Windows') + '.\nAdımlar (her seferinde yalnız birini ver, beni bekle):\n'
+    + '1. Kurulacaklar: ' + araclar().join(', ') + '. Her biri için indirme, kurulum ve kurulduğunu kontrol etme (hangi komutu yazacağım, ne görmeliyim).\n'
+    + '2. Proje klasörünü oluşturma (' + stack() + '), ilk çalıştırma: ekranda "Merhaba ' + bos(S.ad, 'uygulamanın adı') + '" görmeliyim.\n'
+    + '3. Veritabanı: ' + dbKurulum(k) + '\n'
+    + '4. Git ve GitHub: projeyi kaydetme (commit) ve GitHub\'a yükleme; gizli dosyaları .gitignore\'a ekleme.\n'
+    + '5. Sonraki adıma geçmeden önce kontrol listesi.\n\nHer adımda en yaygın 2 hatayı ve çözümünü de yaz.'});
+  S.ozellik.forEach(function(kk){
+    var o = OZ[kk];
+    l.push({b:'Özellik: ' + o.ad, ne:'Bu özelliği tek başına, kabul ölçütleriyle yazdırır. Bir öncekini bitirmeden başlama.',
+      t:OZ_ + '\n\n' + KUR + '\nŞİMDİKİ GÖREV: "' + o.ad + '" özelliğini ekleyelim.\n\nBu özellikte olması gerekenler:\n' + o.detay.map(function(x){ return '- ' + dol(x); }).join('\n')
+        + '\n\nKabul ölçütleri (bunlar olunca "bitti" sayacağım):\n' + o.kabul.map(function(x){ return '- ' + x; }).join('\n')
+        + '\n\nAdımlar:\n1. Önce hangi dosyaları değiştireceğimizi ve hangi yeni dosyaları açacağımızı listele.\n2. Veritabanında değişiklik gerekiyorsa (yeni tablo, alan ya da kural) önce onu ver.\n3. Sonra kodu dosya dosya, tek tek ver; her dosyadan sonra beni bekle.\n4. Sonunda bu özelliği nasıl deneyeceğimi adım adım yaz (kabul ölçütlerinin her biri için bir deneme).'});
+  });
+  if (!S.ozellik.length) l.push({b:'Özellikler', ne:'Adım 3\'te özellik seçersen her özellik için ayrı bir prompt burada çıkar.', t:'[Adım 3\'te özellik seç; her biri için ayrıntılı bir prompt üretilecek.]'});
+  l.push({b:'Hata ayıklama şablonu', ne:'Bir hata aldığında bunu doldurup gönder. "Çalışmıyor" yazmaktan çok daha iyi sonuç verir.',
+    t:'Bir hata aldım. Projem: ' + bos(S.ad, 'uygulamanın adı') + ' (' + stack() + ', veritabanı: ' + DB[k].ad + ').\n\n'
+    + 'NE YAPMAYA ÇALIŞIYORDUM: [...]\nNE OLMASINI BEKLİYORDUM: [...]\nNE OLDU: [...]\nHATA MESAJI (tam olarak kopyaladım): [...]\nİLGİLİ KOD (dosya adı ve satırlar): [...]\nSON DEĞİŞTİRDİĞİM ŞEY: [...]\nDENEDİKLERİM: [...]\n\n'
+    + 'GÖREV\n1. Hata mesajının ne demek olduğunu basitçe açıkla.\n2. En olası 3 sebebi olasılık sırasıyla yaz.\n3. Her sebep için nasıl kontrol edeceğimi söyle (ne yazdıracağım, nereye bakacağım).\n4. Düzeltmeyi ver ve neden çalıştığını açıkla. Tahmin yürütüyorsan bunu belirt.\n5. Bu hatayı bir daha yapmamak için bir ipucu.'});
+  l.push({b:'Güvenlik ve gizlilik kontrolü', ne:'Projeyi göstermeden önce: gizli anahtarlar, kişisel veri, erişim kuralları.',
+    t:'Sen bir güvenlik uzmanısın ve bir öğrencinin projesini inceliyorsun.\n\n' + OZ_ + '\n\nGÖREV: Bana adım adım bir güvenlik ve gizlilik kontrol listesi ver ve her maddeyi kendi projemde nasıl kontrol edeceğimi göster:\n'
+    + '1. Gizli anahtarlar: kodda ya da GitHub\'da şifre veya API anahtarı var mı? Nasıl ararım? Bulursam ne yaparım (anahtarı yenileme)?\n'
+    + '2. ' + (k === 'supabase' ? 'Supabase RLS: her tabloda açık mı, kurallar doğru mu? Başka bir kullanıcı gibi davranıp deneme yolu.' : k === 'firebase' ? 'Firestore Security Rules: herkese açık kural kaldı mı? Kural simülatörüyle deneme.' : 'Cihazdaki veri: başka biri aynı cihazı kullanırsa ne görür?') + '\n'
+    + '3. Kişisel veri: hangi kişisel veriyi topluyorum, gerçekten gerekli mi, kullanıcıya nasıl söylüyorum, nasıl siliyorum? Türkiye\'deki KVKK açısından dikkat etmem gerekenler (genel çerçeve; hukuki danışmanlık değil).\n'
+    + '4. Girişler: kullanıcının yazdığı metin, dosya ve sayılarda neleri kontrol etmeliyim (boş, çok uzun, zararlı içerik)?\n'
+    + '5. 18 yaş altı kullanıcılar için ek önlemler.\n6. Sonunda "yayından önce mutlaka" diye 5 maddelik kısa liste.'});
+  l.push({b:'Test planı', ne:'Uygulamanı başkasına göstermeden önce neyi nasıl deneyeceğin.',
+    t:'Sen bir test uzmanısın.\n\n' + OZ_ + '\n\nGÖREV\n1. Her özellik için elle test senaryoları yaz: adım adım ne yapacağım, ne görmeliyim. Normal kullanım, hatalı kullanım (boş form, çok uzun metin, internet yok) ve sınır durumları (0 kayıt, 1000 kayıt) ayrı ayrı.\n2. Sınıf arkadaşlarımla yapacağım 15 dakikalık kullanıcı testi: onlara vereceğim 3 görev, gözlemleyeceğim şeyler, sonra soracağım 5 soru.\n3. ' + (S.seviye === 'iyi' ? 'Otomatik test: en kritik 3 fonksiyon için birim test kodu.' : 'Bir test tablosu şablonu: senaryo, beklenen, olan, geçti mi.') + '\n4. Hata bulursam nasıl kayıt tutacağım (basit bir hata listesi).'});
+  l.push({b:'Yayınlama', ne:'Uygulamayı başkalarının kullanabileceği hâle getirir.',
+    t:'Sen bir yazılım öğretmenisin.\n\n' + OZ_ + '\n\n' + KUR + '\nGÖREV: Uygulamamı yayınlamama adım adım yardım et.\nPlanım: ' + yayin() + '\n'
+    + '1. Yayından önce kontrol listesi (gizli anahtarlar, hata mesajları, boş ekranlar, telefon görünümü).\n'
+    + '2. Yayınlama adımları, her biri ayrı; her adımda beni bekle.\n'
+    + '3. ' + (k === 'supabase' || k === 'firebase' ? 'Yayındaki uygulamanın veritabanına bağlanması: ortam değişkenleri, izin verilen adresler.' : 'Verinin kullanıcının cihazında kaldığını kullanıcıya nasıl söyleyeceğim.') + '\n'
+    + '4. Yayından sonra: bir hata çıkarsa nasıl düzeltip yeniden yayınlarım.\n5. Ücret gerektiren bir adım varsa önceden söyle; tutarı bilmiyorsan "resmî sayfadan kontrol et" de.'});
+  l.push({b:'Sunum', ne:'Projeni sınıfa 3 dakikada anlatmak için.',
+    t:'Sen bir sunum koçusun.\n\n' + OZ_ + '\n\nGÖREV\n1. 3 dakikalık sunum metni: sorun (30 sn, gerçek bir hikâyeyle) → çözüm (30 sn) → canlı gösterim (90 sn) → sonraki adım (30 sn).\n2. Canlı gösterimde tıklayacağım adımlar sırasıyla; bir şey bozulursa yedek planım.\n3. 4 slaytlık plan: her slaytta en fazla 6 kelime.\n4. Sınıf arkadaşlarımın ve öğretmenimin sorabileceği 6 zor soru ve kısa cevapları (veritabanı seçimi, güvenlik, neden bu platform dahil).'});
+  return l;
+}
+function promptKart(no, baslik, ne, metin){
+  return '<article class="prompt"><div class="bas"><h3>' + e(no) + '. ' + e(baslik) + '</h3><button class="kopya" type="button">Kopyala</button><span class="ne">' + e(ne) + '</span></div><pre>' + e(metin) + '</pre></article>';
+}
+function kopyala(metin, dugme){
+  function oldu(){ if (dugme) { var eski = dugme.textContent; dugme.textContent = 'Kopyalandı ✓'; dugme.classList.add('oldu'); setTimeout(function(){ dugme.textContent = eski; dugme.classList.remove('oldu'); }, 1600); } }
+  function yedek(){ var t = document.createElement('textarea'); t.value = metin; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); oldu(); } catch (x) {} document.body.removeChild(t); }
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(metin).then(oldu, yedek); else yedek();
+}
+function kopyaBagla(kap){ $$('.prompt', kap).forEach(function(p){ $('.kopya', p).onclick = function(){ kopyala($('pre', p).textContent, this); }; }); }
+var SON = [];
+function cikti(){
+  var r = dbSec(), eks = [];
+  if (!(S.fikir || '').trim()) eks.push('Adım 1: fikir');
+  if (!(S.kim || '').trim()) eks.push('Adım 1: kullanıcılar');
+  if (!S.platform) eks.push('Adım 2: platform');
+  if (!S.seviye) eks.push('Adım 2: deneyim');
+  if (!S.ozellik.length) eks.push('Adım 3: özellikler');
+  if (!S.sahip) eks.push('Adım 4: veri kimin');
+  $('#eksikler').innerHTML = eks.length ? '<div class="uyari">Boş kalanlar var: ' + e(eks.join(', ')) + '. Promptlar yine üretildi ama bu yerler [köşeli parantez] olarak kaldı; doldurursan çok daha iyi sonuç alırsın.</div>' : '';
+  var p = PLATFORM[platKey()];
+  var ih = [['Platform', p.ad + (S.platform === 'bilmiyorum' || !S.platform ? ' (öneri)' : '')], ['Teknoloji', stack()], ['Veritabanı', DB[r.k].ad + ' — ' + r.neden[0]]];
+  var oz = {}; S.ozellik.forEach(function(k){ oz[k] = 1; });
+  if (oz.hesap) ih.push(['Giriş sistemi', r.k === 'firebase' ? 'Firebase Authentication' : 'Supabase Auth']);
+  if (oz.foto) ih.push(['Dosya deposu', r.k === 'firebase' ? 'Cloud Storage for Firebase' : (r.k === 'supabase' ? 'Supabase Storage' : 'Cihazda (küçültülmüş resim)')]);
+  if (oz.konum) ih.push(['Harita', 'Leaflet + OpenStreetMap (web) ya da platformun harita bileşeni']);
+  if (oz.yz) ih.push(['Yapay zekâ', 'Bir yapay zekâ API\'si + sunucu tarafı (' + (r.k === 'firebase' ? 'Cloud Functions' : 'Supabase Edge Functions') + ')']);
+  ih.push(['Kuracakların', araclar().join(', ')]);
+  var hes = ['GitHub (kodu saklamak ve yayınlamak için)'];
+  if (r.k === 'supabase') hes.push('Supabase'); if (r.k === 'firebase') hes.push('Firebase (Google hesabıyla)');
+  hes.push('Bir yapay zekâ aracı (okulun izin verdiği)');
+  ih.push(['Açacağın hesaplar', hes.join(', ')]);
+  ih.push(['Yayınlama', yayin()]);
+  ih.push(['Ekranlar', ekranListesi().join(', ')]);
+  $('#ihtiyac').innerHTML = ih.map(function(x){ return '<dt>' + e(x[0]) + '</dt><dd>' + e(x[1]) + '</dd>'; }).join('');
+  $('#uyarilar').innerHTML = uyarilar(r).map(function(x){ return '<div class="uyari">' + e(x) + '</div>'; }).join('');
+  SON = promptlar();
+  $('#promptlar').innerHTML = SON.map(function(x, i){ return promptKart(String(i + 1), x.b, x.ne, x.t); }).join('');
+  kopyaBagla($('#promptlar'));
+}
+function hepsi(){ return SON.map(function(x, i){ return '===== ' + (i + 1) + '. ' + x.b + ' =====\n(' + x.ne + ')\n\n' + x.t; }).join('\n\n\n'); }
+$('#hepsiKopya').onclick = function(){ kopyala(hepsi(), this); };
+$('#indir').onclick = function(){
+  var b = new Blob([hepsi()], {type:'text/plain;charset=utf-8'}), a = document.createElement('a');
+  a.href = URL.createObjectURL(b); a.download = (kucuk((S.ad || 'uygulama').trim()).replace(/[^a-z0-9çğıöşü]+/g, '-').replace(/^-|-$/g, '') || 'uygulama') + '-promptlar.txt';
+  document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+};
+$('#sifirla').onclick = function(){
+  if (!confirm('Bu tarayıcıdaki bütün cevapların silinecek. Emin misin?')) return;
+  try { localStorage.removeItem(ANAHTAR); } catch (x) {} location.reload();
+};
+
+fikirPromptlari();
+git(Math.max(0, Math.min(7, +S.adim || 0)));
+})();
+</script>
+</body>
+</html>
