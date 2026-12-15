@@ -109,11 +109,22 @@ tr.secili td:first-child{box-shadow:inset 4px 0 0 var(--n)}
   <div class="dusun"><b>Düşün:</b> Bugün okulda ya da evde seni sinirlendiren, zaman kaybettiren ya da unuttuğun bir şey oldu mu? Onu yaz; fikir oradan çıkabilir.</div>
   <label class="alan" for="ilgi">Sevdiğin şeyler ve gördüğün sorunlar<small>Örnek: basketbol oynuyorum, takım antrenman saatlerini hep unutuyoruz; kütüphanede boş masa bulamıyorum.</small></label>
   <textarea id="ilgi" data-k="ilgi" placeholder="Hobilerim, kulüplerim, sinir olduğum şeyler…"></textarea>
+  <!-- 15 Ara 11:0x kurucu: "fikir üretme kısmında sadece seçenek olmasın" / "kişiler kendi de veri girebilsin" → kendine sor soruları (serbest yazı) + alan/kim/tür yazılabilir (liste yalnız öneri) -->
+  <h3 style="margin-top:1.1rem">Kendine sor</h3>
+  <p class="gizlilik">Aklına geleni kısa yaz. Fikir tohumları ve yapay zekâ promptu senin cevaplarından üretilir.</p>
   <div class="ikili">
-    <div><label class="alan" for="alan">Alan</label><select id="alan" data-k="alan"></select></div>
-    <div><label class="alan" for="kimIcin">Kimin için?</label><select id="kimIcin" data-k="kimIcin"></select></div>
+    <div><label class="alan" for="s1">Bu hafta seni ne sinirlendirdi ya da zaman kaybettirdi?</label><textarea id="s1" data-k="s1" placeholder="Örnek: Servis saati değişti, kimse haber vermedi."></textarea></div>
+    <div><label class="alan" for="s2">Her gün ya da her hafta tekrar ettiğin sıkıcı bir iş?</label><textarea id="s2" data-k="s2" placeholder="Örnek: Ödevleri ajandaya tek tek yazmak."></textarea></div>
+    <div><label class="alan" for="s3">Ailen, arkadaşların ya da takımın en çok neden şikâyet ediyor?</label><textarea id="s3" data-k="s3" placeholder="Örnek: Annem markette neyin bittiğini unutuyor."></textarea></div>
+    <div><label class="alan" for="s4">"Keşke bir uygulama şunu yapsa" dediğin bir şey?</label><textarea id="s4" data-k="s4" placeholder="Örnek: Kütüphanede boş masa var mı, gitmeden görsem."></textarea></div>
   </div>
-  <label class="alan" for="tur">Uygulama türü</label><select id="tur" data-k="tur"></select>
+  <h3 style="margin-top:1.1rem">Yön ver</h3>
+  <p class="gizlilik">Kendin yaz ya da kutuya tıklayıp öneri listesinden seç. Boş bırakırsan site rastgele seçer.</p>
+  <div class="ikili">
+    <div><label class="alan" for="alan">Alan</label><input type="text" id="alan" data-k="alan" list="alanListe" placeholder="Örnek: okul kantini, basketbol, sokak hayvanları"><datalist id="alanListe"></datalist></div>
+    <div><label class="alan" for="kimIcin">Kimin için?</label><input type="text" id="kimIcin" data-k="kimIcin" list="kimListe" placeholder="Örnek: 9. sınıflar, dedem, takım arkadaşlarım"><datalist id="kimListe"></datalist></div>
+  </div>
+  <label class="alan" for="tur">Uygulama türü</label><input type="text" id="tur" data-k="tur" list="turListe" placeholder="Örnek: hatırlatıcı, harita, oyun, takas"><datalist id="turListe"></datalist>
   <div class="dugmeler"><button class="d ana" type="button" id="fikirUret">Fikir tohumu üret</button></div>
   <div class="fikirler" id="fikirler" aria-live="polite"></div>
   <h3 style="margin-top:1.2rem">Yapay zekâyla fikir üretme promptları</h3>
@@ -151,6 +162,8 @@ tr.secili td:first-child{box-shadow:inset 4px 0 0 var(--n)}
   <h3 style="margin-top:1rem">Kod yazma deneyimin</h3>
   <p>Seçtiğin seviye, önerilen teknolojiyi ve promptların ne kadar açıklayıcı olacağını değiştirir.</p>
   <div class="kartlar" id="seviyeler"></div>
+  <label class="alan" for="platNot">Listede olmayan bir platform ya da platformla ilgili notun<small>Örnek: akıllı saat, Discord botu, okul tabletleri, Roblox oyunu</small></label>
+  <input type="text" id="platNot" data-k="platNot" placeholder="Boş bırakabilirsin">
   <div class="oneri" id="platformOzet"></div>
   <div class="dugmeler"><button class="d" type="button" data-git="1">← Geri</button><button class="d ana" type="button" data-git="3">Devam → Özellikler</button></div>
 </section>
@@ -160,6 +173,8 @@ tr.secili td:first-child{box-shadow:inset 4px 0 0 var(--n)}
   <div class="ust"><span class="rozet">ADIM 3</span><h2>Uygulaman neler yapacak?</h2></div>
   <div class="dusun"><b>Düşün:</b> Her özellik iş demek. İlk sürüm için en önemli 3–5 özelliği seç; gerisini "sonraki sürüm" diye bırakabilirsin. Kartların altındaki yeşil yazı, o özelliğin neye ihtiyacı olduğunu söyler.</div>
   <div class="kartlar" id="ozellikler"></div>
+  <label class="alan" for="ekOzellik">Listede olmayan kendi özelliklerin<small>Virgülle ayır. Her biri için ayrı bir prompt üretilir. Örnek: antrenör onayı, devam yoklaması, karanlık tema</small></label>
+  <input type="text" id="ekOzellik" data-k="ekOzellik" placeholder="Kendi özelliklerini yaz">
   <p id="ozSayac" class="gizlilik"></p>
   <div class="dugmeler"><button class="d" type="button" data-git="2">← Geri</button><button class="d ana" type="button" data-git="4">Devam → Veri ve veritabanı</button></div>
 </section>
@@ -177,9 +192,13 @@ tr.secili td:first-child{box-shadow:inset 4px 0 0 var(--n)}
   <h3 style="margin-top:1rem">3. Veriler birbirine bağlı mı?</h3>
   <p class="gizlilik">Örnek: bir öğrencinin birçok notu var, her not bir derse ait. Bu tür bağlar "ilişkili veri"dir.</p>
   <div class="kartlar" id="iliskiler"></div>
+  <label class="alan" for="veriNot">Verilerle ilgili kendi notun<small>Örnek: her takımın birden çok antrenörü var; eski antrenmanlar 1 yıl saklansın</small></label>
+  <textarea id="veriNot" data-k="veriNot" placeholder="Boş bırakabilirsin"></textarea>
   <h3 style="margin-top:1rem">4. Senin tahminin hangi veritabanı?</h3>
   <p>Önce kendin tahmin et, sonra öneriyi aç ve karşılaştır.</p>
   <div class="kartlar" id="tahminler"></div>
+  <label class="alan" for="tahminNot">Aklında başka bir veritabanı ya da gerekçen var mı?<small>Örnek: MySQL, MongoDB, Google E-Tablolar; "çünkü ..."</small></label>
+  <input type="text" id="tahminNot" data-k="tahminNot" placeholder="Boş bırakabilirsin">
   <div class="dugmeler"><button class="d ana" type="button" id="dbGoster">Öneriyi göster</button></div>
   <div id="dbSonuc" aria-live="polite"></div>
   <div class="dugmeler"><button class="d" type="button" data-git="3">← Geri</button><button class="d ana" type="button" data-git="5">Devam → Ekranlar</button></div>
@@ -210,6 +229,8 @@ tr.secili td:first-child{box-shadow:inset 4px 0 0 var(--n)}
     <div><label class="alan" for="promptDil">Promptların dili</label>
     <select id="promptDil" data-k="promptDil"><option value="tr">Türkçe</option><option value="trkod">Türkçe, koddaki adlar İngilizce</option></select></div>
   </div>
+  <label class="alan" for="ekIstek">Yapay zekâdan kendi isteğin<small>Her promptun çalışma kurallarına eklenir. Örnek: kodda bol yorum olsun; her adımda neden öyle yaptığını sor bana</small></label>
+  <textarea id="ekIstek" data-k="ekIstek" placeholder="Boş bırakabilirsin"></textarea>
   <div class="dusun"><b>İpucu:</b> Yapay zekâ en iyi, işi küçük parçalara böldüğünde çalışır. Adım 7'deki promptları sırayla kullan; birini bitirmeden ötekine geçme.</div>
   <div class="dugmeler"><button class="d" type="button" data-git="5">← Geri</button><button class="d ana" type="button" data-git="7">Promptlarımı üret →</button></div>
 </section>
@@ -247,7 +268,7 @@ tr.secili td:first-child{box-shadow:inset 4px 0 0 var(--n)}
 'use strict';
 var KEY = "pu17"; var ANAHTAR = KEY;
 var VARSAYILAN = {ilgi:'',alan:'',kimIcin:'',tur:'',ad:'',fikir:'',sorun:'',kim:'',neden:'',benzer:'',platform:'',seviye:'',ozellik:[],
-  varliklar:[{ad:'',alanlar:''}],sahip:'',iliski:'',tahmin:'',dbAcik:false,ekranlar:null,ekEkran:'',hafta:'4',ekip:'tek',bilgisayar:'Windows',promptDil:'tr',adim:0};
+  varliklar:[{ad:'',alanlar:''}],s1:'',s2:'',s3:'',s4:'',platNot:'',ekOzellik:'',veriNot:'',tahminNot:'',ekIstek:'',sahip:'',iliski:'',tahmin:'',dbAcik:false,ekranlar:null,ekEkran:'',hafta:'4',ekip:'tek',bilgisayar:'Windows',promptDil:'tr',adim:0};
 var S;
 try { S = Object.assign({}, VARSAYILAN, JSON.parse(localStorage.getItem(ANAHTAR) || '{}')); } catch (e) { S = Object.assign({}, VARSAYILAN); }
 function kaydet(){ try { localStorage.setItem(ANAHTAR, JSON.stringify(S)); } catch (e) {} }
@@ -260,17 +281,17 @@ function bos(v, yer){ v = (v || '').trim(); return v ? v : '[' + yer + ']'; }
 var ALANLAR = ['Okul ve dersler','Spor ve antrenman','Müzik ve sanat','Çevre ve geri dönüşüm','Hayvanlar','Yemek ve mutfak','Ulaşım ve şehir','Para ve birikim','Gönüllülük ve yardımlaşma','Oyun ve eğlence','Kitap ve okuma','Zaman ve verimlilik','Kulüpler ve etkinlikler','Gezi ve keşif','İkinci el ve takas','Dil öğrenme'];
 var KIMLER = ['lise öğrencileri','öğretmenler','aileler','ilkokuldaki küçük kardeşler','yalnız yaşayan yaşlı komşular','mahalledeki küçük esnaf','okul kulüpleri','okul takımları ve sporcular','evcil hayvan sahipleri','şehre yeni taşınanlar','üniversiteye hazırlananlar'];
 var TURLER = [
-  {ad:'Takip ve ilerleme', c:'{kim} için, {alan} konusunda yaptıklarını kaydedip ilerlemesini grafikle gösteren bir uygulama'},
-  {ad:'Eşleştirme', c:'{kim} için, {alan} konusunda birbirini bulmasını sağlayan (ortak, arkadaş, gönüllü eşleştiren) bir uygulama'},
-  {ad:'Harita', c:'{kim} için, {alan} konusunda yakındaki yerleri ve etkinlikleri haritada gösteren bir uygulama'},
-  {ad:'Hatırlatıcı', c:'{kim} için, {alan} konusunda unutulan işleri doğru zamanda hatırlatan bir uygulama'},
-  {ad:'Oyunlaştırma', c:'{kim} için, {alan} konusundaki sıkıcı bir işi puan, rozet ve seriyle oyuna çeviren bir uygulama'},
-  {ad:'Topluluk ve soru-cevap', c:'{kim} için, {alan} konusunda soru sorup birbirine yardım ettiği bir topluluk uygulaması'},
-  {ad:'Takas ve ödünç', c:'{kim} için, {alan} konusunda kullanmadıkları şeyleri takas ettiği ya da ödünç verdiği bir uygulama'},
-  {ad:'Quiz ve öğrenme', c:'{kim} için, {alan} konusunu kısa testler ve kartlarla öğreten bir uygulama'},
-  {ad:'Birlikte planlama', c:'{kim} için, {alan} konusunda birlikte plan yapıp oylamayla karar verdiği bir uygulama'},
-  {ad:'Yapay zekâ yardımcısı', c:'{kim} için, {alan} konusunda sorularına yapay zekâyla öneri veren bir yardımcı uygulama'},
-  {ad:'Bilgi panosu', c:'{kim} için, {alan} konusundaki duyuruları ve değişiklikleri tek ekranda toplayan bir uygulama'}
+  {ad:'Takip ve ilerleme', f:'kayıt tutup ilerlemeyi gösteren', c:'{kim} için, {alan} konusunda yaptıklarını kaydedip ilerlemesini grafikle gösteren bir uygulama'},
+  {ad:'Eşleştirme', f:'insanları birbiriyle eşleştiren', c:'{kim} için, {alan} konusunda birbirini bulmasını sağlayan (ortak, arkadaş, gönüllü eşleştiren) bir uygulama'},
+  {ad:'Harita', f:'yerleri haritada gösteren', c:'{kim} için, {alan} konusunda yakındaki yerleri ve etkinlikleri haritada gösteren bir uygulama'},
+  {ad:'Hatırlatıcı', f:'doğru zamanda hatırlatan', c:'{kim} için, {alan} konusunda unutulan işleri doğru zamanda hatırlatan bir uygulama'},
+  {ad:'Oyunlaştırma', f:'işi puan ve rozetle oyuna çeviren', c:'{kim} için, {alan} konusundaki sıkıcı bir işi puan, rozet ve seriyle oyuna çeviren bir uygulama'},
+  {ad:'Topluluk ve soru-cevap', f:'insanların birbirine soru sorup yardım ettiği', c:'{kim} için, {alan} konusunda soru sorup birbirine yardım ettiği bir topluluk uygulaması'},
+  {ad:'Takas ve ödünç', f:'takas ve ödünç vermeyi kolaylaştıran', c:'{kim} için, {alan} konusunda kullanmadıkları şeyleri takas ettiği ya da ödünç verdiği bir uygulama'},
+  {ad:'Quiz ve öğrenme', f:'kısa testlerle öğreten', c:'{kim} için, {alan} konusunu kısa testler ve kartlarla öğreten bir uygulama'},
+  {ad:'Birlikte planlama', f:'birlikte plan yapıp oylamayla karar verdiren', c:'{kim} için, {alan} konusunda birlikte plan yapıp oylamayla karar verdiği bir uygulama'},
+  {ad:'Yapay zekâ yardımcısı', f:'yapay zekâyla öneri veren', c:'{kim} için, {alan} konusunda sorularına yapay zekâyla öneri veren bir yardımcı uygulama'},
+  {ad:'Bilgi panosu', f:'duyuruları ve değişiklikleri tek ekranda toplayan', c:'{kim} için, {alan} konusundaki duyuruları ve değişiklikleri tek ekranda toplayan bir uygulama'}
 ];
 var PLATFORM = {
   web:{ad:'Web uygulaması', kisa:'Tarayıcıda açılır; telefon, tablet ve bilgisayarda çalışır. Mağaza onayı gerekmez, bir bağlantıyla paylaşılır.',
@@ -396,7 +417,7 @@ function dolu(i){
   if (i === 0) return !!(S.fikir || '').trim();
   if (i === 1) return !!((S.fikir || '').trim() && (S.kim || '').trim());
   if (i === 2) return !!(S.platform && S.seviye);
-  if (i === 3) return S.ozellik.length > 0;
+  if (i === 3) return S.ozellik.length + ekOz().length > 0;
   if (i === 4) return !!(S.sahip && S.dbAcik);
   if (i === 5) return ekranListesi().length > 0;
   if (i === 6) return true;
@@ -415,15 +436,13 @@ function git(i){
 $$('[data-git]').forEach(function(b){ b.addEventListener('click', function(){ git(+b.getAttribute('data-git')); }); });
 
 /* basit alanlar */
-function secenekDoldur(id, liste, ilk){
-  var s = $('#' + id); s.innerHTML = '<option value="">' + ilk + '</option>' + liste.map(function(x){ return '<option>' + e(x) + '</option>'; }).join('');
-}
-secenekDoldur('alan', ALANLAR, 'Rastgele');
-secenekDoldur('kimIcin', KIMLER, 'Rastgele');
-secenekDoldur('tur', TURLER.map(function(t){ return t.ad; }), 'Rastgele');
+function secenekDoldur(id, liste){ $('#' + id).innerHTML = liste.map(function(x){ return '<option value="' + e(x) + '"></option>'; }).join(''); }
+secenekDoldur('alanListe', ALANLAR);
+secenekDoldur('kimListe', KIMLER);
+secenekDoldur('turListe', TURLER.map(function(t){ return t.ad; }));
 $$('[data-k]').forEach(function(el){
   var k = el.getAttribute('data-k'); if (S[k] != null) el.value = S[k];
-  el.addEventListener('input', function(){ S[k] = el.value; kaydet(); if (k === 'ilgi' || k === 'alan' || k === 'kimIcin' || k === 'tur') fikirPromptlari(); });
+  el.addEventListener('input', function(){ S[k] = el.value; kaydet(); if (/^(ilgi|alan|kimIcin|tur|s[1-4])$/.test(k)) fikirPromptlari(); if (k === 'ekOzellik') ozSayac(); });
 });
 
 /* kartlı seçimler */
@@ -447,8 +466,9 @@ kartlar('sahiplik', 'sahip', SAHIP, 'radio', function(){ return S.sahip; }, func
 kartlar('iliskiler', 'iliski', ILISKI, 'radio', function(){ return S.iliski; }, function(k){ S.iliski = k; S.dbAcik = false; $('#dbSonuc').innerHTML = ''; });
 var TAHMIN = {local:{ad:DB.local.ad, kisa:'Yalnız bu cihaz, en basit'}, sqlite:{ad:'SQLite', kisa:'Cihazda dosya, SQL tabloları'}, supabase:{ad:DB.supabase.ad, kisa:'Bulut, SQL tabloları, giriş sistemi'}, firebase:{ad:DB.firebase.ad, kisa:'Bulut, dokümanlar, anlık güncelleme'}, yok:{ad:'Hiç gerekmez', kisa:'Kaydedilecek bir şey yok'}};
 kartlar('tahminler', 'tahmin', TAHMIN, 'radio', function(){ return S.tahmin; }, function(k){ S.tahmin = k; });
+function ekOz(){ return (S.ekOzellik || '').split(',').map(function(x){ return x.trim(); }).filter(Boolean); }
 function ozSayac(){
-  var n = S.ozellik.length;
+  var n = S.ozellik.length + ekOz().length;
   $('#ozSayac').textContent = n === 0 ? 'Henüz özellik seçmedin.' : n + ' özellik seçtin.' + (n > 6 ? ' İlk sürüm için çok fazla olabilir: hangileri gerçekten şart?' : '');
 }
 ozSayac();
@@ -474,23 +494,37 @@ function platformOzet(){
 /* ---------- FİKİR ---------- */
 function rast(l){ return l[Math.floor(Math.random() * l.length)]; }
 function kucuk(s){ return s.replace(/İ/g, 'i').replace(/I/g, 'ı').toLowerCase(); }
+function sorunlar(){ return ['s1','s2','s3','s4','ilgi'].map(function(k){ return (S[k] || '').trim().replace(/[.!?…\s]+$/, ''); }).filter(Boolean); }
+function buyukBas(x){ return x.charAt(0).toLocaleUpperCase('tr') + x.slice(1); }
+function turBul(){
+  var t = (S.tur || '').trim(); if (!t) return rast(TURLER);
+  var b = TURLER.filter(function(x){ return kucuk(x.ad) === kucuk(t); })[0];
+  return b || {ad:t, f:'"' + t + '" türünde', c:'{kim} için, {alan} konusunda "' + t + '" türünde bir uygulama'};
+}
 $('#fikirUret').addEventListener('click', function(){
   var kap = $('#fikirler'); kap.innerHTML = '';
+  var sl = sorunlar().sort(function(){ return Math.random() - .5; });
   for (var i = 0; i < 3; i++) {
-    var alan = S.alan || rast(ALANLAR), kim = S.kimIcin || rast(KIMLER), tur = S.tur ? TURLER.filter(function(t){ return t.ad === S.tur; })[0] : rast(TURLER);
-    var cumle = tur.c.replace('{kim}', kim.charAt(0).toUpperCase() + kim.slice(1)).replace('{alan}', kucuk(alan));
+    var alan = (S.alan || '').trim() || rast(ALANLAR), kim = (S.kimIcin || '').trim() || rast(KIMLER), tur = turBul(), sorun = i < sl.length ? sl[i] : '';
+    var cumle = sorun
+      ? buyukBas(kim) + ' için: "' + sorun + '" sorununu, ' + tur.f + ' bir uygulamayla çözmek'
+      : tur.c.replace('{kim}', buyukBas(kim)).replace('{alan}', kucuk(alan));
     var d = document.createElement('div'); d.className = 'fikir';
-    d.innerHTML = '<p>' + e(cumle) + '.<br><span class="gizlilik">' + e(tur.ad) + ' · ' + e(alan) + '</span></p><button class="d" type="button">Bu fikri seç</button>';
-    (function(c, k){ $('button', d).onclick = function(){ S.fikir = c + '.'; if (!(S.kim || '').trim()) S.kim = k; $('#fikir').value = S.fikir; $('#kim').value = S.kim; kaydet(); git(1); }; })(cumle, kim);
+    d.innerHTML = '<p>' + e(cumle) + '.<br><span class="gizlilik">' + e(tur.ad) + (sorun ? ' · senin yazdığın sorundan' : ' · ' + e(alan)) + '</span></p><button class="d" type="button">Bu fikri seç</button>';
+    (function(c, k, so){ $('button', d).onclick = function(){ S.fikir = c + '.'; if (!(S.kim || '').trim()) S.kim = k; if (so && !(S.sorun || '').trim()) S.sorun = so + '.'; $('#fikir').value = S.fikir; $('#kim').value = S.kim; $('#sorun').value = S.sorun || ''; kaydet(); git(1); }; })(cumle, kim, sorun);
     kap.appendChild(d);
   }
+  var not = document.createElement('p'); not.className = 'gizlilik';
+  not.textContent = sl.length ? 'Tohumlar senin cevaplarından. Beğenmediysen yeniden bas ya da türü değiştir; en iyisi aşağıdaki A promptuyla yapay zekâyla birlikte düşünmek.' : 'Yukarıdaki "Kendine sor" sorularına cevap yazarsan tohumlar senin sorunlarından üretilir.';
+  kap.appendChild(not);
 });
 function fikirPromptlari(){
-  var ilgi = bos(S.ilgi, 'hobilerin, kulüplerin, gördüğün sorunlar'), alan = S.alan || '[istediğin alan ya da "fark etmez"]', kim = S.kimIcin || '[kimin için ya da "fark etmez"]';
+  var ilgi = bos(S.ilgi, 'hobilerin, kulüplerin, gördüğün sorunlar'), alan = (S.alan || '').trim() || '[istediğin alan ya da "fark etmez"]', kim = (S.kimIcin || '').trim() || '[kimin için ya da "fark etmez"]';
+  var cevap = '- Bu hafta beni sinirlendiren ya da zaman kaybettiren: ' + bos(S.s1, 'cevabın') + '\n- Her gün/hafta tekrar ettiğim sıkıcı iş: ' + bos(S.s2, 'cevabın') + '\n- Çevremdekilerin en çok şikâyet ettiği: ' + bos(S.s3, 'cevabın') + '\n- "Keşke bir uygulama şunu yapsa": ' + bos(S.s4, 'cevabın') + '\n- İstediğim uygulama türü: ' + ((S.tur || '').trim() || '[fark etmez]');
   var p1 = 'Sen yaratıcı bir ürün tasarımcısı ve sabırlı bir öğretmensin. Ben 10. sınıf öğrencisiyim ve okulda yapay zekâ yardımıyla bir uygulama yapacağım.\n\n'
-    + 'BENİM HAKKIMDA\n- İlgi alanlarım ve gördüğüm sorunlar: ' + ilgi + '\n- Düşündüğüm alan: ' + alan + '\n- Düşündüğüm kullanıcılar: ' + kim + '\n- Kod deneyimim: ' + (S.seviye ? SEVIYE[S.seviye].ad : '[hiç / Python derslerindeki kadar / biraz web / proje yaptım]') + '\n- Süre: ' + (S.hafta || 4) + ' hafta\n\n'
-    + 'GÖREV\n1. Önce benim günümü anlamak için bana 5 kısa soru sor (okul, ev, hobiler, beni zorlayan şeyler). Cevaplarımı bekle.\n'
-    + '2. Cevaplarımdan sonra 10 uygulama fikri öner. Her fikir için:\n   a) Tek cümlelik fikir: "[Kimin] için [neyi] yapan bir uygulama"\n   b) Çözdüğü gerçek sorun ve bu sorunu bugün insanların nasıl çözdüğü\n   c) Kullanıcı bu uygulamayı neden her hafta açar?\n   d) Ana 3 özellik\n   e) Benzer bir uygulama varsa adı ve bizim farkımız (emin değilsen "emin değilim" yaz, uydurma)\n   f) Zorluk (1–5) ve ' + (S.hafta || 4) + ' haftada yapılabilir mi?\n   g) Kullanıcı hesabı ve bulut veritabanı gerekir mi?\n'
+    + 'BENİM HAKKIMDA\n- İlgi alanlarım ve gördüğüm sorunlar: ' + ilgi + '\n' + cevap + '\n- Düşündüğüm alan: ' + alan + '\n- Düşündüğüm kullanıcılar: ' + kim + '\n- Kod deneyimim: ' + (S.seviye ? SEVIYE[S.seviye].ad : '[hiç / Python derslerindeki kadar / biraz web / proje yaptım]') + '\n- Süre: ' + (S.hafta || 4) + ' hafta\n\n'
+    + 'GÖREV\n1. Yukarıdaki cevaplarımı oku. Boş bıraktığım ya da belirsiz olan yerler için bana en fazla 5 kısa soru sor (okul, ev, hobiler, beni zorlayan şeyler) ve cevaplarımı bekle.\n'
+    + '2. Sonra 10 uygulama fikri öner; en az 6 tanesi benim yazdığım sorunlardan çıksın. Her fikir için:\n   a) Tek cümlelik fikir: "[Kimin] için [neyi] yapan bir uygulama"\n   b) Çözdüğü gerçek sorun ve bu sorunu bugün insanların nasıl çözdüğü\n   c) Kullanıcı bu uygulamayı neden her hafta açar?\n   d) Ana 3 özellik\n   e) Benzer bir uygulama varsa adı ve bizim farkımız (emin değilsen "emin değilim" yaz, uydurma)\n   f) Zorluk (1–5) ve ' + (S.hafta || 4) + ' haftada yapılabilir mi?\n   g) Kullanıcı hesabı ve bulut veritabanı gerekir mi?\n'
     + '3. Sonra 10 fikri şu ölçütlerle 1–5 puanlayan bir tablo yap: sorunun gerçekliği, benim ilgime uygunluğu, yapılabilirlik, özgünlük, sınıfta gösterilince etkisi.\n'
     + '4. En iyi 3 fikri seç ve her biri için ilk sürümde (MVP) olması gereken en küçük özellik listesini yaz.\n\n'
     + 'KURALLAR\n- Gerçek ödeme almayı, sağlık teşhisi koymayı ya da çocukların hassas kişisel verisini toplamayı gerektiren fikir önerme.\n- Basit ama gerçekten işe yarayan fikirler, "dünyayı değiştirecek" ama yapılamayacak fikirlerden iyidir.\n- Türkçe ve kısa yaz; tabloyu tablo olarak ver.';
@@ -605,7 +639,7 @@ function ekranlar(){
 
 /* ---------- ÇIKTI ---------- */
 function ozetMetni(){
-  var r = dbSec(), oz = S.ozellik.map(function(k){ return OZ[k].ad; });
+  var r = dbSec(), oz = S.ozellik.map(function(k){ return OZ[k].ad; }).concat(ekOz());
   var v = S.varliklar.filter(function(x){ return (x.ad || '').trim(); }).map(function(x){ return '  - ' + x.ad.trim() + ': ' + bos(x.alanlar, 'özellikleri'); });
   return 'PROJE ÖZETİ\n'
     + '- Uygulamanın adı: ' + bos(S.ad, 'uygulamanın adı') + '\n'
@@ -615,11 +649,13 @@ function ozetMetni(){
     + '- Neden her hafta açsınlar: ' + bos(S.neden, 'neden kullanacaklar') + '\n'
     + '- Benzer uygulamalar ve farkımız: ' + bos(S.benzer, 'benzer uygulamalar') + '\n'
     + '- Platform: ' + PLATFORM[platKey()].ad + (S.platform === 'bilmiyorum' || !S.platform ? ' (henüz kesin değil; öneri)' : '') + '\n'
+    + ((S.platNot || '').trim() ? '- Platform notum: ' + S.platNot.trim() + '\n' : '')
     + '- Teknoloji: ' + stack() + '\n'
     + '- Özellikler (ilk sürüm): ' + (oz.length ? oz.join(', ') : '[özellikler]') + '\n'
     + '- Saklanan bilgiler:\n' + (v.length ? v.join('\n') : '  - [saklanan bilgiler]') + '\n'
     + '- Veri kimin: ' + (S.sahip ? SAHIP[S.sahip].ad : '[veri kimin]') + '; veriler birbirine bağlı mı: ' + (S.iliski ? ILISKI[S.iliski].ad : '[emin değilim]') + '\n'
-    + '- Veritabanı: ' + DB[r.k].ad + '\n'
+    + ((S.veriNot || '').trim() ? '- Verilerle ilgili notum: ' + S.veriNot.trim() + '\n' : '')
+    + '- Veritabanı: ' + DB[r.k].ad + ((S.tahminNot || '').trim() ? ' (benim aklımdaki başka seçenek: ' + S.tahminNot.trim() + ')' : '') + '\n'
     + '- Ekranlar: ' + ekranListesi().join(', ') + '\n'
     + '- Geliştirici: 10. sınıf öğrencisi; deneyim: ' + (S.seviye ? SEVIYE[S.seviye].ad : '[deneyimin]') + '; bilgisayar: ' + (S.bilgisayar || 'Windows') + '\n'
     + '- Süre ve ekip: ' + (S.hafta || 4) + ' hafta, ' + ekipYazi();
@@ -635,7 +671,8 @@ function kurallar(){
     + '5. Şifre, API anahtarı gibi gizli bilgileri koda yazma; nerede durması gerektiğini göster ve .gitignore\'a ekle.\n'
     + '6. Gereksiz kütüphane ekleme; çalışan en basit yolu seç.\n'
     + '7. Benden bir karar gerekiyorsa seçenekleri artı ve eksileriyle sun, önerini söyle, kararımı bekle.\n'
-    + (S.promptDil === 'trkod' ? '8. Açıklamalar Türkçe olsun; koddaki değişken, fonksiyon ve dosya adları İngilizce olsun.\n' : '8. Açıklamalar Türkçe olsun; koddaki adlar anlaşılır ve tutarlı olsun.\n');
+    + (S.promptDil === 'trkod' ? '8. Açıklamalar Türkçe olsun; koddaki değişken, fonksiyon ve dosya adları İngilizce olsun.\n' : '8. Açıklamalar Türkçe olsun; koddaki adlar anlaşılır ve tutarlı olsun.\n')
+    + ((S.ekIstek || '').trim() ? '9. Benim ek isteğim: ' + S.ekIstek.trim() + '\n' : '');
 }
 function dbOzel(k){
   return {
@@ -690,7 +727,7 @@ function promptlar(){
     + '6. Riskler ve varsayımlar: her risk için "olursa ne yaparım".\n\nKURALLAR: Tablo kullan. Her hikâyeyi yukarıdaki özellik listesine bağla; listede olmayan bir şey ekliyorsan "öneri" diye işaretle.'});
   l.push({b:'Teknoloji ve veritabanı kararı', ne:'Seçimlerini bir uzmana denetletir; kuracağın her şeyin listesini ve klasör yapısını alırsın.',
     t:'Sen bir yazılım mimarısın ve öğrencilere ders veriyorsun.\n\n' + OZ_ + '\n\nBENİM ÖN SEÇİMİM VE GEREKÇELERİM\n- Platform: ' + PLATFORM[platKey()].ad + '\n- Teknoloji: ' + stack() + '\n- Veritabanı: ' + DB[k].ad + '\n- Gerekçeler:\n' + r.neden.map(function(x){ return '  - ' + x; }).join('\n') + '\n\nGÖREV\n'
-    + '1. Bu seçimleri değerlendir: projem için uygun mu? Değilse neden ve ne önerirsin?\n'
+    + '1. Bu seçimleri değerlendir: projem için uygun mu? Değilse neden ve ne önerirsin?' + ((S.tahminNot || '').trim() ? ' Benim aklımdaki "' + S.tahminNot.trim() + '" seçeneğini de değerlendir.' : '') + ((S.platNot || '').trim() ? ' Platform notumu ("' + S.platNot.trim() + '") da hesaba kat.' : '') + '\n'
     + '2. Şu veritabanlarını BENİM projem için tabloyla karşılaştır: tarayıcı depolaması (localStorage/IndexedDB), SQLite, Supabase (PostgreSQL), Firebase Cloud Firestore. Ölçütler: verinin durduğu yer, hesap/giriş desteği, anlık güncelleme, internetsiz çalışma, veri biçimi (tablo ya da doküman), öğrenme zorluğu, ücretsiz kullanım sınırı (sayıdan emin değilsen "sağlayıcının fiyat sayfasına bak" yaz, uydurma).\n'
     + '3. Kurmam ve açmam gereken her şeyin listesi: programlar, eklentiler, hesaplar. Her biri için neden gerekli, resmî sitesinin adı, ' + (S.bilgisayar || 'Windows') + ' bilgisayarda kurulduğunu nasıl kontrol ederim.\n'
     + '4. Proje klasör yapısı (ağaç şeklinde) ve her dosyanın görevi bir cümleyle.\n'
@@ -726,7 +763,12 @@ function promptlar(){
         + '\n\nKabul ölçütleri (bunlar olunca "bitti" sayacağım):\n' + o.kabul.map(function(x){ return '- ' + x; }).join('\n')
         + '\n\nAdımlar:\n1. Önce hangi dosyaları değiştireceğimizi ve hangi yeni dosyaları açacağımızı listele.\n2. Veritabanında değişiklik gerekiyorsa (yeni tablo, alan ya da kural) önce onu ver.\n3. Sonra kodu dosya dosya, tek tek ver; her dosyadan sonra beni bekle.\n4. Sonunda bu özelliği nasıl deneyeceğimi adım adım yaz (kabul ölçütlerinin her biri için bir deneme).'});
   });
-  if (!S.ozellik.length) l.push({b:'Özellikler', ne:'Adım 3\'te özellik seçersen her özellik için ayrı bir prompt burada çıkar.', t:'[Adım 3\'te özellik seç; her biri için ayrıntılı bir prompt üretilecek.]'});
+  ekOz().forEach(function(ad){
+    l.push({b:'Özellik: ' + ad, ne:'Senin eklediğin özellik. Yapay zekâ önce ayrıntıları seninle belirler, sonra yazar.',
+      t:OZ_ + '\n\n' + KUR + '\nŞİMDİKİ GÖREV: "' + ad + '" özelliğini ekleyelim. Bu özelliği ben ekledim; ayrıntıları henüz net değil.\n\n'
+        + 'Adımlar:\n1. Önce bu özelliğin tam olarak ne yapacağını netleştirmek için bana en fazla 5 soru sor ve cevaplarımı bekle.\n2. Cevaplarımdan sonra "olması gerekenler" listesini ve 3 kabul ölçütünü ("Diyelim ki … / … yaptığımda / … olmalı") yaz; onayımı bekle.\n3. Veritabanında değişiklik gerekiyorsa (yeni tablo, alan ya da kural) önce onu ver.\n4. Sonra kodu dosya dosya, tek tek ver; her dosyadan sonra beni bekle.\n5. Sonunda bu özelliği nasıl deneyeceğimi adım adım yaz.'});
+  });
+  if (!S.ozellik.length && !ekOz().length) l.push({b:'Özellikler', ne:'Adım 3\'te özellik seçersen her özellik için ayrı bir prompt burada çıkar.', t:'[Adım 3\'te özellik seç; her biri için ayrıntılı bir prompt üretilecek.]'});
   l.push({b:'Hata ayıklama şablonu', ne:'Bir hata aldığında bunu doldurup gönder. "Çalışmıyor" yazmaktan çok daha iyi sonuç verir.',
     t:'Bir hata aldım. Projem: ' + bos(S.ad, 'uygulamanın adı') + ' (' + stack() + ', veritabanı: ' + DB[k].ad + ').\n\n'
     + 'NE YAPMAYA ÇALIŞIYORDUM: [...]\nNE OLMASINI BEKLİYORDUM: [...]\nNE OLDU: [...]\nHATA MESAJI (tam olarak kopyaladım): [...]\nİLGİLİ KOD (dosya adı ve satırlar): [...]\nSON DEĞİŞTİRDİĞİM ŞEY: [...]\nDENEDİKLERİM: [...]\n\n'
@@ -766,7 +808,7 @@ function cikti(){
   if (!(S.kim || '').trim()) eks.push('Adım 1: kullanıcılar');
   if (!S.platform) eks.push('Adım 2: platform');
   if (!S.seviye) eks.push('Adım 2: deneyim');
-  if (!S.ozellik.length) eks.push('Adım 3: özellikler');
+  if (!S.ozellik.length && !ekOz().length) eks.push('Adım 3: özellikler');
   if (!S.sahip) eks.push('Adım 4: veri kimin');
   $('#eksikler').innerHTML = eks.length ? '<div class="uyari">Boş kalanlar var: ' + e(eks.join(', ')) + '. Promptlar yine üretildi ama bu yerler [köşeli parantez] olarak kaldı; doldurursan çok daha iyi sonuç alırsın.</div>' : '';
   var p = PLATFORM[platKey()];
