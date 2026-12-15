@@ -54,6 +54,8 @@ button.d{border:2px solid var(--n);background:transparent;color:var(--y);border-
 button.d.ana{background:var(--n);color:var(--z)}
 button.d.pembe{border-color:var(--p)}
 button.d:hover{filter:brightness(1.15)}
+.cipler{display:flex;flex-wrap:wrap;gap:.45rem;margin:.35rem 0 .55rem}.cip{border:2px solid var(--c);background:var(--k2);color:var(--y);border-radius:999px;padding:.35rem .85rem;font:inherit;font-size:.9rem;cursor:pointer;min-height:2.4rem}.cip:hover{border-color:#4a3f7a}.cip[aria-pressed=true]{border-color:var(--n);background:rgba(110,243,255,.12);box-shadow:0 0 .5rem rgba(110,243,255,.3)}
+.fikir .kaynak{display:block;color:var(--s);font-size:.8rem;margin-top:.2rem}
 .fikirler{display:grid;gap:.6rem;margin:.8rem 0}
 .fikir{background:var(--k2);border:2px solid var(--c);border-radius:.8rem;padding:.8rem .9rem;display:flex;gap:.8rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .fikir p{margin:0;flex:1 1 20rem}
@@ -97,7 +99,7 @@ tr.secili td:first-child{box-shadow:inset 4px 0 0 var(--n)}
 <section class="giris">
   <p style="margin:0 0 .6rem"><a href="index.html">← Seçmeli ders</a></p><h1><span class="no">4.</span>Uygulama fikrinden prompta</h1>
   <p class="alt">Aklındaki uygulamayı adım adım netleştiriyoruz: kim kullanacak, hangi platformda çalışacak, neye ihtiyacı var, hangi veritabanını kullanmalı. Sonunda yapay zekâya sırayla vereceğin, çok ayrıntılı promptlar hazır olacak.</p>
-  <p class="gizlilik">Yazdıkların hiçbir yere gönderilmez; yalnız bu tarayıcıda saklanır. Bu sayfa yapay zekâya bağlanmaz: promptları sen kopyalayıp kullanacağın yapay zekâ aracına yapıştırırsın.</p>
+  <p class="gizlilik"><b>Hiçbir alan zorunlu değil:</b> istediğin soruyu boş bırakabilirsin; ne kadar çok doldurursan promptlar sana o kadar çok uyar. Yazdıkların hiçbir yere gönderilmez; yalnız bu tarayıcıda saklanır. Bu sayfa yapay zekâya bağlanmaz: promptları sen kopyalayıp kullanacağın yapay zekâ aracına yapıştırırsın.</p>
 </section>
 
 <nav class="serit" id="serit" aria-label="Adımlar"></nav>
@@ -105,19 +107,30 @@ tr.secili td:first-child{box-shadow:inset 4px 0 0 var(--n)}
 <!-- ADIM 0: FİKİR -->
 <section class="adim" data-adim="0" data-ad="0 · Fikir bul">
   <div class="ust"><span class="rozet">ADIM 0</span><h2>Fikrin yok mu? Birlikte bulalım</h2></div>
-  <p>Fikrin varsa bu adımı geç. Yoksa önce bir alan, bir kullanıcı ve bir uygulama türü seç; site bunları birleştirip fikir tohumları üretsin. İyi bir fikir genelde <b>senin her gün gördüğün bir sorundan</b> çıkar.</p>
-  <div class="dusun"><b>Düşün:</b> Bugün okulda ya da evde seni sinirlendiren, zaman kaybettiren ya da unuttuğun bir şey oldu mu? Onu yaz; fikir oradan çıkabilir.</div>
-  <label class="alan" for="ilgi">Sevdiğin şeyler ve gördüğün sorunlar<small>Örnek: basketbol oynuyorum, takım antrenman saatlerini hep unutuyoruz; kütüphanede boş masa bulamıyorum.</small></label>
-  <textarea id="ilgi" data-k="ilgi" placeholder="Hobilerim, kulüplerim, sinir olduğum şeyler…"></textarea>
-  <!-- 15 Ara 11:0x kurucu: "fikir üretme kısmında sadece seçenek olmasın" / "kişiler kendi de veri girebilsin" → kendine sor soruları (serbest yazı) + alan/kim/tür yazılabilir (liste yalnız öneri) -->
-  <h3 style="margin-top:1.1rem">Kendine sor</h3>
-  <p class="gizlilik">Aklına geleni kısa yaz. Fikir tohumları ve yapay zekâ promptu senin cevaplarından üretilir.</p>
+  <p>Fikrin varsa bu adımı geç. Yoksa aşağıdaki sorulardan istediklerine cevap ver; site cevaplarından fikir tohumları üretsin. İyi bir fikir genelde <b>her gün gördüğün bir sorundan</b> ya da <b>keyif aldığın bir şeyden</b> çıkar.</p>
+  <div class="dusun"><b>Hiçbiri zorunlu değil.</b> Bir iki soruya cevap vermen bile yeter; ne kadar çok yazarsan tohumlar ve promptlar sana o kadar çok benzer.</div>
+  <!-- 15 Ara 11:1x kurucu: "hepsini doldurmak zorunlu olmasın, fikir üretme kısmını geliştirelim, yeni sorular ekleyelim, en çok neyde zaman kaybediyorsun, nelerden keyif alıyorsun,
+       hangi tür oyunları oynuyorsun, daha önce yazılım geçmişin var mı - bütçenin ne kadar olduğu" / "uygulamanın amacı nedir de eklenebilir" -->
+  <h3 style="margin-top:1rem">Kendine sor</h3>
   <div class="ikili">
-    <div><label class="alan" for="s1">Bu hafta seni ne sinirlendirdi ya da zaman kaybettirdi?</label><textarea id="s1" data-k="s1" placeholder="Örnek: Servis saati değişti, kimse haber vermedi."></textarea></div>
+    <div><label class="alan" for="ilgi">Sevdiğin şeyler: nelerden keyif alıyorsun?</label><textarea id="ilgi" data-k="ilgi" placeholder="Örnek: basketbol, çizim, müzik, yemek yapmak, arkadaşlarla buluşmak"></textarea></div>
+    <div><label class="alan" for="s5">Gördüğün sorunlar: okulda, evde, mahallede ya da internette neyi kötü buluyorsun?</label><textarea id="s5" data-k="s5" placeholder="Örnek: Kantinde sıra çok uzun; kayıp eşyalar sahibini bulamıyor."></textarea></div>
+    <div><label class="alan" for="s1">En çok neyde zaman kaybediyorsun?</label><textarea id="s1" data-k="s1" placeholder="Örnek: Ödev için doğru kaynağı aramakta, servisi beklemekte"></textarea></div>
     <div><label class="alan" for="s2">Her gün ya da her hafta tekrar ettiğin sıkıcı bir iş?</label><textarea id="s2" data-k="s2" placeholder="Örnek: Ödevleri ajandaya tek tek yazmak."></textarea></div>
     <div><label class="alan" for="s3">Ailen, arkadaşların ya da takımın en çok neden şikâyet ediyor?</label><textarea id="s3" data-k="s3" placeholder="Örnek: Annem markette neyin bittiğini unutuyor."></textarea></div>
     <div><label class="alan" for="s4">"Keşke bir uygulama şunu yapsa" dediğin bir şey?</label><textarea id="s4" data-k="s4" placeholder="Örnek: Kütüphanede boş masa var mı, gitmeden görsem."></textarea></div>
+    <div><label class="alan" for="amac">Uygulamanın amacı ne olsun?<small>Aşağıdan seç ya da kendin yaz.</small></label><textarea id="amac" data-k="amac" placeholder="Örnek: Takımdaki herkes antrenmana zamanında gelsin."></textarea></div>
   </div>
+  <div class="cipler" id="amacSec" aria-label="Amaç önerileri"></div>
+  <label class="alan">Hangi tür oyunları oynuyorsun?<small>İstediklerini seç; oyunlarda sevdiğin şey uygulamana ilham olabilir.</small></label>
+  <div class="cipler" id="oyunSec"></div>
+  <input type="text" id="oyunNot" data-k="oyunNot" placeholder="Başka tür ya da en sevdiğin oyunun adı (ör. Minecraft, FIFA, Clash Royale)">
+  <label class="alan">Daha önce yazılım geçmişin var mı?</label>
+  <div class="cipler" id="gecmisSec"></div>
+  <input type="text" id="gecmis" data-k="gecmis" placeholder="Ne yaptın? (ör. okulda Python, Scratch oyunu, bir web sayfası)">
+  <label class="alan">Bütçen ne kadar?<small>Uygulamayı yapmak ve yayınlamak için harcayabileceğin para. Öneriler ve uyarılar buna göre değişir.</small></label>
+  <div class="cipler" id="butceSec"></div>
+  <input type="text" id="butceNot" data-k="butceNot" placeholder="İstersen açıkla (ör. kulüp öder, ailem aylık 200 TL'ye kadar destek olur)">
   <h3 style="margin-top:1.1rem">Yön ver</h3>
   <p class="gizlilik">Kendin yaz ya da kutuya tıklayıp öneri listesinden seç. Boş bırakırsan site rastgele seçer.</p>
   <div class="ikili">
@@ -141,6 +154,8 @@ tr.secili td:first-child{box-shadow:inset 4px 0 0 var(--n)}
   <input type="text" id="ad" data-k="ad" placeholder="Örnek: Antrenman Saati">
   <label class="alan" for="fikir">Fikir (tek cümle)<small>"[Kimin] için [neyi] yapan bir uygulama"</small></label>
   <textarea id="fikir" data-k="fikir" placeholder="Örnek: Okul takımlarındaki oyuncular için antrenman saatlerini ve değişiklikleri tek yerde gösteren bir uygulama."></textarea>
+  <label class="alan" for="amac1">Uygulamanın amacı nedir?<small>Kullanıcının hayatında neyi değiştirecek? (Adım 0'daki cevabınla aynı alan.)</small></label>
+  <textarea id="amac1" data-k="amac" placeholder="Örnek: Takımdaki herkes antrenmana zamanında ve haberli gelsin."></textarea>
   <label class="alan" for="sorun">Hangi sorunu çözüyor?<small>Bugün bu iş nasıl yapılıyor, neden kötü?</small></label>
   <textarea id="sorun" data-k="sorun" placeholder="Örnek: Saatler WhatsApp grubunda kayboluyor, değişiklik olunca yarısı görmüyor."></textarea>
   <div class="ikili">
@@ -268,7 +283,7 @@ tr.secili td:first-child{box-shadow:inset 4px 0 0 var(--n)}
 'use strict';
 var KEY = "pu17"; var ANAHTAR = KEY;
 var VARSAYILAN = {ilgi:'',alan:'',kimIcin:'',tur:'',ad:'',fikir:'',sorun:'',kim:'',neden:'',benzer:'',platform:'',seviye:'',ozellik:[],
-  varliklar:[{ad:'',alanlar:''}],s1:'',s2:'',s3:'',s4:'',platNot:'',ekOzellik:'',veriNot:'',tahminNot:'',ekIstek:'',sahip:'',iliski:'',tahmin:'',dbAcik:false,ekranlar:null,ekEkran:'',hafta:'4',ekip:'tek',bilgisayar:'Windows',promptDil:'tr',adim:0};
+  varliklar:[{ad:'',alanlar:''}],s5:'',amac:'',amacSec:[],oyunlar:[],oyunNot:'',gecmis:'',butce:'',butceNot:'',s1:'',s2:'',s3:'',s4:'',platNot:'',ekOzellik:'',veriNot:'',tahminNot:'',ekIstek:'',sahip:'',iliski:'',tahmin:'',dbAcik:false,ekranlar:null,ekEkran:'',hafta:'4',ekip:'tek',bilgisayar:'Windows',promptDil:'tr',adim:0};
 var S;
 try { S = Object.assign({}, VARSAYILAN, JSON.parse(localStorage.getItem(ANAHTAR) || '{}')); } catch (e) { S = Object.assign({}, VARSAYILAN); }
 function kaydet(){ try { localStorage.setItem(ANAHTAR, JSON.stringify(S)); } catch (e) {} }
@@ -427,7 +442,8 @@ function git(i){
   S.adim = i; kaydet();
   ADIMLAR.forEach(function(a, j){ a.classList.toggle('on', j === i); });
   serit();
-  if (i === 2) platformOzet();
+  if (i === 0) cipCiz();
+  if (i === 2) { seviyeCiz(); platformOzet(); }
   if (i === 4) { varliklar(); if (S.dbAcik) dbGoster(); }
   if (i === 5) ekranlar();
   if (i === 7) cikti();
@@ -442,7 +458,7 @@ secenekDoldur('kimListe', KIMLER);
 secenekDoldur('turListe', TURLER.map(function(t){ return t.ad; }));
 $$('[data-k]').forEach(function(el){
   var k = el.getAttribute('data-k'); if (S[k] != null) el.value = S[k];
-  el.addEventListener('input', function(){ S[k] = el.value; kaydet(); if (/^(ilgi|alan|kimIcin|tur|s[1-4])$/.test(k)) fikirPromptlari(); if (k === 'ekOzellik') ozSayac(); });
+  el.addEventListener('input', function(){ S[k] = el.value; kaydet(); $$('[data-k="' + k + '"]').forEach(function(o){ if (o !== el) o.value = el.value; }); if (/^(ilgi|alan|kimIcin|tur|s[1-5]|amac|oyunNot|gecmis|butceNot)$/.test(k)) fikirPromptlari(); if (k === 'ekOzellik') ozSayac(); });
 });
 
 /* kartlı seçimler */
@@ -457,7 +473,8 @@ function kartlar(kapId, ad, nesne, tip, secili, degisti){
   });
 }
 kartlar('platformlar', 'platform', PLATFORM, 'radio', function(){ return S.platform; }, function(k){ S.platform = k; platformOzet(); });
-kartlar('seviyeler', 'seviye', SEVIYE, 'radio', function(){ return S.seviye; }, function(k){ S.seviye = k; platformOzet(); });
+function seviyeCiz(){ kartlar('seviyeler', 'seviye', SEVIYE, 'radio', function(){ return S.seviye; }, function(k){ S.seviye = k; platformOzet(); }); }
+seviyeCiz();
 var OZ = {}; OZELLIK.forEach(function(o){ OZ[o.k] = o; });
 kartlar('ozellikler', 'ozellik', OZ, 'checkbox', function(){ return S.ozellik; }, function(k, on){
   S.ozellik = S.ozellik.filter(function(x){ return x !== k; }); if (on) S.ozellik.push(k); S.dbAcik = false; ozSayac();
@@ -494,45 +511,100 @@ function platformOzet(){
 /* ---------- FİKİR ---------- */
 function rast(l){ return l[Math.floor(Math.random() * l.length)]; }
 function kucuk(s){ return s.replace(/İ/g, 'i').replace(/I/g, 'ı').toLowerCase(); }
-function sorunlar(){ return ['s1','s2','s3','s4','ilgi'].map(function(k){ return (S[k] || '').trim().replace(/[.!?…\s]+$/, ''); }).filter(Boolean); }
+var OYUN = [{k:'strateji',ad:'Strateji',m:'kaynak yönetimi ve plan yapma'},{k:'yaris',ad:'Yarış',m:'süreye karşı yarış ve rekor kırma'},{k:'bulmaca',ad:'Bulmaca',m:'bölüm bölüm açılan bulmacalar'},
+  {k:'spor',ad:'Spor',m:'takım, maç ve skor'},{k:'kesif',ad:'Açık dünya / keşif',m:'harita üzerinde keşif ve gizli yerler'},{k:'aksiyon',ad:'Aksiyon / nişancı',m:'hızlı görevler ve anlık geri bildirim'},
+  {k:'insa',ad:'Simülasyon / inşa',m:'kendi dünyasını kurup büyütme'},{k:'rpg',ad:'Rol yapma (RPG)',m:'karakter geliştirme ve seviye atlama'},{k:'kart',ad:'Kart / koleksiyon',m:'kart toplama ve deste kurma'},
+  {k:'ritim',ad:'Ritim / müzik',m:'ritim tutma ve seri yapma'},{k:'parti',ad:'Arkadaşlarla parti oyunları',m:'arkadaşlarla kısa turlar ve oylama'},{k:'mobil',ad:'Kısa mobil oyunlar',m:'1 dakikalık kısa turlar'},{k:'yok',ad:'Oyun oynamıyorum',m:''}];
+var AMAC = ['Zaman kazandırmak','Bir şeyi öğretmek','Eğlendirmek','İnsanları bir araya getirmek','Birine yardım etmek','Düzen ve takip sağlamak','İyi bir alışkanlık kazandırmak','Para biriktirmeye yardım etmek','Çevreye katkı'];
+var GECMIS = [{k:'yeni',ad:'Hiç yok'},{k:'python',ad:'Okulda Python'},{k:'orta',ad:'Biraz HTML/CSS/JS'},{k:'iyi',ad:'Proje yaptım'}];
+var BUTCE = [{k:'sifir',ad:'0 TL, yalnız ücretsiz',y:'0 TL: yalnız ücretsiz araçlar ve ücretsiz kullanım katmanları'},{k:'az',ad:'Biraz (aylık birkaç yüz TL)',y:'az: aylık birkaç yüz TL\'ye kadar'},{k:'var',ad:'Daha fazla',y:'gerekirse daha fazla harcayabilirim'},{k:'bilmiyorum',ad:'Bilmiyorum',y:'bilmiyorum'}];
+function butceYazi(){ var b = BUTCE.filter(function(x){ return x.k === S.butce; })[0]; var t = (S.butceNot || '').trim(); return b ? b.y + (t ? ' (' + t + ')' : '') : t; }
+function cipler(kapId, liste, coklu, al, ver){
+  var kap = $('#' + kapId); if (!kap) return; kap.innerHTML = '';
+  liste.forEach(function(o){
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'cip'; b.textContent = o.ad;
+    function on(){ var v = al(); return coklu ? v.indexOf(o.k) >= 0 : v === o.k; }
+    b.setAttribute('aria-pressed', on() ? 'true' : 'false');
+    b.onclick = function(){ if (coklu) { var v = al().filter(function(x){ return x !== o.k; }); if (!on()) v.push(o.k); ver(v); } else ver(on() ? '' : o.k); kaydet(); cipler(kapId, liste, coklu, al, ver); serit(); fikirPromptlari(); };
+    kap.appendChild(b);
+  });
+}
+function cipCiz(){
+  cipler('amacSec', AMAC.map(function(x){ return {k:x, ad:x}; }), true, function(){ return S.amacSec; }, function(v){ S.amacSec = v; });
+  cipler('oyunSec', OYUN, true, function(){ return S.oyunlar; }, function(v){ S.oyunlar = v; });
+  cipler('gecmisSec', GECMIS, false, function(){ return S.seviye; }, function(v){ S.seviye = v; });
+  cipler('butceSec', BUTCE, false, function(){ return S.butce; }, function(v){ S.butce = v; });
+}
+function amacYazi(){ var l = S.amacSec.slice(); var t = (S.amac || '').trim(); if (t) l.unshift(t); return l.join('; '); }
+function bol(t){ return (t || '').split(/[,;\n]+/).map(function(x){ return x.trim().replace(/[.!?…\s]+$/, ''); }).filter(Boolean); }
+function sorunlar(){ return ['s5','s1','s2','s3','s4'].map(function(k){ return (S[k] || '').trim().replace(/[.!?…\s]+$/, ''); }).filter(Boolean); }
+function keyifler(){ return bol(S.ilgi); }
+function mekanikler(){
+  var l = S.oyunlar.map(function(k){ return OYUN.filter(function(o){ return o.k === k; })[0]; }).filter(function(o){ return o && o.m; });
+  bol(S.oyunNot).forEach(function(x){ l.push({ad:x, m:'"' + x + '" oyununda en sevdiğin şey', ozel:true}); });
+  return l;
+}
 function buyukBas(x){ return x.charAt(0).toLocaleUpperCase('tr') + x.slice(1); }
 function turBul(){
   var t = (S.tur || '').trim(); if (!t) return rast(TURLER);
   var b = TURLER.filter(function(x){ return kucuk(x.ad) === kucuk(t); })[0];
   return b || {ad:t, f:'"' + t + '" türünde', c:'{kim} için, {alan} konusunda "' + t + '" türünde bir uygulama'};
 }
+function karistir(l){ return l.map(function(x){ return [Math.random(), x]; }).sort(function(a, b){ return a[0] - b[0]; }).map(function(x){ return x[1]; }); }
+function oyunlarda(o){ return o.ozel ? o.m : kucuk(o.ad) + ' oyunlarındaki ' + o.m; }
+function tohumlar(){
+  var so = sorunlar(), ke = keyifler(), me = mekanikler(), kimT = (S.kimIcin || '').trim(), on = kimT ? buyukBas(kimT) + ' için: ' : '', l = [];
+  so.forEach(function(x){ var t = turBul(); l.push({c:on + '"' + x + '" sorununu, ' + t.f + ' bir uygulamayla çözmek', k:'senin yazdığın sorundan · ' + t.ad, sorun:x}); });
+  so.forEach(function(x){ me.forEach(function(m){ l.push({c:on + '"' + x + '" işini, ' + oyunlarda(m) + ' fikriyle eğlenceli hâle getiren bir uygulama', k:'sorun + oyun', sorun:x}); }); });
+  ke.forEach(function(k){ so.forEach(function(x){ l.push({c:buyukBas(k) + ' sevgini kullanarak "' + x + '" sorununu çözen bir uygulama', k:'keyif + sorun', sorun:x}); }); });
+  ke.forEach(function(k){ me.forEach(function(m){ l.push({c:buyukBas(k) + ' sevenler için, ' + oyunlarda(m) + ' fikrini kullanan bir uygulama', k:'keyif + oyun'}); }); });
+  ke.forEach(function(k){ var t = turBul(); l.push({c:buyukBas(k) + ' sevenler için, ' + t.f + ' bir uygulama', k:'keyif · ' + t.ad}); });
+  if (!l.length) for (var i = 0; i < 4; i++) {
+    var alan = (S.alan || '').trim() || rast(ALANLAR), kim = kimT || rast(KIMLER), t = turBul();
+    l.push({c:t.c.replace('{kim}', buyukBas(kim)).replace('{alan}', kucuk(alan)), k:t.ad + ' · ' + alan, kim:kim});
+  }
+  var am = amacYazi();
+  return karistir(l).slice(0, 4).map(function(x){ if (am) x.c += ' (amaç: ' + am + ')'; return x; });
+}
 $('#fikirUret').addEventListener('click', function(){
   var kap = $('#fikirler'); kap.innerHTML = '';
-  var sl = sorunlar().sort(function(){ return Math.random() - .5; });
-  for (var i = 0; i < 3; i++) {
-    var alan = (S.alan || '').trim() || rast(ALANLAR), kim = (S.kimIcin || '').trim() || rast(KIMLER), tur = turBul(), sorun = i < sl.length ? sl[i] : '';
-    var cumle = sorun
-      ? buyukBas(kim) + ' için: "' + sorun + '" sorununu, ' + tur.f + ' bir uygulamayla çözmek'
-      : tur.c.replace('{kim}', buyukBas(kim)).replace('{alan}', kucuk(alan));
+  tohumlar().forEach(function(x){
     var d = document.createElement('div'); d.className = 'fikir';
-    d.innerHTML = '<p>' + e(cumle) + '.<br><span class="gizlilik">' + e(tur.ad) + (sorun ? ' · senin yazdığın sorundan' : ' · ' + e(alan)) + '</span></p><button class="d" type="button">Bu fikri seç</button>';
-    (function(c, k, so){ $('button', d).onclick = function(){ S.fikir = c + '.'; if (!(S.kim || '').trim()) S.kim = k; if (so && !(S.sorun || '').trim()) S.sorun = so + '.'; $('#fikir').value = S.fikir; $('#kim').value = S.kim; $('#sorun').value = S.sorun || ''; kaydet(); git(1); }; })(cumle, kim, sorun);
+    d.innerHTML = '<p>' + e(x.c) + '.<span class="kaynak">' + e(x.k) + '</span></p><button class="d" type="button">Bu fikri seç</button>';
+    $('button', d).onclick = function(){
+      S.fikir = x.c + '.'; if (x.kim && !(S.kim || '').trim()) S.kim = x.kim; if ((S.kimIcin || '').trim() && !(S.kim || '').trim()) S.kim = S.kimIcin.trim();
+      if (x.sorun && !(S.sorun || '').trim()) S.sorun = x.sorun + '.';
+      $('#fikir').value = S.fikir; $('#kim').value = S.kim || ''; $('#sorun').value = S.sorun || ''; kaydet(); git(1);
+    };
     kap.appendChild(d);
-  }
+  });
   var not = document.createElement('p'); not.className = 'gizlilik';
-  not.textContent = sl.length ? 'Tohumlar senin cevaplarından. Beğenmediysen yeniden bas ya da türü değiştir; en iyisi aşağıdaki A promptuyla yapay zekâyla birlikte düşünmek.' : 'Yukarıdaki "Kendine sor" sorularına cevap yazarsan tohumlar senin sorunlarından üretilir.';
+  not.textContent = (sorunlar().length || keyifler().length) ? 'Tohumlar senin cevaplarından. Beğenmediysen yeniden bas ya da bir soruya daha cevap ver; en iyisi aşağıdaki A promptuyla yapay zekâyla birlikte düşünmek.' : 'Keyif aldığın şeyleri ve zaman kaybettiğin işleri yazarsan tohumlar senden üretilir.';
   kap.appendChild(not);
 });
 function fikirPromptlari(){
-  var ilgi = bos(S.ilgi, 'hobilerin, kulüplerin, gördüğün sorunlar'), alan = (S.alan || '').trim() || '[istediğin alan ya da "fark etmez"]', kim = (S.kimIcin || '').trim() || '[kimin için ya da "fark etmez"]';
-  var cevap = '- Bu hafta beni sinirlendiren ya da zaman kaybettiren: ' + bos(S.s1, 'cevabın') + '\n- Her gün/hafta tekrar ettiğim sıkıcı iş: ' + bos(S.s2, 'cevabın') + '\n- Çevremdekilerin en çok şikâyet ettiği: ' + bos(S.s3, 'cevabın') + '\n- "Keşke bir uygulama şunu yapsa": ' + bos(S.s4, 'cevabın') + '\n- İstediğim uygulama türü: ' + ((S.tur || '').trim() || '[fark etmez]');
+  function s(etiket, deger){ deger = (deger || '').trim(); return deger ? '- ' + etiket + ': ' + deger + '\n' : ''; }
+  var oyun = mekanikler().map(function(o){ return o.ad; }).join(', ') || (S.oyunlar.indexOf('yok') >= 0 ? 'oyun oynamıyorum' : '');
+  var gec = (S.seviye ? SEVIYE[S.seviye].ad : '') + ((S.gecmis || '').trim() ? (S.seviye ? ' — ' : '') + S.gecmis.trim() : '');
+  var hakkimda = s('Keyif aldığım şeyler', S.ilgi) + s('Gördüğüm sorunlar', S.s5) + s('En çok zaman kaybettiğim şey', S.s1) + s('Her gün/hafta tekrar ettiğim sıkıcı iş', S.s2) + s('Çevremdekilerin en çok şikâyet ettiği', S.s3)
+    + s('"Keşke bir uygulama şunu yapsa"', S.s4) + s('Uygulamanın amacı', amacYazi()) + s('Oynadığım oyunlar', oyun) + s('Yazılım geçmişim', gec) + s('Bütçem', butceYazi())
+    + s('Düşündüğüm alan', S.alan) + s('Düşündüğüm kullanıcılar', S.kimIcin) + s('İstediğim uygulama türü', S.tur) + '- Süre: ' + (S.hafta || 4) + ' hafta, ' + ekipYazi() + '\n';
   var p1 = 'Sen yaratıcı bir ürün tasarımcısı ve sabırlı bir öğretmensin. Ben 10. sınıf öğrencisiyim ve okulda yapay zekâ yardımıyla bir uygulama yapacağım.\n\n'
-    + 'BENİM HAKKIMDA\n- İlgi alanlarım ve gördüğüm sorunlar: ' + ilgi + '\n' + cevap + '\n- Düşündüğüm alan: ' + alan + '\n- Düşündüğüm kullanıcılar: ' + kim + '\n- Kod deneyimim: ' + (S.seviye ? SEVIYE[S.seviye].ad : '[hiç / Python derslerindeki kadar / biraz web / proje yaptım]') + '\n- Süre: ' + (S.hafta || 4) + ' hafta\n\n'
-    + 'GÖREV\n1. Yukarıdaki cevaplarımı oku. Boş bıraktığım ya da belirsiz olan yerler için bana en fazla 5 kısa soru sor (okul, ev, hobiler, beni zorlayan şeyler) ve cevaplarımı bekle.\n'
-    + '2. Sonra 10 uygulama fikri öner; en az 6 tanesi benim yazdığım sorunlardan çıksın. Her fikir için:\n   a) Tek cümlelik fikir: "[Kimin] için [neyi] yapan bir uygulama"\n   b) Çözdüğü gerçek sorun ve bu sorunu bugün insanların nasıl çözdüğü\n   c) Kullanıcı bu uygulamayı neden her hafta açar?\n   d) Ana 3 özellik\n   e) Benzer bir uygulama varsa adı ve bizim farkımız (emin değilsen "emin değilim" yaz, uydurma)\n   f) Zorluk (1–5) ve ' + (S.hafta || 4) + ' haftada yapılabilir mi?\n   g) Kullanıcı hesabı ve bulut veritabanı gerekir mi?\n'
-    + '3. Sonra 10 fikri şu ölçütlerle 1–5 puanlayan bir tablo yap: sorunun gerçekliği, benim ilgime uygunluğu, yapılabilirlik, özgünlük, sınıfta gösterilince etkisi.\n'
+    + 'BENİM HAKKIMDA\n' + hakkimda + '\n'
+    + 'GÖREV\n1. Yukarıdakileri oku. Eksik ya da belirsiz olanlar için (keyif aldığım şeyler, zaman kaybettiğim işler, oynadığım oyunlar, yazılım geçmişim, bütçem, uygulamanın amacı) bana en fazla 5 kısa soru sor ve cevaplarımı bekle.\n'
+    + '2. Sonra 10 uygulama fikri öner: en az 4 tanesi zaman kaybettiğim işlerden ya da yazdığım sorunlardan, en az 2 tanesi keyif aldığım bir şeyi oynadığım oyunlardaki bir fikirle (puan, seviye, keşif, takım gibi) birleştirerek çıksın. Her fikir için:\n'
+    + '   a) Tek cümlelik fikir: "[Kimin] için [neyi] yapan bir uygulama"\n   b) Amacı: kullanıcının hayatında neyi değiştirir?\n   c) Çözdüğü gerçek sorun ve bu sorunu bugün insanların nasıl çözdüğü\n   d) Kullanıcı bu uygulamayı neden her hafta açar?\n   e) Ana 3 özellik\n'
+    + '   f) Benzer bir uygulama varsa adı ve bizim farkımız (emin değilsen "emin değilim" yaz, uydurma)\n   g) Yazılım geçmişime göre zorluk (1–5) ve ' + (S.hafta || 4) + ' haftada yapılabilir mi?\n   h) Bütçeme uygun mu: ücretli bir şey (mağaza hesabı, ücretli API, sunucu) gerekiyor mu?\n   i) Kullanıcı hesabı ve bulut veritabanı gerekir mi?\n'
+    + '3. Sonra 10 fikri şu ölçütlerle 1–5 puanlayan bir tablo yap: sorunun gerçekliği, benim ilgime uygunluğu, yapılabilirlik, bütçeye uygunluk, özgünlük, sınıfta gösterilince etkisi.\n'
     + '4. En iyi 3 fikri seç ve her biri için ilk sürümde (MVP) olması gereken en küçük özellik listesini yaz.\n\n'
-    + 'KURALLAR\n- Gerçek ödeme almayı, sağlık teşhisi koymayı ya da çocukların hassas kişisel verisini toplamayı gerektiren fikir önerme.\n- Basit ama gerçekten işe yarayan fikirler, "dünyayı değiştirecek" ama yapılamayacak fikirlerden iyidir.\n- Türkçe ve kısa yaz; tabloyu tablo olarak ver.';
-  var p2 = 'Sen sert ama adil bir yatırımcısın. Aşağıdaki uygulama fikrimi zorla ki zayıf yanlarını şimdiden göreyim.\n\nFİKRİM: ' + bos(S.fikir, 'tek cümlelik fikrin') + '\nKULLANICILAR: ' + bos(S.kim, 'kim kullanacak') + '\n\n'
+    + 'KURALLAR\n- Gerçek ödeme almayı, sağlık teşhisi koymayı ya da çocukların hassas kişisel verisini toplamayı gerektiren fikir önerme.\n- Basit ama gerçekten işe yarayan fikirler, "dünyayı değiştirecek" ama yapılamayacak fikirlerden iyidir.\n'
+    + (S.butce === 'sifir' ? '- Bütçem 0 TL: yalnız ücretsiz araçlarla yapılabilecek fikirler öner.\n' : '') + '- Türkçe ve kısa yaz; tabloyu tablo olarak ver.';
+  var f = (S.fikir || '').trim() ? S.fikir.trim() : '[fikrini buraya yaz]';
+  var p2 = 'Sen sert ama adil bir yatırımcısın. Aşağıdaki uygulama fikrimi zorla ki zayıf yanlarını şimdiden göreyim.\n\nFİKRİM: ' + f + '\n' + s('AMACI', amacYazi()).replace(/^- /, '') + s('KULLANICILAR', S.kim).replace(/^- /, '') + s('BÜTÇEM', butceYazi()).replace(/^- /, '') + '\n'
     + 'GÖREV\n1. Bu fikre karşı en güçlü 7 itirazı yaz (ör. "insanlar bunun yerine WhatsApp kullanır", "kimse veri girmeye üşenir").\n2. Her itiraz için fikri nasıl değiştirirsem itirazın zayıflayacağını öner.\n3. Fikri 2 saatte sınayabileceğim 3 küçük deney öner (ör. 10 sınıf arkadaşıma şu soruyu sor, kâğıt üzerinde prototip göster).\n4. Sonunda: "Bu fikirle devam et / değiştir / bırak" önerini gerekçesiyle ver.';
-  var p3 = 'Uygulama fikrimi ilk sürüm (MVP) için küçültmeme yardım et.\n\nFİKRİM: ' + bos(S.fikir, 'tek cümlelik fikrin') + '\nSÜRE: ' + (S.hafta || 4) + ' hafta, ' + ekipYazi() + '\n\n'
+  var p3 = 'Uygulama fikrimi ilk sürüm (MVP) için küçültmeme yardım et.\n\nFİKRİM: ' + f + '\n' + s('AMACI', amacYazi()).replace(/^- /, '') + s('YAZILIM GEÇMİŞİM', gec).replace(/^- /, '') + s('BÜTÇEM', butceYazi()).replace(/^- /, '') + 'SÜRE: ' + (S.hafta || 4) + ' hafta, ' + ekipYazi() + '\n\n'
     + 'GÖREV\n1. Fikrin "olmazsa olmaz" tek bir işini bul: kullanıcı uygulamayı yalnız bunun için açsa bile değer mi?\n2. Akla gelebilecek tüm özellikleri listele, sonra her birini "ilk sürüm", "ikinci sürüm", "hiç gerekmez" diye ayır ve nedenini yaz.\n3. İlk sürümün kullanıcı akışını 5 adımda yaz (uygulamayı açtım → ... → işim bitti).\n4. İlk sürümün bir hesap/giriş ve bulut veritabanı olmadan yapılıp yapılamayacağını söyle.';
-  $('#fikirPromptlari').innerHTML = promptKart('A', 'Fikir üret', 'Hiç fikrin yoksa: yapay zekâ önce seni tanır, sonra 10 fikir önerip puanlar.', p1)
+  $('#fikirPromptlari').innerHTML = promptKart('A', 'Fikir üret', 'Hiç fikrin yoksa: yapay zekâ önce eksikleri sorar, sonra 10 fikir önerip puanlar.', p1)
     + promptKart('B', 'Fikrimi zorla', 'Bir fikrin olunca: zayıf yanlarını gör, küçük deneylerle sına.', p2)
     + promptKart('C', 'Fikri küçült (MVP)', 'Fikir büyük geldiyse: ilk sürüme sığacak en küçük hâli.', p3);
   kopyaBagla($('#fikirPromptlari'));
@@ -639,30 +711,28 @@ function ekranlar(){
 
 /* ---------- ÇIKTI ---------- */
 function ozetMetni(){
+  function s(etiket, deger){ deger = (deger || '').trim(); return deger ? '- ' + etiket + ': ' + deger + '\n' : ''; }
   var r = dbSec(), oz = S.ozellik.map(function(k){ return OZ[k].ad; }).concat(ekOz());
-  var v = S.varliklar.filter(function(x){ return (x.ad || '').trim(); }).map(function(x){ return '  - ' + x.ad.trim() + ': ' + bos(x.alanlar, 'özellikleri'); });
-  return 'PROJE ÖZETİ\n'
-    + '- Uygulamanın adı: ' + bos(S.ad, 'uygulamanın adı') + '\n'
-    + '- Fikir (tek cümle): ' + bos(S.fikir, 'tek cümlelik fikir') + '\n'
-    + '- Çözdüğü sorun: ' + bos(S.sorun, 'çözdüğü sorun') + '\n'
-    + '- Kullanıcılar: ' + bos(S.kim, 'kim kullanacak') + '\n'
-    + '- Neden her hafta açsınlar: ' + bos(S.neden, 'neden kullanacaklar') + '\n'
-    + '- Benzer uygulamalar ve farkımız: ' + bos(S.benzer, 'benzer uygulamalar') + '\n'
+  var v = S.varliklar.filter(function(x){ return (x.ad || '').trim(); }).map(function(x){ return '  - ' + x.ad.trim() + ((x.alanlar || '').trim() ? ': ' + x.alanlar.trim() : ''); });
+  var gec = (S.seviye ? SEVIYE[S.seviye].ad : '') + ((S.gecmis || '').trim() ? (S.seviye ? ' — ' : '') + S.gecmis.trim() : '');
+  return 'PROJE ÖZETİ (boş bıraktığım yerleri bana sorabilirsin)\n'
+    + s('Uygulamanın adı', S.ad) + s('Fikir (tek cümle)', S.fikir) + s('Amacı', amacYazi()) + s('Çözdüğü sorun', S.sorun) + s('Kullanıcılar', S.kim)
+    + s('Neden her hafta açsınlar', S.neden) + s('Benzer uygulamalar ve farkımız', S.benzer)
     + '- Platform: ' + PLATFORM[platKey()].ad + (S.platform === 'bilmiyorum' || !S.platform ? ' (henüz kesin değil; öneri)' : '') + '\n'
-    + ((S.platNot || '').trim() ? '- Platform notum: ' + S.platNot.trim() + '\n' : '')
+    + s('Platform notum', S.platNot)
     + '- Teknoloji: ' + stack() + '\n'
-    + '- Özellikler (ilk sürüm): ' + (oz.length ? oz.join(', ') : '[özellikler]') + '\n'
-    + '- Saklanan bilgiler:\n' + (v.length ? v.join('\n') : '  - [saklanan bilgiler]') + '\n'
-    + '- Veri kimin: ' + (S.sahip ? SAHIP[S.sahip].ad : '[veri kimin]') + '; veriler birbirine bağlı mı: ' + (S.iliski ? ILISKI[S.iliski].ad : '[emin değilim]') + '\n'
-    + ((S.veriNot || '').trim() ? '- Verilerle ilgili notum: ' + S.veriNot.trim() + '\n' : '')
+    + (oz.length ? '- Özellikler (ilk sürüm): ' + oz.join(', ') + '\n' : '')
+    + (v.length ? '- Saklanan bilgiler:\n' + v.join('\n') + '\n' : '')
+    + s('Veri kimin', S.sahip ? SAHIP[S.sahip].ad : '') + s('Veriler birbirine bağlı mı', S.iliski ? ILISKI[S.iliski].ad : '') + s('Verilerle ilgili notum', S.veriNot)
     + '- Veritabanı: ' + DB[r.k].ad + ((S.tahminNot || '').trim() ? ' (benim aklımdaki başka seçenek: ' + S.tahminNot.trim() + ')' : '') + '\n'
     + '- Ekranlar: ' + ekranListesi().join(', ') + '\n'
-    + '- Geliştirici: 10. sınıf öğrencisi; deneyim: ' + (S.seviye ? SEVIYE[S.seviye].ad : '[deneyimin]') + '; bilgisayar: ' + (S.bilgisayar || 'Windows') + '\n'
+    + '- Geliştirici: 10. sınıf öğrencisi; bilgisayar: ' + (S.bilgisayar || 'Windows') + '\n'
+    + s('Yazılım geçmişim', gec) + s('Bütçem', butceYazi())
     + '- Süre ve ekip: ' + (S.hafta || 4) + ' hafta, ' + ekipYazi();
 }
 function kurallar(){
-  var sev = S.seviye || 'yeni';
-  var acik = {yeni:'Hiç kod yazmadım: her terimi ilk kullandığında bir cümleyle açıkla, her komutun ne yaptığını söyle.', python:'Python derslerinde print, input, if, for, while, liste ve fonksiyon öğrendim; yeni bir şeyi Python\'daki karşılığıyla açıkla.', orta:'Biraz HTML, CSS ve JavaScript biliyorum; yeni kavramları kısaca açıkla.', iyi:'Proje yaptım; temel kavramları açıklama, ama mimari kararlarını gerekçelendir.'}[sev];
+  var sev = S.seviye || 'bilinmiyor';
+  var acik = {bilinmiyor:'Deneyimimi henüz söylemedim: ilk cevabında bana kısaca sor ve açıklamalarını ona göre ayarla.', yeni:'Hiç kod yazmadım: her terimi ilk kullandığında bir cümleyle açıkla, her komutun ne yaptığını söyle.', python:'Python derslerinde print, input, if, for, while, liste ve fonksiyon öğrendim; yeni bir şeyi Python\'daki karşılığıyla açıkla.', orta:'Biraz HTML, CSS ve JavaScript biliyorum; yeni kavramları kısaca açıkla.', iyi:'Proje yaptım; temel kavramları açıklama, ama mimari kararlarını gerekçelendir.'}[sev];
   return 'ÇALIŞMA KURALLARI\n'
     + '1. ' + acik + '\n'
     + '2. Her seferinde yalnız BİR adım ver. Adımın sonunda "bitti" ya da aldığım hata mesajını yazmamı bekle.\n'
@@ -672,7 +742,8 @@ function kurallar(){
     + '6. Gereksiz kütüphane ekleme; çalışan en basit yolu seç.\n'
     + '7. Benden bir karar gerekiyorsa seçenekleri artı ve eksileriyle sun, önerini söyle, kararımı bekle.\n'
     + (S.promptDil === 'trkod' ? '8. Açıklamalar Türkçe olsun; koddaki değişken, fonksiyon ve dosya adları İngilizce olsun.\n' : '8. Açıklamalar Türkçe olsun; koddaki adlar anlaşılır ve tutarlı olsun.\n')
-    + ((S.ekIstek || '').trim() ? '9. Benim ek isteğim: ' + S.ekIstek.trim() + '\n' : '');
+    + (S.butce || (S.butceNot || '').trim() ? '9. Bütçem: ' + butceYazi() + '. Ücretli bir şey (mağaza hesabı, ücretli API, sunucu) gerekirse önceden söyle ve ücretsiz seçeneğini de ver.\n' : '')
+    + ((S.ekIstek || '').trim() ? '10. Benim ek isteğim: ' + S.ekIstek.trim() + '\n' : '');
 }
 function dbOzel(k){
   return {
@@ -694,6 +765,8 @@ function dbKurulum(k){
 }
 function uyarilar(r){
   var l = [], oz = {}; S.ozellik.forEach(function(k){ oz[k] = 1; });
+  if (S.butce === 'sifir' && (platKey() === 'ios' || platKey() === 'mobil' || platKey() === 'android')) l.push('Bütçen 0 TL: mağazaya koymak ücretli geliştirici hesabı ister. Uygulamanı kendi telefonunda (Expo Go ya da APK) ya da web sürümüyle göster.');
+  if (S.butce === 'sifir' && oz.yz) l.push('Bütçen 0 TL: yapay zekâ API\'leri genelde kullanım başına ücretlidir. Bu özelliği ilk sürümden çıkar ya da öğretmeninle konuş.');
   if (S.platform === 'ios' && S.bilgisayar !== 'Mac') l.push('iPhone uygulaması için Mac gerekir; bilgisayarın ' + S.bilgisayar + '. Platformu "Telefon uygulaması (iPhone + Android)" ya da "Web uygulaması" yap.');
   if (S.bilgisayar === 'Chromebook' && (platKey() === 'android' || platKey() === 'mobil' || platKey() === 'masaustu')) l.push('Chromebook\'ta bu programları kurmak zor olabilir (Linux ortamı gerekir). Okul bilgisayarı ya da web uygulaması düşün.');
   if (oz.odeme) l.push('Gerçek ödeme alma. Okul projesinde ödeme yalnız test modunda ya da sahte düğmeyle gösterilir.');
@@ -810,7 +883,7 @@ function cikti(){
   if (!S.seviye) eks.push('Adım 2: deneyim');
   if (!S.ozellik.length && !ekOz().length) eks.push('Adım 3: özellikler');
   if (!S.sahip) eks.push('Adım 4: veri kimin');
-  $('#eksikler').innerHTML = eks.length ? '<div class="uyari">Boş kalanlar var: ' + e(eks.join(', ')) + '. Promptlar yine üretildi ama bu yerler [köşeli parantez] olarak kaldı; doldurursan çok daha iyi sonuç alırsın.</div>' : '';
+  $('#eksikler').innerHTML = eks.length ? '<div class="dusun"><b>Zorunlu değil:</b> ' + e(eks.join(', ')) + ' boş. Promptlar yine hazır; boş yerleri yapay zekâ sana sorar. İstersen geri dönüp doldurabilirsin.</div>' : '';
   var p = PLATFORM[platKey()];
   var ih = [['Platform', p.ad + (S.platform === 'bilmiyorum' || !S.platform ? ' (öneri)' : '')], ['Teknoloji', stack()], ['Veritabanı', DB[r.k].ad + ' — ' + r.neden[0]]];
   var oz = {}; S.ozellik.forEach(function(k){ oz[k] = 1; });
@@ -818,6 +891,8 @@ function cikti(){
   if (oz.foto) ih.push(['Dosya deposu', r.k === 'firebase' ? 'Cloud Storage for Firebase' : (r.k === 'supabase' ? 'Supabase Storage' : 'Cihazda (küçültülmüş resim)')]);
   if (oz.konum) ih.push(['Harita', 'Leaflet + OpenStreetMap (web) ya da platformun harita bileşeni']);
   if (oz.yz) ih.push(['Yapay zekâ', 'Bir yapay zekâ API\'si + sunucu tarafı (' + (r.k === 'firebase' ? 'Cloud Functions' : 'Supabase Edge Functions') + ')']);
+  if (butceYazi()) ih.push(['Bütçe', butceYazi()]);
+  if (amacYazi()) ih.unshift(['Amaç', amacYazi()]);
   ih.push(['Kuracakların', araclar().join(', ')]);
   var hes = ['GitHub (kodu saklamak ve yayınlamak için)'];
   if (r.k === 'supabase') hes.push('Supabase'); if (r.k === 'firebase') hes.push('Firebase (Google hesabıyla)');
@@ -843,6 +918,7 @@ $('#sifirla').onclick = function(){
   try { localStorage.removeItem(ANAHTAR); } catch (x) {} location.reload();
 };
 
+cipCiz();
 fikirPromptlari();
 git(Math.max(0, Math.min(7, +S.adim || 0)));
 })();
